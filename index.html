@@ -88,10 +88,122 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
 .chat-form input{flex:1;padding:10px;font-size:.95rem}
 .chat-form button{width:auto;margin:0;padding:10px 14px;background:var(--green);color:#fff;border:0;border-radius:10px;font-weight:600;cursor:pointer}
 </style>
+<style id="moriones-theme">
+/* Moriones festival theme: crimson, gold, cream, forest green */
+:root{--green:#b3261e;--green-d:#7a1410;--sand:#fff6e5;--ink:#2b1a12;--muted:#7a5c4a;--card:#fffdf7;--line:#f0d28a;--accent:#f2b705}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sand:#2a1510;--ink:#fbeed8;--muted:#d6b89a;--card:#3a1d16;--line:#6b3a22;--green:#e0503f;--green-d:#f07a66;--accent:#f2b705}}
+:root[data-theme="dark"]{--sand:#2a1510;--ink:#fbeed8;--muted:#d6b89a;--card:#3a1d16;--line:#6b3a22;--green:#e0503f;--green-d:#f07a66;--accent:#f2b705}
+
+body{background-color:var(--sand);background-image:radial-gradient(circle at 1px 1px,rgba(179,38,30,.08) 1px,transparent 0);background-size:22px 22px;overflow-x:hidden}
+
+header{background:linear-gradient(135deg,#b3261e 0%,#7a1410 55%,#2f5a24 100%);position:relative;overflow:hidden;padding:44px 16px 22px;border-bottom:4px solid var(--accent);text-align:center}
+header h1{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;letter-spacing:.5px;color:#fff7e0;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+header p{color:#ffe9b0;opacity:1}
+
+/* Bunting strung across the top of the header */
+.bunting{position:absolute;top:0;left:0;right:0;height:40px;pointer-events:none}
+.bunting::before{content:"";position:absolute;top:6px;left:0;right:0;border-top:2px solid rgba(255,235,180,.8);transform:rotate(-1deg)}
+.bunting span{position:absolute;top:8px;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid #f2b705;transform-origin:50% 0;animation:sway 3.5s ease-in-out infinite alternate}
+.bunting span:nth-child(4n+2){border-top-color:#e0503f}
+.bunting span:nth-child(4n+3){border-top-color:#2f8f4e}
+.bunting span:nth-child(4n+4){border-top-color:#7a3e9d}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+
+/* Mask accents */
+.deco{position:absolute;top:40px;font-size:2.4rem;opacity:.95;pointer-events:none;animation:bob 4s ease-in-out infinite}
+.deco.l{left:12px;transform:rotate(-10deg)}
+.deco.r{right:12px;transform:rotate(10deg);animation-delay:-2s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+nav{background:var(--card);border-bottom:3px solid var(--line)}
+nav button{color:var(--muted)}
+nav button.on{color:var(--green);border-bottom-color:var(--accent)}
+
+h2{font-family:Georgia,"Times New Roman",serif;color:var(--green-d);display:flex;align-items:center;gap:8px}
+h2::after{content:"";flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--accent),transparent)}
+
+.btn{background:linear-gradient(135deg,#b3261e,#7a1410);box-shadow:0 3px 0 #4a0c09;letter-spacing:.2px}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.ghost{background:var(--card);color:var(--green);border:2px solid var(--green);box-shadow:none}
+
+.card,.tour,.hotel,form,.map-wrap{background:var(--card);border-color:var(--line);box-shadow:0 4px 0 rgba(122,20,16,.08)}
+.tour{border-top:5px solid var(--accent)}
+.card:hover,.hotel:hover,.tour:hover{transform:translateY(-2px);transition:transform .2s}
+.hotel-img{background:linear-gradient(135deg,#f2b705 0%,#e0503f 50%,#2f8f4e 100%)}
+.price,.fare b{color:var(--green)}
+.score{background:var(--green)}
+.stars{color:#c98a00}
+.pill{background:#fff1c7;border-color:var(--line)}
+.pill.good{color:var(--green);border-color:var(--green)}
+.est{background:linear-gradient(135deg,#7a1410,#4a0c09);border:2px solid var(--accent)}
+.msg{background:#fff1c7;color:var(--green-d);border:1px solid var(--accent)}
+.cart{color:var(--green)}
+.chips button,.chat-form button,.actrow button{background:var(--green);color:#fff}
+.chips button{background:var(--card);color:var(--green);border-color:var(--green)}
+.bubble.me{background:var(--green)}
+.chat-head{background:linear-gradient(135deg,#b3261e,#7a1410)}
+.chat-fab{background:linear-gradient(135deg,#f2b705,#b3261e);border:3px solid #fff;box-shadow:0 4px 14px rgba(122,20,16,.4)}
+
+/* Flying butterflies */
+.bfly{position:fixed;left:0;top:0;z-index:40;pointer-events:none;font-size:22px;will-change:transform;
+  animation:fly var(--dur) linear var(--delay) infinite}
+.bfly span{display:inline-block;animation:flap var(--flap) ease-in-out infinite alternate}
+@keyframes fly{
+  0%{transform:translate(-10vw,var(--y0))}
+  50%{transform:translate(50vw,calc(var(--y0) + var(--rise)))}
+  100%{transform:translate(110vw,var(--y0))}
+}
+@keyframes flap{from{transform:scaleX(1) rotate(-6deg)}to{transform:scaleX(.3) rotate(6deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  .bfly,.bunting span,.deco{display:none;animation:none}
+}
+</style>
+<style id="cool-light-palette">
+/* Softer, cooler palette: mint, teal and sea-glass, with gentle festive gold */
+:root{--green:#3f8f8a;--green-d:#2d6b68;--sand:#f1f8f7;--ink:#22363a;--muted:#5f7b7d;--card:#ffffff;--line:#d3e8e4;--accent:#f3d27a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sand:#0f1f1e;--ink:#e4f2ef;--muted:#9dbcb8;--card:#172b29;--line:#2c4a47;--green:#7fd1c6;--green-d:#a6e3da;--accent:#f3d27a}}
+:root[data-theme="dark"]{--sand:#0f1f1e;--ink:#e4f2ef;--muted:#9dbcb8;--card:#172b29;--line:#2c4a47;--green:#7fd1c6;--green-d:#a6e3da;--accent:#f3d27a}
+
+body{background-color:var(--sand);background-image:radial-gradient(circle at 1px 1px,rgba(63,143,138,.10) 1px,transparent 0)}
+header{background:linear-gradient(135deg,#5aa9a0 0%,#3f8f8a 55%,#8fbfa8 100%)}
+.btn{background:linear-gradient(135deg,#5aa9a0,#3f8f8a);box-shadow:0 3px 0 #2d6b68}
+.est{background:linear-gradient(135deg,#3f8f8a,#2d6b68)}
+.chat-head{background:linear-gradient(135deg,#5aa9a0,#3f8f8a)}
+.chat-fab{background:linear-gradient(135deg,#f3d27a,#5aa9a0);box-shadow:0 4px 14px rgba(45,107,104,.35)}
+.hotel-img{background:linear-gradient(135deg,#f3d27a 0%,#9dd3c8 55%,#8fbfa8 100%)}
+.pill{background:#e6f4f1}
+.msg{background:#e6f4f1;color:#2d6b68}
+.chips button,.chat-form button,.actrow button,.bubble.me{background:#3f8f8a}
+.btn.ghost{background:var(--card)}
+</style>
+<style id="footer-legal">
+.site-footer{margin-top:28px;padding:22px 16px calc(28px + var(--safe-b));background:linear-gradient(135deg,#2d6b68,#1f4d4b);color:#e9f7f4;text-align:center;font-size:.86rem}
+.site-footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.foot-brand{font-weight:700;font-size:1rem;margin-bottom:6px}
+.foot-line,.foot-links{margin:6px 0}
+.foot-copy{margin-top:12px;opacity:.85;font-size:.78rem}
+.legal-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+.legal-modal.open{display:flex}
+.legal-box{background:var(--card);color:var(--ink);border-radius:14px;max-width:560px;width:100%;max-height:80vh;display:flex;flex-direction:column;overflow:hidden}
+.legal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--green);color:#fff;font-weight:600}
+.legal-head button{background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer;width:auto;margin:0;padding:0 4px}
+.legal-body{padding:16px;overflow-y:auto;font-size:.9rem;line-height:1.5}
+.legal-body h4{margin:14px 0 4px;color:var(--green-d)}
+.legal-body p{margin:0}
+</style>
 </head>
 <body>
 
 <header>
+  <div class="bunting" aria-hidden="true">
+    <span style="left:2%"></span><span style="left:9%"></span><span style="left:16%"></span><span style="left:23%"></span>
+    <span style="left:30%"></span><span style="left:37%"></span><span style="left:44%"></span><span style="left:51%"></span>
+    <span style="left:58%"></span><span style="left:65%"></span><span style="left:72%"></span><span style="left:79%"></span>
+    <span style="left:86%"></span><span style="left:93%"></span>
+  </div>
+  <span class="deco l" aria-hidden="true">🎭</span>
+  <span class="deco r" aria-hidden="true">🎭</span>
   <h1>LepVision Marinduque</h1>
   <p>Butterflies, farms, heritage and beaches of Marinduque</p>
 </header>
@@ -111,7 +223,55 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
     <h2>Shop</h2>
     <div class="cart" id="cartCount">Cart: 0 items</div>
     <div class="grid" id="products"></div>
-    <p class="note">Products shown are examples. Edit the PRODUCTS list in the code to match your stock and prices.</p>
+    
+    <h2>Sell your products</h2>
+    <p class="note" style="margin-top:0">Free for registered sellers. Your listing goes live after we verify your business permit.</p>
+    <div class="tour">
+      <h3>Open your shop on LepVision</h3>
+      <p>Add products with a photo, price and stock count. Only verified sellers are listed.</p>
+      <button class="btn" id="sellBtn" onclick="toggleSeller()">＋ Register &amp; add a product</button>
+    </div>
+
+    <form id="sellForm" style="display:none" onsubmit="return false">
+      <h2 style="margin-top:0">Seller registration</h2>
+      <p class="note" style="margin-top:0">Fields marked * are required.</p>
+
+      <label>Your full name *</label>
+      <input id="sName">
+      <label>Shop / business name *</label>
+      <input id="sShop">
+      <label>Business permit or DTI number *</label>
+      <input id="sPermit">
+      <label>Email *</label>
+      <input id="sEmail" type="email">
+      <label>Phone / WhatsApp / Viber</label>
+      <input id="sPhone">
+
+      <h2>Your product</h2>
+      <label>Product name *</label>
+      <input id="sProduct">
+      <label>Category</label>
+      <select id="sCategory">
+        <option>Handicraft</option><option>Food &amp; snacks</option><option>Agriculture &amp; honey</option>
+        <option>Souvenirs</option><option>Clothing &amp; bags</option><option>Other</option>
+      </select>
+      <label>Price (PHP) *</label>
+      <input id="sPrice" type="number" min="0">
+      <label>Stock available</label>
+      <input id="sStock" type="number" min="0">
+      <label>Photo link (optional)</label>
+      <input id="sPhoto" placeholder="https://...">
+      <label>Description</label>
+      <textarea id="sDesc" rows="3"></textarea>
+
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;color:var(--ink)">
+        <input type="checkbox" id="sConfirm" style="width:auto;margin-top:3px"> I confirm I am the owner or an authorized seller of this business, and the product details are accurate.
+      </label>
+
+      <button class="btn" style="margin-top:14px" onclick="submitProduct()">Submit for verification</button>
+      <div class="msg" id="sMsg"></div>
+    </form>
+    <p class="note">Products shown are examples until your first verified listings go live.</p>
   </section>
 
   <!-- TOURS -->
@@ -297,6 +457,22 @@ input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);borde
 
 </main>
 
+<footer class="site-footer">
+  <div class="foot-line">📞 <a id="footPhone" href="#">Contact number</a> &nbsp;·&nbsp; ✉️ <a id="footEmail" href="#">Email</a></div>
+  <div class="foot-links">
+    <a href="#" onclick="openLegal('terms');return false;">Terms and Conditions</a> &nbsp;·&nbsp;
+    <a href="#" onclick="openLegal('privacy');return false;">Privacy Policy</a>
+  </div>
+  <div class="foot-copy">© <span id="footYear"></span> LepVision Company. All Rights Reserved.</div>
+</footer>
+
+<div class="legal-modal" id="legalModal" onclick="if(event.target===this)closeLegal()">
+  <div class="legal-box" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <div class="legal-head"><span id="legalTitle"></span><button onclick="closeLegal()" aria-label="Close">✕</button></div>
+    <div class="legal-body" id="legalBody"></div>
+  </div>
+</div>
+
 <!-- Chat -->
 <button class="chat-fab" id="chatFab" aria-label="Open chat" onclick="toggleChat()">💬</button>
 <div class="chat-panel" id="chatPanel" role="dialog" aria-label="LepVision assistant">
@@ -319,6 +495,9 @@ const CFG = {
   CURRENCY: 'PHP',
   // Set to your Apps Script web app URL (doPost endpoint) to receive inquiries and ride bookings
   ENDPOINT: '',
+  // Shown in the footer. Replace with your real company details.
+  CONTACT_PHONE: '+63 900 000 0000',
+  CONTACT_EMAIL: 'hello@lepvision.example',
   RATES: {
     guide: 2500, permits: 150, butterfly: 500, farm: 400,
     moriones: 350, beach: 300, wifi: 200
@@ -386,7 +565,7 @@ const HOTELS = [
 ];
 
 /* Example shop items. Replace with your real products. */
-const PRODUCTS = [
+let PRODUCTS = [
   { name: 'Butterfly field guide', price: 350, icon: '📘' },
   { name: 'Local woven bag', price: 680, icon: '👜' },
   { name: 'Moriones mask keychain', price: 150, icon: '🔑' },
@@ -404,12 +583,82 @@ function placeIndex(obj) { return PLACES.findIndex(p => p.ref === obj); }
 
 /* ---------- SHOP ---------- */
 let cart = 0;
+/* Escape text from sellers before putting it into the page */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* Approved products from the sheet (falls back to the samples if unavailable) */
+async function loadProducts() {
+  if (!CFG.ENDPOINT) return;
+  try {
+    const res = await fetch(CFG.ENDPOINT + '?action=products');
+    const json = await res.json();
+    const list = (json.data && json.data.products) || json.products || [];
+    if (list.length) {
+      PRODUCTS = list.map(p => ({ name: p.name, price: Number(p.price) || 0, icon: p.icon, photo: p.photo, shop: p.shop }));
+      renderShop();
+    }
+  } catch (err) {
+    // Keep the sample products if the sheet can't be reached
+  }
+}
+
 function renderShop() {
-  document.getElementById('products').innerHTML = PRODUCTS.map(p =>
-    `<div class="card"><div class="tag">${p.icon}</div><h3>${p.name}</h3>
+  document.getElementById('products').innerHTML = PRODUCTS.length ? PRODUCTS.map(p =>
+    `<div class="card">${p.photo
+      ? `<img src="${esc(p.photo)}" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:10px">`
+      : `<div class="tag">${esc(p.icon || '🛍️')}</div>`}
+     <h3>${esc(p.name)}</h3>
+     ${p.shop ? `<p>${esc(p.shop)}</p>` : ''}
      <div class="price">${money(p.price)}</div>
      <button class="btn ghost" onclick="addToCart()">Add to cart</button></div>`
-  ).join('');
+  ).join('') : '<p class="note">No products yet. Be the first seller to list.</p>';
+}
+
+/* ---------- SELLER REGISTRATION & PRODUCT LISTING (free) ---------- */
+function toggleSeller() {
+  const form = document.getElementById('sellForm');
+  const show = form.style.display === 'none';
+  form.style.display = show ? 'block' : 'none';
+  document.getElementById('sellBtn').textContent = show ? 'Close' : '＋ Register & add a product';
+  if (show) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+async function submitProduct() {
+  const v = id => document.getElementById(id).value.trim();
+  const msg = document.getElementById('sMsg');
+  const required = ['sName', 'sShop', 'sPermit', 'sEmail', 'sProduct', 'sPrice'];
+  if (required.some(id => !v(id))) { alert('Please complete all required fields (marked *).'); return; }
+  if (!document.getElementById('sConfirm').checked) {
+    alert('Please confirm the seller declaration.');
+    return;
+  }
+  const payload = {
+    type: 'product_listing',
+    status: 'pending',
+    sellerName: v('sName'),
+    shopName: v('sShop'),
+    permit: v('sPermit'),
+    email: v('sEmail'),
+    phone: v('sPhone'),
+    product: v('sProduct'),
+    category: v('sCategory'),
+    price: v('sPrice'),
+    stock: v('sStock'),
+    photo: v('sPhoto'),
+    description: v('sDesc'),
+    submitted: new Date().toISOString()
+  };
+  try {
+    if (CFG.ENDPOINT) {
+      await fetch(CFG.ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
+    }
+    msg.textContent = `Thank you! ${payload.product} is submitted. We will email ${payload.email} once your shop is verified and live.`;
+    msg.style.display = 'block';
+    document.getElementById('sellForm').reset();
+  } catch (err) {
+    msg.textContent = 'Something went wrong. Please try again.';
+    msg.style.display = 'block';
+  }
 }
 function addToCart() {
   cart++;
@@ -849,6 +1098,7 @@ document.getElementById('chatBody').addEventListener('click', e => {
 
 /* ---------- START ---------- */
 renderShop();
+loadProducts();
 renderTours();
 renderInterests();
 renderAreaFilter();
@@ -859,6 +1109,80 @@ renderRideDest();
 updateRide();
 renderMapPlace();
 updateEstimate();
+</script>
+<script>
+/* Flying butterflies: random speed, height, color and wing flutter */
+(function spawnButterflies() {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const COUNT = 7;
+  for (let i = 0; i < COUNT; i++) {
+    const wrap = document.createElement('div');
+    wrap.className = 'bfly';
+    wrap.style.setProperty('--dur', (16 + Math.random() * 12).toFixed(1) + 's');
+    wrap.style.setProperty('--delay', (-Math.random() * 25).toFixed(1) + 's');
+    wrap.style.setProperty('--y0', (8 + Math.random() * 80).toFixed(0) + 'vh');
+    wrap.style.setProperty('--rise', ((Math.random() - 0.5) * 30).toFixed(0) + 'vh');
+    wrap.style.setProperty('--flap', (0.25 + Math.random() * 0.3).toFixed(2) + 's');
+    const flutter = document.createElement('span');
+    flutter.textContent = '🦋';
+    flutter.style.filter = `hue-rotate(${Math.floor(Math.random() * 360)}deg)`;
+    flutter.style.fontSize = (18 + Math.random() * 12).toFixed(0) + 'px';
+    wrap.appendChild(flutter);
+    document.body.appendChild(wrap);
+  }
+})();
+</script>
+<script>
+/* Footer and legal pages. Replace the draft wording with text reviewed by a lawyer. */
+const LEGAL = {
+  terms: {
+    title: 'Terms and Conditions',
+    sections: [
+      { h: 'Bookings', p: 'Tours, hotel stays and door-to-door rides are requests until we confirm them in writing. Prices shown on the site are estimates and may change with dates, availability and group size. The final price is confirmed by our team.' },
+      { h: 'Cancellations', p: 'Cancellation and refund terms depend on the service booked and will be stated in your confirmation. Notify us as early as possible if your plans change.' },
+      { h: 'Hotels and transport', p: 'Hotels, drivers and transport operators are independent partners. Each provides its own service under its own terms. Information about hotels, addresses and distances is provided for convenience and may not be exact.' },
+      { h: 'Sellers and listings', p: 'Sellers are responsible for the accuracy of their listings, their prices and their permits. We may review, decline or remove any listing that is inaccurate, unlawful or unsafe.' },
+      { h: 'Governing law', p: 'These terms are governed by the laws of the Republic of the Philippines.' }
+    ]
+  },
+  privacy: {
+    title: 'Privacy Policy',
+    sections: [
+      { h: 'What we collect', p: 'Your name, contact details, travel dates, group size, pickup and destination addresses, and any notes you add. Sellers and hotel owners also provide business details, including permit numbers, which we use to verify their registration.' },
+      { h: 'How we use it', p: 'To respond to your requests, prepare itineraries and quotes, arrange your trip or ride, verify partners, and contact you about your booking. We do not sell your personal information.' },
+      { h: 'Where it is stored', p: 'Information you submit is stored in our booking system, which runs on Google Workspace and Apps Script. Only authorized LepVision staff can access it.' },
+      { h: 'Your rights', p: 'Under the Data Privacy Act of 2012 (Republic Act No. 10173), you may ask to see, correct, or delete your personal data. Contact us using the details in the footer.' },
+      { h: 'Updates', p: 'We may update this policy. The latest version will always be on this page. Last updated: December 2026.' }
+    ]
+  }
+};
+
+function openLegal(type) {
+  const doc = LEGAL[type];
+  if (!doc) return;
+  document.getElementById('legalTitle').textContent = doc.title;
+  const body = document.getElementById('legalBody');
+  body.innerHTML = '';
+  doc.sections.forEach(s => {
+    const h = document.createElement('h4');
+    h.textContent = s.h;
+    const p = document.createElement('p');
+    p.textContent = s.p;
+    body.appendChild(h);
+    body.appendChild(p);
+  });
+  document.getElementById('legalModal').classList.add('open');
+}
+function closeLegal() {
+  document.getElementById('legalModal').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLegal(); });
+
+document.getElementById('footPhone').textContent = CFG.CONTACT_PHONE;
+document.getElementById('footPhone').href = 'tel:' + CFG.CONTACT_PHONE.replace(/[^+\d]/g, '');
+document.getElementById('footEmail').textContent = CFG.CONTACT_EMAIL;
+document.getElementById('footEmail').href = 'mailto:' + CFG.CONTACT_EMAIL;
+document.getElementById('footYear').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
