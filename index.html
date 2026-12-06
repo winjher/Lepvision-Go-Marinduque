@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LepVision Marinduque</title>
+<style>
+:root{--green:#2e6b45;--green-d:#1f4d31;--sand:#f7f3ea;--ink:#1d2320;--muted:#6b736e;--card:#fff;--line:#e4dfd2;--accent:#e0a526;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sand:#14201a;--ink:#eef2ee;--muted:#9aa59e;--card:#1c2a22;--line:#2d3f34}}
+:root[data-theme="dark"]{--sand:#14201a;--ink:#eef2ee;--muted:#9aa59e;--card:#1c2a22;--line:#2d3f34}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--sand);color:var(--ink);padding-top:var(--safe-t);padding-bottom:calc(var(--safe-b) + 24px)}
+header{background:var(--green);color:#fff;padding:16px 16px 12px}
+header h1{margin:0;font-size:1.2rem}
+header p{margin:2px 0 0;font-size:.8rem;opacity:.85}
+nav{display:flex;position:sticky;top:var(--safe-t);background:var(--card);border-bottom:1px solid var(--line);z-index:5}
+nav button{flex:1;padding:14px 2px;border:0;background:none;color:var(--muted);font-size:.85rem;font-weight:600;cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{color:var(--green);border-bottom-color:var(--green)}
+main{padding:16px;max-width:720px;margin:0 auto}
+.section{display:none}.section.on{display:block}
+h2{font-size:1.05rem;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card .tag{font-size:1.6rem}
+.card h3{margin:0;font-size:.95rem}
+.card p{margin:0;font-size:.8rem;color:var(--muted);line-height:1.4}
+.price{font-weight:700;color:var(--green);font-size:.95rem;margin-top:auto}
+.btn{background:var(--green);color:#fff;border:0;border-radius:10px;padding:10px 12px;font-size:.9rem;font-weight:600;cursor:pointer;width:100%}
+.btn:active{background:var(--green-d)}
+.btn.ghost{background:none;color:var(--green);border:1px solid var(--green)}
+.btn.sm{width:auto;padding:8px 14px}
+.tour{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.tour h3{margin:0 0 4px;font-size:1rem}
+.tour p{margin:0 0 8px;font-size:.88rem;color:var(--muted);line-height:1.45}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.addr{font-size:.82rem;color:var(--muted);margin-top:4px}
+.pill{display:inline-block;font-size:.72rem;background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin:0 4px 4px 0;color:var(--muted)}
+.pill.good{color:var(--green);border-color:var(--green)}
+.hotel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.hotel-img{height:110px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;background:linear-gradient(135deg,#cfe3d4,#e9e2cc)}
+.hotel-body{padding:14px}
+.hotel-body h3{margin:0 0 2px;font-size:1rem}
+.hotel-body .area{font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.score{display:inline-block;background:var(--green);color:#fff;font-weight:700;border-radius:8px 8px 8px 0;padding:4px 7px;font-size:.85rem}
+.score-l{font-size:.8rem;color:var(--muted);margin-left:6px}
+.stars{color:var(--accent);font-size:.8rem}
+.est-tag{font-size:.7rem;color:var(--muted)}
+.sort{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sort select{width:auto;padding:8px 10px;font-size:.9rem}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+label{display:block;font-size:.8rem;font-weight:600;margin:12px 0 4px;color:var(--muted)}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:var(--sand);color:var(--ink)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{font-weight:500;color:var(--ink);margin:0;display:flex;align-items:center;gap:6px;background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:.85rem}
+.checks input{width:auto}
+.est{background:var(--green-d);color:#fff;border-radius:12px;padding:14px;margin-top:14px}
+.est ul{list-style:none;margin:8px 0 0;padding:0;font-size:.88rem}
+.est li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;opacity:.95}
+.est .total{font-size:1.1rem;font-weight:700;border-top:1px solid rgba(255,255,255,.3);margin-top:8px;padding-top:8px}
+.note{font-size:.78rem;color:var(--muted);margin-top:8px}
+.msg{margin-top:12px;padding:12px;border-radius:10px;background:#e7f3ea;color:var(--green-d);font-size:.9rem;display:none}
+.cart{font-weight:600;color:var(--green);font-size:.9rem;margin:8px 0}
+.map-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.map-wrap iframe{width:100%;height:280px;border:0;display:block}
+.map-info{padding:14px}
+.map-info h3{margin:0 0 2px;font-size:1rem}
+.fare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fare div{background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:12px}
+.fare b{display:block;font-size:1.15rem;color:var(--green)}
+.fare span{font-size:.78rem;color:var(--muted)}
+.ext{display:inline-block;margin-top:10px;font-size:.88rem;color:var(--green);font-weight:600;text-decoration:none}
+
+/* ---------- Chat ---------- */
+.chat-fab{position:fixed;right:16px;bottom:calc(16px + var(--safe-b));width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;border:0;font-size:1.6rem;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer;z-index:50}
+.chat-panel{position:fixed;right:16px;bottom:calc(84px + var(--safe-b));width:min(360px,calc(100vw - 32px));height:min(480px,70vh);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.2);display:none;flex-direction:column;overflow:hidden;z-index:50}
+.chat-panel.open{display:flex}
+.chat-head{background:var(--green);color:#fff;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.chat-head button{width:auto;margin:0;padding:0 6px;background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer}
+.chat-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--sand)}
+.bubble{max-width:82%;padding:9px 12px;border-radius:14px;font-size:.92rem;line-height:1.4;white-space:pre-line}
+.bubble.bot{background:var(--card);color:var(--ink);align-self:flex-start;border:1px solid var(--line)}
+.bubble.me{background:var(--green);color:#fff;align-self:flex-end}
+.actrow{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}
+.actrow button{width:auto;margin:0;padding:7px 12px;font-size:.8rem;font-weight:600;background:var(--green);color:#fff;border:0;border-radius:999px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+.chips button{width:auto;margin:0;padding:6px 10px;font-size:.8rem;background:var(--card);color:var(--green);border:1px solid var(--green);border-radius:999px;cursor:pointer}
+.chat-form{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line);background:var(--card)}
+.chat-form input{flex:1;padding:10px;font-size:.95rem}
+.chat-form button{width:auto;margin:0;padding:10px 14px;background:var(--green);color:#fff;border:0;border-radius:10px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>LepVision Marinduque</h1>
+  <p>Butterflies, farms, heritage and beaches of Marinduque</p>
+</header>
+
+<nav>
+  <button class="on" data-tab="shop">🛍️ Shop</button>
+  <button data-tab="park">🌿 Tours</button>
+  <button data-tab="stay">🏨 Stay</button>
+  <button data-tab="ride">🚐 Ride</button>
+  <button data-tab="map">🗺️ Map</button>
+</nav>
+
+<main>
+
+  <!-- SHOP -->
+  <section id="shop" class="section on">
+    <h2>Shop</h2>
+    <div class="cart" id="cartCount">Cart: 0 items</div>
+    <div class="grid" id="products"></div>
+    <p class="note">Products shown are examples. Edit the PRODUCTS list in the code to match your stock and prices.</p>
+  </section>
+
+  <!-- TOURS -->
+  <section id="park" class="section">
+    <h2>Marinduque Tours</h2>
+    <p class="note" style="margin-top:0">All experiences take place on Marinduque island only.</p>
+    <div id="tours"></div>
+
+    <h2>Plan &amp; book your trip</h2>
+    <form id="bookForm" onsubmit="return false">
+      <label>Full name</label>
+      <input id="name" required>
+      <label>Email</label>
+      <input id="email" type="email" required>
+      <label>Phone / WhatsApp / Viber</label>
+      <input id="phone">
+      <label>Group size (pax)</label>
+      <input id="pax" type="number" min="1" value="2" oninput="updateEstimate()">
+      <label>Start date</label>
+      <input id="start" type="date">
+      <label>Number of days</label>
+      <input id="days" type="number" min="1" value="1" oninput="updateEstimate()">
+      <label>Interests</label>
+      <div class="checks" id="interests"></div>
+      <label>Hotel</label>
+      <select id="hotel" onchange="updateEstimate()"></select>
+      <label>Number of nights</label>
+      <input id="nights" type="number" min="0" value="0" oninput="updateEstimate()">
+      <label>Pickup location</label>
+      <select id="pickup"></select>
+      <label>Special requests (dietary, accessibility, etc.)</label>
+      <textarea id="notes" rows="3"></textarea>
+
+      <div class="est" id="estBox">
+        <strong>Estimate</strong>
+        <ul id="estLines"></ul>
+        <div class="total" id="estTotal"></div>
+        <div class="note" style="color:#dfe9e2">Estimate only. Hotel rates are approximate and may change with dates and availability. Our consultant confirms the final itinerary and price within 24 hours.</div>
+      </div>
+
+      <button class="btn" style="margin-top:14px" onclick="submitInquiry()">Send inquiry</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </section>
+
+  <!-- STAY -->
+  <section id="stay" class="section">
+    <h2>Hotels in Marinduque</h2>
+    <p class="note" style="margin-top:0">Estimated nightly rates in PHP, before taxes. Final price is confirmed when you book.</p>
+    <div class="sort">
+      <select id="areaFilter" onchange="renderHotels()"></select>
+      <select id="sortBy" onchange="renderHotels()">
+        <option value="rating">Top rated</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+    </div>
+    <div id="hotels"></div>
+
+    <h2>Hotel owners</h2>
+    <div class="tour">
+      <h3>List your hotel on LepVision</h3>
+      <p>For registered hotel owners only. Your hotel appears in the list after we verify your registered address and business permit.</p>
+      <button class="btn" id="addHotelBtn" onclick="toggleRegister()">＋ Add your hotel</button>
+    </div>
+
+    <form id="regForm" style="display:none" onsubmit="return false">
+      <h2 style="margin-top:0">Owner registration</h2>
+      <p class="note" style="margin-top:0">Fields marked * are required. Use the exact address on your business permit.</p>
+
+      <label>Owner full name *</label>
+      <input id="rOwner">
+      <label>Hotel / business name *</label>
+      <input id="rHotel">
+      <label>Registered business address *</label>
+      <input id="rAddress" placeholder="Street, barangay, town, Marinduque">
+      <label>Town *</label>
+      <select id="rTown">
+        <option value="">Select town</option>
+        <option>Boac</option><option>Buenavista</option><option>Gasan</option>
+        <option>Mogpog</option><option>Santa Cruz</option><option>Torrijos</option>
+      </select>
+      <label>Business permit number *</label>
+      <input id="rPermit">
+      <label>Email *</label>
+      <input id="rEmail" type="email">
+      <label>Phone / WhatsApp / Viber</label>
+      <input id="rPhone">
+      <label>Star rating</label>
+      <select id="rStars">
+        <option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option>
+      </select>
+      <label>Starting nightly rate (PHP)</label>
+      <input id="rRate" type="number" min="0">
+      <label>Number of rooms</label>
+      <input id="rRooms" type="number" min="1">
+      <label>Short description</label>
+      <textarea id="rDesc" rows="3"></textarea>
+
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;color:var(--ink)">
+        <input type="checkbox" id="rConfirm" style="width:auto;margin-top:3px"> I confirm I am the registered owner or an authorized representative of this business.
+      </label>
+
+      <button class="btn" style="margin-top:14px" onclick="submitHotelRegistration()">Submit for verification</button>
+      <div class="msg" id="regMsg"></div>
+    </form>
+  </section>
+
+  <!-- RIDE (door-to-door) -->
+  <section id="ride" class="section">
+    <h2>Door-to-door reservation</h2>
+    <p class="note" style="margin-top:0">We pick you up at your exact address and take you to your destination. Choose a private vehicle, or a shared trike or jeepney.</p>
+
+    <form id="rideForm" onsubmit="return false">
+      <label>Full name *</label>
+      <input id="rName">
+      <label>Phone / WhatsApp / Viber *</label>
+      <input id="rPhone2">
+      <label>Email</label>
+      <input id="rEmail2" type="email">
+      <label>Exact pickup address *</label>
+      <input id="rPickupAddr" placeholder="House no., street, barangay, town">
+      <label>Destination *</label>
+      <select id="rDest" onchange="updateRide()"></select>
+      <label>Pickup date *</label>
+      <input id="rDate" type="date">
+      <label>Pickup time *</label>
+      <input id="rTime" type="time">
+      <label>Passengers *</label>
+      <input id="rPax" type="number" min="1" value="1" oninput="updateRide()">
+      <label>Ride type</label>
+      <select id="rType" onchange="updateRide()">
+        <option value="private">Private vehicle (door to door)</option>
+        <option value="trike">Shared trike (per person)</option>
+        <option value="jeep">Shared jeepney (per person)</option>
+      </select>
+      <label>Trip</label>
+      <select id="rTrip" onchange="updateRide()">
+        <option value="one">One way</option>
+        <option value="round">Round trip (same day)</option>
+      </select>
+      <label>Notes (luggage, child seat, accessibility)</label>
+      <textarea id="rNotes" rows="2"></textarea>
+
+      <div class="est">
+        <strong>Estimate</strong>
+        <ul id="rideLines"></ul>
+        <div class="total" id="rideTotal"></div>
+        <div class="note" style="color:#dfe9e2">Shared fares are estimates by distance. Private vehicles are charged as a day hire. Our team confirms the final price.</div>
+      </div>
+
+      <button class="btn" style="margin-top:14px" onclick="submitRide()">Reserve my ride</button>
+      <div class="msg" id="rideMsg"></div>
+    </form>
+  </section>
+
+  <!-- MAP -->
+  <section id="map" class="section">
+    <h2>Find your way</h2>
+    <p class="note" style="margin-top:0">Pick a place to see its address on the map and the estimated fare per person.</p>
+
+    <label>Place</label>
+    <select id="placeSelect" onchange="renderMapPlace()"></select>
+
+    <label>Distance from Boac town center (km), optional</label>
+    <input id="kmOverride" type="number" min="0" step="0.5" placeholder="Leave blank to use the estimate" oninput="renderMapPlace()">
+
+    <div class="map-wrap" style="margin-top:12px">
+      <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe>
+      <div class="map-info">
+        <h3 id="mapName"></h3>
+        <div class="addr" id="mapAddr"></div>
+        <div class="addr" id="mapKm"></div>
+        <div class="fare">
+          <div><b id="trikeFare"></b><span>Trike per person</span></div>
+          <div><b id="jeepFare"></b><span>Jeepney per person</span></div>
+        </div>
+        <p class="note" id="fareNote"></p>
+        <a class="ext" id="mapLink" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Chat -->
+<button class="chat-fab" id="chatFab" aria-label="Open chat" onclick="toggleChat()">💬</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="LepVision assistant">
+  <div class="chat-head">
+    <span>LepVision Assistant</span>
+    <button onclick="toggleChat()" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chips" id="chatChips"></div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" placeholder="Ask about tours, fares, rides…" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+/* ---------- CONFIG (mirrors the Apps Script CFG) ---------- */
+const CFG = {
+  COMPANY: 'LepVision Marinduque Destinations',
+  CURRENCY: 'PHP',
+  // Set to your Apps Script web app URL (doPost endpoint) to receive inquiries and ride bookings
+  ENDPOINT: '',
+  RATES: {
+    guide: 2500, permits: 150, butterfly: 500, farm: 400,
+    moriones: 350, beach: 300, wifi: 200
+  },
+  FLEET: [
+    { label: 'Luxury MPV', min: 1, max: 5, daily: 9000 },
+    { label: 'Spacious Van', min: 6, max: 12, daily: 6000 },
+    { label: 'Compact Bus / Coaster', min: 13, max: 25, daily: 9500 },
+    { label: 'Full-Size Coach', min: 26, max: 49, daily: 15000 }
+  ],
+  PICKUPS: ['Balanacan Port', 'Mogpog', 'Marinduque Airport (Gasan)', 'Hotel', 'Residence', 'Other'],
+  // Public fares: each started block of km counts as one fare
+  FARE: {
+    trike:  { perBlockKm: 3, pesos: 30 },
+    jeep:   { perBlockKm: 4, pesos: 20 }
+  }
+};
+
+/* Marinduque-only tours. Each has a rate key from CFG.RATES that is charged per pax.
+   address = how the place is shown to guests (replace with exact street address).
+   q = what Google Maps searches for (name + town gives the most exact pin).
+   km = estimated distance from Boac town center (replace with measured distance). */
+const TOURS = [
+  { id: 'Butterfly sanctuary', icon: '🦋', rate: 'butterfly',
+    desc: 'Walk among native butterflies and join a conservation workshop on the island.',
+    address: 'Boac, Marinduque', q: 'Butterfly sanctuary Boac Marinduque', km: 12 },
+  { id: 'Smart farming eco-tour', icon: '🌾', rate: 'farm',
+    desc: 'See modern, sustainable farming practices across Marinduque\'s countryside.',
+    address: 'Mogpog, Marinduque', q: 'Smart farming Mogpog Marinduque', km: 18 },
+  { id: 'Moriones heritage trail', icon: '🎭', rate: 'moriones',
+    desc: 'Follow the Moriones tradition and the island\'s living Lenten heritage.',
+    address: 'Boac, Marinduque', q: 'Moriones Festival Boac Marinduque', km: 2 },
+  { id: 'Beach getaway', icon: '🏖️', rate: 'beach',
+    desc: 'Relax on Marinduque\'s quiet coastline with local seafood and sunsets.',
+    address: 'Torrijos, Marinduque', q: 'Beach Torrijos Marinduque', km: 40 }
+];
+
+/* Sample hotels. Replace with your real partner hotels, rates and addresses.
+   price = estimated nightly rate (PHP) for a standard double room. */
+const HOTELS = [
+  { id: 'h1', name: 'Torrijos Beach Resort', area: 'Torrijos', stars: 4, rating: 8.7, reviews: 412,
+    price: 4500, icon: '🏝️', tags: ['Free cancellation', 'Breakfast included', 'Beachfront'],
+    desc: 'Seaside resort with pool, sunset views and easy access to the southern beaches.',
+    address: 'Torrijos, Marinduque', q: 'Torrijos Beach Resort Torrijos Marinduque', km: 40 },
+  { id: 'h2', name: 'Santa Cruz Seaside Villa', area: 'Santa Cruz', stars: 4, rating: 8.5, reviews: 268,
+    price: 5200, icon: '🌅', tags: ['Free cancellation', 'Pool'],
+    desc: 'Private villas with ocean views, ideal for families and longer stays.',
+    address: 'Santa Cruz, Marinduque', q: 'Santa Cruz Seaside Villa Santa Cruz Marinduque', km: 28 },
+  { id: 'h3', name: 'Boac Bayview Hotel', area: 'Boac', stars: 3, rating: 8.2, reviews: 190,
+    price: 2800, icon: '🏨', tags: ['Free Wi-Fi', 'Restaurant'],
+    desc: 'Central location in the provincial capital, close to heritage sites and shops.',
+    address: 'Boac, Marinduque', q: 'Boac Bayview Hotel Boac Marinduque', km: 2 },
+  { id: 'h4', name: 'Gasan Airport Lodge', area: 'Gasan', stars: 3, rating: 8.0, reviews: 133,
+    price: 2400, icon: '✈️', tags: ['Airport shuttle', 'Free Wi-Fi'],
+    desc: 'Convenient for early flights and arrivals at Marinduque Airport.',
+    address: 'Gasan, Marinduque', q: 'Marinduque Airport Gasan', km: 12 },
+  { id: 'h5', name: 'Mogpog Garden Inn', area: 'Mogpog', stars: 2, rating: 7.8, reviews: 97,
+    price: 1900, icon: '🌿', tags: ['Garden', 'Free Wi-Fi'],
+    desc: 'Quiet garden setting near the Moriones trail and local farms.',
+    address: 'Mogpog, Marinduque', q: 'Mogpog Garden Inn Mogpog Marinduque', km: 15 },
+  { id: 'h6', name: 'Buenavista Homestay', area: 'Buenavista', stars: 2, rating: 9.1, reviews: 156,
+    price: 1500, icon: '🏡', tags: ['Free cancellation', 'Breakfast included'],
+    desc: 'Family-run homestay with home-cooked meals and warm local hospitality.',
+    address: 'Buenavista, Marinduque', q: 'Buenavista Homestay Buenavista Marinduque', km: 20 }
+];
+
+/* Example shop items. Replace with your real products. */
+const PRODUCTS = [
+  { name: 'Butterfly field guide', price: 350, icon: '📘' },
+  { name: 'Local woven bag', price: 680, icon: '👜' },
+  { name: 'Moriones mask keychain', price: 150, icon: '🔑' },
+  { name: 'Organic farm honey 250ml', price: 290, icon: '🍯' },
+  { name: 'Reusable water bottle', price: 420, icon: '🧴' },
+  { name: 'Island postcard set', price: 120, icon: '🖼️' }
+];
+
+/* Every mappable place, tours first then hotels. */
+const PLACES = [
+  ...TOURS.map(t => ({ ref: t, name: `${t.icon} ${t.id}`, type: 'Tour' })),
+  ...HOTELS.map(h => ({ ref: h, name: h.name, type: 'Hotel' }))
+];
+function placeIndex(obj) { return PLACES.findIndex(p => p.ref === obj); }
+
+/* ---------- SHOP ---------- */
+let cart = 0;
+function renderShop() {
+  document.getElementById('products').innerHTML = PRODUCTS.map(p =>
+    `<div class="card"><div class="tag">${p.icon}</div><h3>${p.name}</h3>
+     <div class="price">${money(p.price)}</div>
+     <button class="btn ghost" onclick="addToCart()">Add to cart</button></div>`
+  ).join('');
+}
+function addToCart() {
+  cart++;
+  document.getElementById('cartCount').textContent = `Cart: ${cart} item${cart === 1 ? '' : 's'}`;
+}
+
+/* ---------- TOURS ---------- */
+function renderTours() {
+  document.getElementById('tours').innerHTML = TOURS.map(t =>
+    `<div class="tour"><h3>${t.icon} ${t.id}</h3><p>${t.desc}</p>
+     <div class="addr">📍 ${t.address}</div>
+     <div class="row"><span class="price">${money(CFG.RATES[t.rate])} per person</span>
+     <div style="display:flex;gap:8px">
+       <button class="btn ghost sm" onclick="openMap(${placeIndex(t)})">Map &amp; fare</button>
+       <button class="btn sm" onclick="bookTour('${t.id}')">Book</button>
+     </div></div></div>`
+  ).join('');
+}
+function renderInterests() {
+  document.getElementById('interests').innerHTML = TOURS.map(t =>
+    `<label><input type="checkbox" value="${t.id}" onchange="updateEstimate()"> ${t.id}</label>`
+  ).join('');
+  document.getElementById('pickup').innerHTML = CFG.PICKUPS.map(p => `<option>${p}</option>`).join('');
+}
+function bookTour(id) {
+  const box = [...document.querySelectorAll('#interests input')].find(i => i.value === id);
+  if (box) { box.checked = true; updateEstimate(); }
+  scrollToForm();
+}
+
+/* ---------- STAY ---------- */
+function renderAreaFilter() {
+  const areas = [...new Set(HOTELS.map(h => h.area))].sort();
+  document.getElementById('areaFilter').innerHTML =
+    `<option value="">All areas</option>` + areas.map(a => `<option>${a}</option>`).join('');
+}
+function renderHotels() {
+  const area = document.getElementById('areaFilter').value;
+  const sort = document.getElementById('sortBy').value;
+  let list = HOTELS.filter(h => !area || h.area === area);
+  if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+  if (sort === 'low') list.sort((a, b) => a.price - b.price);
+  if (sort === 'high') list.sort((a, b) => b.price - a.price);
+
+  document.getElementById('hotels').innerHTML = list.length ? list.map(h => `
+    <div class="hotel">
+      <div class="hotel-img">${h.icon}</div>
+      <div class="hotel-body">
+        <div class="stars">${'★'.repeat(h.stars)}</div>
+        <h3>${h.name}</h3>
+        <div class="area">📍 ${h.address}</div>
+        <div><span class="score">${h.rating.toFixed(1)}</span><span class="score-l">Excellent · ${h.reviews} reviews</span></div>
+        <p class="note">${h.desc}</p>
+        <div style="margin-top:8px">${h.tags.map(t => `<span class="pill ${t.startsWith('Free cancellation') ? 'good' : ''}">${t}</span>`).join('')}</div>
+        <div class="row">
+          <div>
+            <div class="price">${money(h.price)} <span class="est-tag">/ night</span></div>
+            <div class="est-tag">Estimated price</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn ghost sm" onclick="openMap(${placeIndex(h)})">Map &amp; fare</button>
+            <button class="btn sm" onclick="bookHotel('${h.id}')">Book</button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('') : `<p class="note">No hotels in this area yet.</p>`;
+}
+function bookHotel(id) {
+  document.getElementById('hotel').value = id;
+  if (!parseInt(document.getElementById('nights').value, 10)) {
+    const days = Math.max(1, parseInt(document.getElementById('days').value, 10) || 1);
+    document.getElementById('nights').value = Math.max(1, days - 1);
+  }
+  updateEstimate();
+  scrollToForm();
+}
+function renderHotelSelect() {
+  document.getElementById('hotel').innerHTML =
+    `<option value="">No hotel (I will arrange my own)</option>` +
+    HOTELS.map(h => `<option value="${h.id}">${h.name} (${h.area}) · ${money(h.price)}/night</option>`).join('');
+}
+
+/* ---------- HOTEL OWNER REGISTRATION ---------- */
+function toggleRegister() {
+  const form = document.getElementById('regForm');
+  const show = form.style.display === 'none';
+  form.style.display = show ? 'block' : 'none';
+  document.getElementById('addHotelBtn').textContent = show ? 'Close' : '＋ Add your hotel';
+  if (show) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+async function submitHotelRegistration() {
+  const v = id => document.getElementById(id).value.trim();
+  const msg = document.getElementById('regMsg');
+  const required = ['rOwner', 'rHotel', 'rAddress', 'rTown', 'rPermit', 'rEmail'];
+  if (required.some(id => !v(id))) { alert('Please complete all required fields (marked *).'); return; }
+  if (!document.getElementById('rConfirm').checked) {
+    alert('Please confirm you are the registered owner or an authorized representative.');
+    return;
+  }
+  const payload = {
+    type: 'hotel_registration',
+    status: 'pending',
+    owner: v('rOwner'),
+    hotel: v('rHotel'),
+    address: v('rAddress'),
+    town: v('rTown'),
+    permit: v('rPermit'),
+    email: v('rEmail'),
+    phone: v('rPhone'),
+    stars: v('rStars'),
+    rate: v('rRate'),
+    rooms: v('rRooms'),
+    desc: v('rDesc'),
+    submitted: new Date().toISOString()
+  };
+  try {
+    if (CFG.ENDPOINT) {
+      await fetch(CFG.ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
+    }
+    msg.textContent = `Thank you! ${payload.hotel} is submitted for verification. We will email ${payload.email} once the listing is live.`;
+    msg.style.display = 'block';
+    document.getElementById('regForm').reset();
+  } catch (err) {
+    msg.textContent = 'Something went wrong. Please try again or message us directly.';
+    msg.style.display = 'block';
+  }
+}
+
+/* ---------- DOOR-TO-DOOR RIDE ---------- */
+function renderRideDest() {
+  document.getElementById('rDest').innerHTML =
+    PLACES.map((p, i) => `<option value="${i}">${p.name} (${p.type})</option>`).join('');
+  const today = new Date().toISOString().slice(0, 10);
+  document.getElementById('rDate').min = today;
+}
+function rideQuote() {
+  const pax = Math.max(1, parseInt(document.getElementById('rPax').value, 10) || 1);
+  const dest = PLACES[parseInt(document.getElementById('rDest').value, 10)] || PLACES[0];
+  const km = dest.ref.km;
+  const type = document.getElementById('rType').value;
+  const legs = document.getElementById('rTrip').value === 'round' ? 2 : 1;
+  const lines = [];
+
+  if (type === 'private') {
+    const veh = recommendVehicle(pax);
+    lines.push([`${veh.label}, door to door (day hire)`, veh.daily]);
+  } else {
+    const f = fareFor(km);
+    const per = type === 'trike' ? f.trike : f.jeep;
+    const label = type === 'trike' ? 'Trike' : 'Jeepney';
+    lines.push([`${label}: ${pax} pax × ${legs} way(s), about ${km} km`, per * pax * legs]);
+  }
+  const total = lines.reduce((s, l) => s + l[1], 0);
+  return { lines, total, pax, legs, km, type, dest };
+}
+function updateRide() {
+  const q = rideQuote();
+  document.getElementById('rideLines').innerHTML =
+    q.lines.map(l => `<li><span>${l[0]}</span><span>${money(l[1])}</span></li>`).join('');
+  document.getElementById('rideTotal').textContent = `Total: ${money(q.total)}`;
+}
+async function submitRide() {
+  const v = id => document.getElementById(id).value.trim();
+  const msg = document.getElementById('rideMsg');
+  const required = ['rName', 'rPhone2', 'rPickupAddr', 'rDate', 'rTime'];
+  if (required.some(id => !v(id))) { alert('Please complete all required fields (marked *).'); return; }
+
+  const q = rideQuote();
+  const reference = 'RIDE-' + Date.now().toString(36).toUpperCase();
+  const payload = {
+    type: 'door_to_door',
+    reference,
+    submitted: new Date().toISOString(),
+    name: v('rName'),
+    phone: v('rPhone2'),
+    email: v('rEmail2'),
+    pickup: v('rPickupAddr'),
+    destination: q.dest.ref.name || q.dest.name,
+    date: v('rDate'),
+    time: v('rTime'),
+    pax: q.pax,
+    rideType: q.type,
+    roundTrip: q.legs === 2 ? 'Yes' : 'No',
+    estimate: q.total,
+    notes: v('rNotes')
+  };
+  try {
+    if (CFG.ENDPOINT) {
+      await fetch(CFG.ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
+    }
+    msg.textContent = `Ride reserved. Your reference is ${reference}. We will confirm your pickup time with you by ${payload.phone} shortly.`;
+    msg.style.display = 'block';
+    document.getElementById('rideForm').reset();
+    document.getElementById('rPax').value = 1;
+    updateRide();
+  } catch (err) {
+    msg.textContent = 'Something went wrong. Please try again or message us directly.';
+    msg.style.display = 'block';
+  }
+}
+
+/* ---------- MAP & FARE ---------- */
+function fareFor(km) {
+  const k = Math.max(0.5, km);
+  const trike = Math.ceil(k / CFG.FARE.trike.perBlockKm) * CFG.FARE.trike.pesos;
+  const jeep = Math.ceil(k / CFG.FARE.jeep.perBlockKm) * CFG.FARE.jeep.pesos;
+  return { trike, jeep };
+}
+function renderPlaceSelect() {
+  document.getElementById('placeSelect').innerHTML =
+    PLACES.map((p, i) => `<option value="${i}">${p.name} (${p.type})</option>`).join('');
+}
+function openMap(index) {
+  document.getElementById('placeSelect').value = index;
+  document.getElementById('kmOverride').value = '';
+  showTab('map');
+  renderMapPlace();
+}
+function renderMapPlace() {
+  const p = PLACES[parseInt(document.getElementById('placeSelect').value, 10)] || PLACES[0];
+  const ref = p.ref;
+  const override = parseFloat(document.getElementById('kmOverride').value);
+  const km = !isNaN(override) && override >= 0 ? override : ref.km;
+  const fare = fareFor(km);
+  const q = encodeURIComponent(ref.q);
+
+  document.getElementById('mapFrame').src = `https://www.google.com/maps?q=${q}&output=embed`;
+  document.getElementById('mapLink').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+  document.getElementById('mapName').textContent = p.name;
+  document.getElementById('mapAddr').textContent = `📍 ${ref.address}`;
+  document.getElementById('mapKm').textContent = `About ${km} km from Boac town center${isNaN(override) ? ' (estimated)' : ' (your figure)'}`;
+  document.getElementById('trikeFare').textContent = money(fare.trike);
+  document.getElementById('jeepFare').textContent = money(fare.jeep);
+  document.getElementById('fareNote').textContent =
+    `Trike: ₱30 per 3 km. Jeepney: ₱20 per 4 km. Each started block counts as one fare. Actual fares may vary.`;
+}
+
+/* ---------- ESTIMATE ---------- */
+function recommendVehicle(pax) {
+  const fit = CFG.FLEET.find(f => pax >= f.min && pax <= f.max);
+  if (fit) return { label: fit.label, daily: fit.daily };
+  const big = CFG.FLEET[CFG.FLEET.length - 1];
+  const n = Math.ceil(pax / big.max);
+  return { label: `${n} x ${big.label}`, daily: big.daily * n };
+}
+
+function estimate() {
+  const pax = Math.max(1, parseInt(document.getElementById('pax').value, 10) || 1);
+  const days = Math.max(1, parseInt(document.getElementById('days').value, 10) || 1);
+  const nights = Math.max(0, parseInt(document.getElementById('nights').value, 10) || 0);
+  const hotelId = document.getElementById('hotel').value;
+  const picked = [...document.querySelectorAll('#interests input:checked')].map(i => i.value);
+  const veh = recommendVehicle(pax);
+  const lines = [
+    [`Private transfer: ${veh.label} x ${days} day(s)`, veh.daily * days],
+    [`Local guide x ${days} day(s)`, CFG.RATES.guide * days],
+    [`Permits/fees (${pax} pax)`, CFG.RATES.permits * pax]
+  ];
+  const hotel = HOTELS.find(h => h.id === hotelId);
+  if (hotel && nights > 0) {
+    const rooms = Math.ceil(pax / 2);
+    lines.push([`${hotel.name}: ${rooms} room(s) x ${nights} night(s)`, hotel.price * rooms * nights]);
+  }
+  TOURS.forEach(t => {
+    if (picked.includes(t.id)) lines.push([`${t.id} (${pax} pax)`, CFG.RATES[t.rate] * pax]);
+  });
+  const total = lines.reduce((s, l) => s + l[1], 0);
+  return { lines, total };
+}
+
+function updateEstimate() {
+  const e = estimate();
+  document.getElementById('estLines').innerHTML = e.lines.map(l =>
+    `<li><span>${l[0]}</span><span>${money(l[1])}</span></li>`).join('');
+  document.getElementById('estTotal').textContent = `Total: ${money(e.total)}`;
+}
+
+/* ---------- INQUIRY ---------- */
+async function submitInquiry() {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('msg');
+  if (!name || !email) { alert('Please enter your name and email.'); return; }
+  const e = estimate();
+  const hotel = HOTELS.find(h => h.id === document.getElementById('hotel').value);
+  const payload = {
+    name, email,
+    phone: document.getElementById('phone').value.trim(),
+    pax: document.getElementById('pax').value,
+    start: document.getElementById('start').value,
+    days: document.getElementById('days').value,
+    interests: [...document.querySelectorAll('#interests input:checked')].map(i => i.value).join(', '),
+    hotel: hotel ? hotel.name : '',
+    nights: document.getElementById('nights').value,
+    pickup: document.getElementById('pickup').value,
+    notes: document.getElementById('notes').value.trim(),
+    estimate: e.total
+  };
+  try {
+    if (CFG.ENDPOINT) {
+      await fetch(CFG.ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
+    }
+    msg.textContent = `Thank you, ${name}! A consultant will send your itinerary to ${email} within 24 hours.`;
+    msg.style.display = 'block';
+  } catch (err) {
+    msg.textContent = 'Something went wrong. Please try again or message us directly.';
+    msg.style.display = 'block';
+  }
+}
+
+function scrollToForm() {
+  showTab('park');
+  setTimeout(() => document.getElementById('start').scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
+}
+
+function money(n) { return CFG.CURRENCY + ' ' + Number(n).toLocaleString('en-PH'); }
+
+/* ---------- TABS ---------- */
+function showTab(tab) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  document.querySelectorAll('.section').forEach(s => s.classList.toggle('on', s.id === tab));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('nav button').forEach(btn =>
+  btn.addEventListener('click', () => showTab(btn.dataset.tab))
+);
+
+/* ---------- CHAT ---------- */
+const CHAT_GREETING = "Hi! 👋 I can help with tours, hotels, door-to-door rides, fares and booking. What would you like to do?";
+const CHAT_FALLBACK = "I'm not sure about that yet. You can reserve a ride, book a tour, or send an inquiry, and our team will reply within 24 hours.";
+
+const CHAT_FAQ = [
+  { keys: ['ride', 'door', 'pickup', 'pick up', 'transfer', 'airport', 'balanacan', 'car', 'trike', 'jeep'],
+    reply: "We offer door-to-door rides. We pick you up at your exact address and take you to your destination.\n\nChoose a private vehicle, or a shared trike or jeepney for a lower fare.",
+    actions: [{ label: 'Reserve a ride', go: 'ride' }] },
+  { keys: ['fare', 'fares', 'how much to get', 'jeepney fare'],
+    reply: "Estimated shared fares per person:\n• Trike: ₱30 per 3 km\n• Jeepney: ₱20 per 4 km\n\nEach started block counts as one fare. Actual fares may vary.",
+    actions: [{ label: 'Open map & fares', go: 'map' }] },
+  { keys: ['tour', 'butterfly', 'farm', 'moriones', 'beach', 'activity'],
+    reply: "We offer four Marinduque experiences: the Butterfly sanctuary, the Smart farming eco-tour, the Moriones heritage trail, and a Beach getaway.",
+    actions: [{ label: 'See tours', go: 'park' }] },
+  { keys: ['hotel', 'stay', 'room', 'accommodation', 'sleep'],
+    reply: "We list hotels across Marinduque with estimated nightly rates. Each hotel's final price is confirmed when you book.",
+    actions: [{ label: 'See hotels', go: 'stay' }] },
+  { keys: ['map', 'address', 'where', 'location'],
+    reply: "Open the Map tab to see any place's address, its distance from Boac, and the estimated fare per person.",
+    actions: [{ label: 'Open map', go: 'map' }] },
+  { keys: ['price', 'cost', 'rate', 'fee', 'quote'],
+    reply: "Prices depend on group size, days, and what you choose. The booking form shows an instant estimate, and our team confirms the final price within 24 hours.",
+    actions: [{ label: 'Open booking form', go: 'park' }] },
+  { keys: ['book', 'reserve', 'booking', 'trip'],
+    reply: "What would you like to book?",
+    actions: [{ label: 'Book a tour', go: 'park' }, { label: 'Reserve a hotel', go: 'stay' }, { label: 'Reserve a ride', go: 'ride' }] },
+  { keys: ['contact', 'whatsapp', 'viber', 'email', 'phone', 'call'],
+    reply: "Send your details through the booking form or ride form. Include your WhatsApp or Viber number so we can reply faster.",
+    actions: [{ label: 'Book a tour', go: 'park' }, { label: 'Reserve a ride', go: 'ride' }] },
+  { keys: ['hotel owner', 'list my hotel', 'register hotel', 'owner'],
+    reply: "Registered hotel owners can add a listing from the Stay tab. Listings go live after we verify the registered address and business permit.",
+    actions: [{ label: 'Go to Stay', go: 'stay' }] }
+];
+
+const CHAT_CHIPS = ['Tours', 'Fares', 'Rides', 'Book a trip'];
+let chatStarted = false;
+
+function toggleChat() {
+  const panel = document.getElementById('chatPanel');
+  const opening = !panel.classList.contains('open');
+  panel.classList.toggle('open', opening);
+  if (opening) {
+    if (!chatStarted) startChat();
+    document.getElementById('chatInput').focus();
+  }
+}
+function closeChat() {
+  document.getElementById('chatPanel').classList.remove('open');
+}
+
+function startChat() {
+  chatStarted = true;
+  addBubble(CHAT_GREETING, 'bot');
+  document.getElementById('chatChips').innerHTML = CHAT_CHIPS
+    .map(c => `<button type="button" data-q="${c}">${c}</button>`).join('');
+}
+
+function addBubble(text, cls) {
+  const body = document.getElementById('chatBody');
+  const b = document.createElement('div');
+  b.className = 'bubble ' + cls;
+  b.textContent = text;
+  body.appendChild(b);
+  body.scrollTop = body.scrollHeight;
+}
+
+function addActions(list) {
+  const body = document.getElementById('chatBody');
+  const row = document.createElement('div');
+  row.className = 'actrow';
+  row.innerHTML = list.map(a => `<button type="button" data-go="${a.go}">${a.label}</button>`).join('');
+  body.appendChild(row);
+  body.scrollTop = body.scrollHeight;
+}
+
+function chatAnswer(text) {
+  const s = text.toLowerCase();
+  const hit = CHAT_FAQ.find(f => f.keys.some(k => s.includes(k)));
+  return hit || { reply: CHAT_FALLBACK, actions: [{ label: 'Reserve a ride', go: 'ride' }, { label: 'Book a tour', go: 'park' }] };
+}
+
+function ask(text) {
+  if (!text.trim()) return;
+  addBubble(text, 'me');
+  const a = chatAnswer(text);
+  setTimeout(() => {
+    addBubble(a.reply, 'bot');
+    if (a.actions) addActions(a.actions);
+  }, 300);
+}
+
+document.getElementById('chatForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const input = document.getElementById('chatInput');
+  ask(input.value);
+  input.value = '';
+});
+
+document.getElementById('chatChips').addEventListener('click', e => {
+  if (e.target.dataset.q) ask(e.target.dataset.q);
+});
+
+document.getElementById('chatBody').addEventListener('click', e => {
+  const go = e.target.dataset.go;
+  if (go) {
+    closeChat();
+    showTab(go);
+  }
+});
+
+/* ---------- START ---------- */
+renderShop();
+renderTours();
+renderInterests();
+renderAreaFilter();
+renderHotelSelect();
+renderHotels();
+renderPlaceSelect();
+renderRideDest();
+updateRide();
+renderMapPlace();
+updateEstimate();
+</script>
+</body>
+</html>
