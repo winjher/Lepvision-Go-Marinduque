@@ -563,7 +563,55 @@ const HOTELS = [
   { id: 'h6', name: 'Buenavista Homestay', area: 'Buenavista', stars: 2, rating: 9.1, reviews: 156,
     price: 1500, icon: '🏡', tags: ['Free cancellation', 'Breakfast included'],
     desc: 'Family-run homestay with home-cooked meals and warm local hospitality.',
-    address: 'Buenavista, Marinduque', q: 'Buenavista Homestay Buenavista Marinduque', km: 20 }
+    address: 'Buenavista, Marinduque', q: 'Buenavista Homestay Buenavista Marinduque', km: 20 },
+
+  /* Boac */
+  { id: 'h7', name: 'Balar Hotel and Spa', area: 'Boac', stars: 3, rating: 8.7, reviews: 47,
+    price: 4000, icon: '💆', tags: ['Spa', 'Restaurant', 'Private beach', 'Free Wi-Fi'],
+    desc: 'Beachfront spa hotel near the Port of Balanacan, with a garden, terrace and restaurant.',
+    address: 'Brgy. Balaring, Boac, Marinduque', q: 'Balar Hotel and Spa Boac Marinduque', km: 4 },
+  { id: 'h8', name: 'The Boac Hotel', area: 'Boac', stars: 2, rating: 8.2, reviews: 0,
+    price: 2000, icon: '🏛️', tags: ['Historic', 'Budget friendly'],
+    desc: 'The oldest hotel in Marinduque, with only 16 rooms. Book early, especially during Holy Week.',
+    address: 'Corner Deogracias St., San Miguel, Boac, Marinduque', q: 'The Boac Hotel Boac Marinduque', km: 1 },
+  { id: 'h9', name: 'Hotel Zenturia', area: 'Boac', stars: 3, rating: 7.4, reviews: 6,
+    price: 2400, icon: '🏨', tags: ['Free Wi-Fi', 'Bar'],
+    desc: 'Friendly, budget-friendly stay with a bar and Wi-Fi in public areas.',
+    address: 'Brgy. Isok 1, Boac, Marinduque', q: 'Hotel Zenturia Isok Boac Marinduque', km: 3 },
+  { id: 'h10', name: 'Marina Marinduque Hotel and Resort', area: 'Boac', stars: 3, rating: 0, reviews: 0,
+    price: 3000, icon: '🌊', tags: ['Free breakfast', 'Free Wi-Fi', 'Free parking'],
+    desc: 'Beachside hotel in Balaring with complimentary breakfast, Wi-Fi and parking.',
+    address: 'Balaring Beach Side, Boac, Marinduque', q: 'Marina Marinduque Hotel and Resort Boac', km: 4 },
+
+  /* Gasan */
+  { id: 'h11', name: 'Luxor Resort and Restaurant', area: 'Gasan', stars: 3, rating: 0, reviews: 0,
+    price: 3500, icon: '🏖️', tags: ['Beach', 'Garden', 'Free Wi-Fi', 'Free parking'],
+    desc: 'Beachfront 3-star resort with villa-style rooms, a garden, bar and restaurant.',
+    address: 'Gasan, Marinduque', q: 'Luxor Resort and Restaurant Gasan Marinduque', km: 12 },
+
+  /* Poctoy Beach, Torrijos */
+  { id: 'h12', name: 'Amara Resort and Beach Villas', area: 'Torrijos', stars: 4, rating: 0, reviews: 0,
+    price: 9000, icon: '🌴', tags: ['Luxury', 'Beach villas'],
+    desc: 'Luxury beach villas near Poctoy White Beach, known for their indigenous-inspired architecture and interiors.',
+    address: 'Poctoy, Torrijos, Marinduque', q: 'Amara Resort and Beach Villas Torrijos Marinduque', km: 40 },
+  { id: 'h13', name: 'Katala Beach Resort', area: 'Torrijos', stars: 3, rating: 0, reviews: 0,
+    price: 3000, icon: '🏝️', tags: ['On the beach', 'Restaurant', 'Bar', 'Boat rental'],
+    desc: 'Resort right on Poctoy White Beach, with air-conditioned rooms, a restaurant, bar and boat rental.',
+    address: 'Poctoy, Torrijos, Marinduque', q: 'Katala Beach Resort Poctoy Torrijos Marinduque', km: 40 },
+  { id: 'h14', name: 'Club Marinduque', area: 'Torrijos', stars: 3, rating: 0, reviews: 0,
+    price: 3500, icon: '🏊', tags: ['Pool', 'On the beach', 'Air-conditioned'],
+    desc: 'Beachfront resort at Poctoy with a pool and large rooms.',
+    address: 'Poctoy, Torrijos, Marinduque', q: 'Club Marinduque Poctoy Torrijos Marinduque', km: 40 },
+
+  /* Maniwaya Island, Santa Cruz (boat transfer from Buyabod Port) */
+  { id: 'h15', name: 'Islas Moriones Beach Resort', area: 'Maniwaya Island', stars: 3, rating: 0, reviews: 0,
+    price: 3500, icon: '🏝️', tags: ['Beachfront', 'Pool', 'Free breakfast', 'Restaurant'],
+    desc: 'Beachfront resort on Maniwaya Island with an outdoor pool, restaurant and free breakfast. Boat transfer from Buyabod Port required.',
+    address: 'Sitio Baguio 2, Brgy. Maniwaya, Santa Cruz, Marinduque', q: 'Islas Moriones Beach Resort Maniwaya Santa Cruz Marinduque', km: 35 },
+  { id: 'h16', name: 'Wawie\'s Beach Resort', area: 'Maniwaya Island', stars: 2, rating: 0, reviews: 0,
+    price: 1200, icon: '🛖', tags: ['Beachfront', 'Native cottages'],
+    desc: 'Beachfront resort with native cottages on Maniwaya Island. Boat transfer from Buyabod Port required.',
+    address: 'Maniwaya Island, Santa Cruz, Marinduque', q: 'Wawie\'s Beach Resort Maniwaya Island Santa Cruz', km: 35 }
 ];
 
 /* Example shop items. Replace with your real products. */
@@ -712,7 +760,7 @@ function renderHotels() {
         <div class="stars">${'★'.repeat(h.stars)}</div>
         <h3>${h.name}</h3>
         <div class="area">📍 ${h.address}</div>
-        <div><span class="score">${h.rating.toFixed(1)}</span><span class="score-l">Excellent · ${h.reviews} reviews</span></div>
+        ${h.reviews ? `<div><span class="score">${h.rating.toFixed(1)}</span><span class="score-l">${h.rating >= 8.5 ? 'Excellent' : 'Good'} · ${h.reviews} reviews</span></div>` : '<div class="score-l">New listing · rating pending</div>'}
         <p class="note">${h.desc}</p>
         <div style="margin-top:8px">${h.tags.map(t => `<span class="pill ${t.startsWith('Free cancellation') ? 'good' : ''}">${t}</span>`).join('')}</div>
         <div class="row">
