@@ -5,47 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>GO Marinduque</title>
   <style id="nature-android-theme">
-    /* Nature-Lover Android Material Theme: Lavender, Green, White Details, Orange */
     :root{
-      --green:#2e6b45;
-      --green-d:#1d442c;
-      --lavender:#9b72cf;
-      --lavender-d:#754da8;
-      --orange:#f28500;
-      --sand:#f4f7f5;
-      --ink:#1b2820;
-      --muted:#586d5f;
-      --card:#ffffff;
-      --line:#d3e2d7;
-      --accent:#f28500;
-      --safe-t:env(safe-area-inset-top,0px);
-      --safe-b:env(safe-area-inset-bottom,0px);
+      --green:#2e6b45;--green-d:#1d442c;--lavender:#9b72cf;--lavender-d:#754da8;--orange:#f28500;
+      --sand:#f4f7f5;--ink:#1b2820;--muted:#586d5f;--card:#ffffff;--line:#d3e2d7;--accent:#f28500;
+      --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
     }
     @media (prefers-color-scheme:dark){
       :root:not([data-theme="light"]){
-        --sand:#111a14;
-        --ink:#f0f5f2;
-        --muted:#a0b5a8;
-        --card:#18261d;
-        --line:#263d2f;
-        --green:#40935d;
-        --green-d:#2e6b45;
-        --lavender:#b490e6;
-        --orange:#ff9d3b;
-        --accent:#ff9d3b;
+        --sand:#111a14;--ink:#f0f5f2;--muted:#a0b5a8;--card:#18261d;--line:#263d2f;
+        --green:#40935d;--green-d:#2e6b45;--lavender:#b490e6;--orange:#ff9d3b;--accent:#ff9d3b;
       }
     }
     :root[data-theme="dark"]{
-      --sand:#111a14;
-      --ink:#f0f5f2;
-      --muted:#a0b5a8;
-      --card:#18261d;
-      --line:#263d2f;
-      --green:#40935d;
-      --green-d:#2e6b45;
-      --lavender:#b490e6;
-      --orange:#ff9d3b;
-      --accent:#ff9d3b;
+      --sand:#111a14;--ink:#f0f5f2;--muted:#a0b5a8;--card:#18261d;--line:#263d2f;
+      --green:#40935d;--green-d:#2e6b45;--lavender:#b490e6;--orange:#ff9d3b;--accent:#ff9d3b;
     }
 
     *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -65,9 +38,8 @@
     h2::before{content:"🌿";font-size:1rem}
 
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .card, .tour, .hotel, form, .map-wrap{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 16px rgba(46,107,69,.05);transition:transform .2s ease,box-shadow .2s ease}
-    .card:hover, .tour:hover, .hotel:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(155,114,207,.12)}
-
+    .card,.tour,.hotel,form,.map-wrap{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 16px rgba(46,107,69,.05);transition:transform .2s ease,box-shadow .2s ease}
+    .card:hover,.tour:hover,.hotel:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(155,114,207,.12)}
     .card .tag{font-size:1.6rem}
     .card h3{margin:0;font-size:.95rem}
     .card p{margin:0;font-size:.8rem;color:var(--muted);line-height:1.4}
@@ -126,6 +98,8 @@
     .fare span{font-size:.78rem;color:var(--muted)}
     .ext{display:inline-block;margin-top:10px;font-size:.88rem;color:var(--lavender);font-weight:700;text-decoration:none}
 
+    .log{font-size:.78rem;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line);word-break:break-word}
+
     /* ---------- Chat ---------- */
     .chat-fab{position:fixed;right:16px;bottom:calc(16px + var(--safe-b));width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--lavender));color:#fff;border:3px solid #fff;font-size:1.6rem;padding:0;box-shadow:0 6px 20px rgba(155,114,207,.35);cursor:pointer;z-index:50}
     .chat-panel{position:fixed;right:16px;bottom:calc(84px + var(--safe-b));width:min(360px,calc(100vw - 32px));height:min(480px,70vh);background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.15);display:none;flex-direction:column;overflow:hidden;z-index:50}
@@ -145,21 +119,16 @@
     .chat-form button{width:auto;margin:0;padding:10px 14px;background:var(--green);color:#fff;border:0;border-radius:12px;font-weight:700;cursor:pointer}
   </style>
   <style id="moriones-theme">
-    /* Moriones festival theme: crimson, gold, cream, forest green */
     :root{--green:#b3261e;--green-d:#7a1410;--sand:#fff6e5;--ink:#2b1a12;--muted:#7a5c4a;--card:#fffdf7;--line:#f0d28a;--accent:#f2b705}
     @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sand:#2a1510;--ink:#fbeed8;--muted:#d6b89a;--card:#3a1d16;--line:#6b3a22;--green:#e0503f;--green-d:#f07a66;--accent:#f2b705}}
     :root[data-theme="dark"]{--sand:#2a1510;--ink:#fbeed8;--muted:#d6b89a;--card:#3a1d16;--line:#6b3a22;--green:#e0503f;--green-d:#f07a66;--accent:#f2b705}
 
-
     body{background-color:var(--sand);background-image:radial-gradient(circle at 1px 1px,rgba(179,38,30,.08) 1px,transparent 0);background-size:22px 22px;overflow-x:hidden}
-
 
     header{background:linear-gradient(135deg,#b3261e 0%,#7a1410 55%,#2f5a24 100%);position:relative;overflow:hidden;padding:44px 16px 22px;border-bottom:4px solid var(--accent);text-align:center}
     header h1{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;letter-spacing:.5px;color:#fff7e0;text-shadow:0 2px 0 rgba(0,0,0,.3)}
     header p{color:#ffe9b0;opacity:1}
 
-
-    /* Bunting strung across the top of the header */
     .bunting{position:absolute;top:0;left:0;right:0;height:40px;pointer-events:none}
     .bunting::before{content:"";position:absolute;top:6px;left:0;right:0;border-top:2px solid rgba(255,235,180,.8);transform:rotate(-1deg)}
     .bunting span{position:absolute;top:8px;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:26px solid #f2b705;transform-origin:50% 0;animation:sway 3.5s ease-in-out infinite alternate}
@@ -168,27 +137,21 @@
     .bunting span:nth-child(4n+4){border-top-color:#7a3e9d}
     @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 
-
-    /* Mask accents */
     .deco{position:absolute;top:40px;font-size:2.4rem;opacity:.95;pointer-events:none;animation:bob 4s ease-in-out infinite}
     .deco.l{left:12px;transform:rotate(-10deg)}
     .deco.r{right:12px;transform:rotate(10deg);animation-delay:-2s}
     @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 
-
     nav{background:var(--card);border-bottom:3px solid var(--line)}
     nav button{color:var(--muted)}
     nav button.on{color:var(--green);border-bottom-color:var(--accent)}
 
-
     h2{font-family:Georgia,"Times New Roman",serif;color:var(--green-d);display:flex;align-items:center;gap:8px}
     h2::after{content:"";flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--accent),transparent)}
-
 
     .btn{background:linear-gradient(135deg,#b3261e,#7a1410);box-shadow:0 3px 0 #4a0c09;letter-spacing:.2px}
     .btn:active{transform:translateY(2px);box-shadow:none}
     .btn.ghost{background:var(--card);color:var(--green);border:2px solid var(--green);box-shadow:none}
-
 
     .card,.tour,.hotel,form,.map-wrap{background:var(--card);border-color:var(--line);box-shadow:0 4px 0 rgba(122,20,16,.08)}
     .tour{border-top:5px solid var(--accent)}
@@ -208,29 +171,23 @@
     .chat-head{background:linear-gradient(135deg,#b3261e,#7a1410)}
     .chat-fab{background:linear-gradient(135deg,#f2b705,#b3261e);border:3px solid #fff;box-shadow:0 4px 14px rgba(122,20,16,.4)}
 
-
-    /* Flying butterflies */
-    .bfly{position:fixed;left:0;top:0;z-index:40;pointer-events:none;font-size:22px;will-change:transform;
-     animation:fly var(--dur) linear var(--delay) infinite}
+    .bfly{position:fixed;left:0;top:0;z-index:40;pointer-events:none;font-size:22px;will-change:transform;animation:fly var(--dur) linear var(--delay) infinite}
     .bfly span{display:inline-block;animation:flap var(--flap) ease-in-out infinite alternate}
     @keyframes fly{
-     0%{transform:translate(-10vw,var(--y0))}
-     50%{transform:translate(50vw,calc(var(--y0) + var(--rise)))}
-     100%{transform:translate(110vw,var(--y0))}
+      0%{transform:translate(-10vw,var(--y0))}
+      50%{transform:translate(50vw,calc(var(--y0) + var(--rise)))}
+      100%{transform:translate(110vw,var(--y0))}
     }
     @keyframes flap{from{transform:scaleX(1) rotate(-6deg)}to{transform:scaleX(.3) rotate(6deg)}}
 
-
     @media (prefers-reduced-motion:reduce){
-     .bfly,.bunting span,.deco{display:none;animation:none}
+      .bfly,.bunting span,.deco{display:none;animation:none}
     }
   </style>
   <style id="cool-light-palette">
-    /* Softer, cooler palette: mint, teal and sea-glass, with gentle festive gold */
     :root{--green:#3f8f8a;--green-d:#2d6b68;--sand:#f1f8f7;--ink:#22363a;--muted:#5f7b7d;--card:#ffffff;--line:#d3e8e4;--accent:#f3d27a}
     @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sand:#0f1f1e;--ink:#e4f2ef;--muted:#9dbcb8;--card:#172b29;--line:#2c4a47;--green:#7fd1c6;--green-d:#a6e3da;--accent:#f3d27a}}
     :root[data-theme="dark"]{--sand:#0f1f1e;--ink:#e4f2ef;--muted:#9dbcb8;--card:#172b29;--line:#2c4a47;--green:#7fd1c6;--green-d:#a6e3da;--accent:#f3d27a}
-
 
     body{background-color:var(--sand);background-image:radial-gradient(circle at 1px 1px,rgba(63,143,138,.10) 1px,transparent 0)}
     header{background:linear-gradient(135deg,#5aa9a0 0%,#3f8f8a 55%,#8fbfa8 100%)}
@@ -263,7 +220,6 @@
 </head>
 <body>
 
-
 <header>
   <div class="bunting" aria-hidden="true">
     <span style="left:2%"></span><span style="left:9%"></span><span style="left:16%"></span><span style="left:23%"></span>
@@ -277,7 +233,6 @@
   <p>Butterflies, farms, heritage, hotels and beaches of Marinduque</p>
 </header>
 
-
 <nav>
   <button type="button" class="on" data-tab="shop" onclick="showTab('shop')">🛍️ Shop</button>
   <button type="button" data-tab="park" onclick="showTab('park')">🌿 Tours</button>
@@ -286,25 +241,21 @@
   <button type="button" data-tab="map" onclick="showTab('map')">🗺️ Map</button>
 </nav>
 
-
 <main>
-
 
   <!-- SHOP -->
   <section id="shop" class="section on">
     <h2>Shop</h2>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap">
       <div class="cart" id="cartCount">Cart: 0 items</div>
       <button type="button" class="btn sm ghost" onclick="openCartModal()">🛒 View Cart</button>
     </div>
-
 
     <div class="sort" style="margin-bottom:12px">
       <select id="sellerFilter" aria-label="Filter by seller" onchange="renderShop()">
         <option value="">All marketplaces &amp; sellers</option>
       </select>
     </div>
-
 
     <div class="grid" id="products"></div>
 
@@ -313,14 +264,12 @@
     <div class="tour">
       <h3>Open your shop on LepVision</h3>
       <p>Add products with a photo, price and stock count. Only verified sellers are listed.</p>
-      <button class="btn" id="sellBtn" onclick="toggleSeller()">＋ Register &amp; add a product</button>
+      <button type="button" class="btn" id="sellBtn" onclick="toggleSeller()">＋ Register &amp; add a product</button>
     </div>
-
 
     <form id="sellForm" style="display:none" onsubmit="return false">
       <h2 style="margin-top:0">Seller registration</h2>
       <p class="note" style="margin-top:0">Fields marked * are required.</p>
-
 
       <label for="sName">Your full name *</label>
       <input id="sName">
@@ -332,7 +281,6 @@
       <input id="sEmail" type="email">
       <label for="sPhone">Phone / WhatsApp / Viber</label>
       <input id="sPhone">
-
 
       <h2>Your product</h2>
       <label for="sProduct">Product name *</label>
@@ -351,38 +299,44 @@
       <label for="sDesc">Description</label>
       <textarea id="sDesc" rows="3"></textarea>
 
-
       <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;color:var(--ink)">
         <input type="checkbox" id="sConfirm" style="width:auto;margin-top:3px"> I confirm I am the owner or an authorized seller of this business, and the product details are accurate.
       </label>
 
-
-      <button class="btn" style="margin-top:14px" onclick="submitProduct()">Submit for verification</button>
+      <button type="button" class="btn" style="margin-top:14px" onclick="submitProduct()">Submit for verification</button>
       <div class="msg" id="sMsg"></div>
     </form>
-
 
     <h2>Seller Portal (Login &amp; Manage)</h2>
     <div class="tour" style="margin-top:12px">
       <h3 id="portalHeading">Registered Seller Login</h3>
-      <p id="portalDesc">Log in with your shop name or registered email to edit your marketplace items (image, description, price).</p>
-      <button class="btn ghost sm" id="sellerLoginToggleBtn" onclick="toggleSellerLogin()">🔒 Seller Login</button>
+      <p id="portalDesc">Log in with your shop name or registered email to edit your marketplace items.</p>
+      <button type="button" class="btn ghost sm" id="sellerLoginToggleBtn" onclick="toggleSellerLogin()">🔒 Seller Login</button>
     </div>
-
 
     <form id="sellerLoginForm" style="display:none" onsubmit="return false">
       <h2 style="margin-top:0">Seller Login</h2>
       <label for="loginShop">Shop name or registered email</label>
       <input id="loginShop" placeholder="e.g. Boac Artisans">
-      <button class="btn" style="margin-top:10px" onclick="loginSeller()">Log In</button>
+      <button type="button" class="btn" style="margin-top:10px" onclick="loginSeller()">Log In</button>
       <div class="msg" id="loginMsg"></div>
     </form>
 
-
     <div id="sellerDashboard" style="display:none">
       <h3 id="dashShopTitle"></h3>
+
+      <div class="tour" style="margin-top:12px">
+        <h3>Your analytics</h3>
+        <div class="fare">
+          <div><b id="analyticsRevenue">PHP 0</b><span>Sales from orders</span></div>
+          <div><b id="analyticsOrders">0</b><span>Orders with your items</span></div>
+        </div>
+        <p class="note">Products listed: <b id="analyticsProductsCount">0</b></p>
+      </div>
+
       <p class="note">Modify your marketplace items below:</p>
       <div id="dashProducts"></div>
+
       <div class="tour" style="margin-top:14px">
         <h3>Add new product to your marketplace</h3>
         <label for="newProdName">Product name *</label>
@@ -393,22 +347,25 @@
         <input id="newProdPhoto" placeholder="https://...">
         <label for="newProdDesc">Description</label>
         <textarea id="newProdDesc" rows="2"></textarea>
-        <button class="btn sm" style="margin-top:10px" onclick="addDashProduct()">＋ Add Product</button>
+        <button type="button" class="btn sm" style="margin-top:10px" onclick="addDashProduct()">＋ Add Product</button>
       </div>
-      <button class="btn ghost sm" style="margin-top:10px" onclick="logoutSeller()">Log out</button>
+
+      <div class="tour" style="margin-top:14px">
+        <h3>Activity log</h3>
+        <div id="auditLogsList"></div>
+      </div>
+
+      <button type="button" class="btn ghost sm" style="margin-top:10px" onclick="logoutSeller()">Log out</button>
     </div>
 
-
-    <p class="note">Products shown are examples until your first verified listings go live.</p>
+    <p class="note">Products appear here once their sellers are verified.</p>
   </section>
-
 
   <!-- TOURS -->
   <section id="park" class="section">
     <h2>Marinduque Tours</h2>
     <p class="note" style="margin-top:0">All experiences take place on Marinduque island only.</p>
     <div id="tours"></div>
-
 
     <h2>Plan &amp; book your trip</h2>
     <form id="bookForm" onsubmit="return false">
@@ -435,7 +392,6 @@
       <label for="notes">Special requests (dietary, accessibility, etc.)</label>
       <textarea id="notes" rows="3"></textarea>
 
-
       <div class="est" id="estBox">
         <strong>Estimate</strong>
         <ul id="estLines"></ul>
@@ -443,12 +399,10 @@
         <div class="note" style="color:#dfe9e2">Estimate only. Hotel rates are approximate and may change with dates and availability. Our consultant confirms the final itinerary and price within 24 hours.</div>
       </div>
 
-
-      <button class="btn" style="margin-top:14px" onclick="submitInquiry()">Send inquiry</button>
+      <button type="button" class="btn" style="margin-top:14px" onclick="submitInquiry()">Send inquiry</button>
       <div class="msg" id="msg"></div>
     </form>
   </section>
-
 
   <!-- STAY -->
   <section id="stay" class="section">
@@ -464,19 +418,16 @@
     </div>
     <div id="hotels"></div>
 
-
     <h2>Hotel owners</h2>
     <div class="tour">
       <h3>List your hotel on LepVision</h3>
       <p>For registered hotel owners only. Your hotel appears in the list after we verify your registered address and business permit.</p>
-      <button class="btn" id="addHotelBtn" onclick="toggleRegister()">＋ Add your hotel</button>
+      <button type="button" class="btn" id="addHotelBtn" onclick="toggleRegister()">＋ Add your hotel</button>
     </div>
-
 
     <form id="regForm" style="display:none" onsubmit="return false">
       <h2 style="margin-top:0">Owner registration</h2>
       <p class="note" style="margin-top:0">Fields marked * are required. Use the exact address on your business permit.</p>
-
 
       <label for="rOwner">Owner full name *</label>
       <input id="rOwner">
@@ -507,23 +458,19 @@
       <label for="rDesc">Short description</label>
       <textarea id="rDesc" rows="3"></textarea>
 
-
       <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;color:var(--ink)">
         <input type="checkbox" id="rConfirm" style="width:auto;margin-top:3px"> I confirm I am the registered owner or an authorized representative of this business.
       </label>
 
-
-      <button class="btn" style="margin-top:14px" onclick="submitHotelRegistration()">Submit for verification</button>
+      <button type="button" class="btn" style="margin-top:14px" onclick="submitHotelRegistration()">Submit for verification</button>
       <div class="msg" id="regMsg"></div>
     </form>
   </section>
-
 
   <!-- RIDE (door-to-door) -->
   <section id="ride" class="section">
     <h2>Door-to-door reservation</h2>
     <p class="note" style="margin-top:0">We pick you up at your exact address and take you to your destination. Choose a private vehicle, or a shared trike or jeepney.</p>
-
 
     <form id="rideForm" onsubmit="return false">
       <label for="rName">Full name *</label>
@@ -556,7 +503,6 @@
       <label for="rNotes">Notes (luggage, child seat, accessibility)</label>
       <textarea id="rNotes" rows="2"></textarea>
 
-
       <div class="est">
         <strong>Estimate</strong>
         <ul id="rideLines"></ul>
@@ -564,16 +510,15 @@
         <div class="note" style="color:#dfe9e2">Shared fares are estimates by distance. Private vehicles are charged as a day hire. Our team confirms the final price.</div>
       </div>
 
-
       <button type="button" class="btn" style="margin-top:14px" onclick="submitRide()">Reserve my ride</button>
       <div class="msg" id="rideMsg"></div>
     </form>
 
-    <h2 style="margin-top:28px">Driver Portal (Get Passengers)</h2>
+    <h2 style="margin-top:28px">Driver Portal</h2>
     <div class="tour">
       <h3 id="driverPortalHead">Are you a driver?</h3>
-      <p id="driverPortalDesc">Register your vehicle. Only verified registered drivers can view and accept passenger ride requests.</p>
-      <div style="display:flex;gap:8px" id="driverActionBtns">
+      <p id="driverPortalDesc">Register your vehicle. Registered drivers can view and accept passenger ride requests.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="driverActionBtns">
         <button type="button" class="btn sm" onclick="toggleDriverReg()">🚗 Register as Driver</button>
         <button type="button" class="btn ghost sm" onclick="toggleDriverLogin()">🔒 Driver Login</button>
       </div>
@@ -599,7 +544,7 @@
 
     <form id="driverLoginForm" style="display:none" onsubmit="return false">
       <h2 style="margin-top:0">Driver Login</h2>
-      <label for="dLoginQuery">Email or Phone Number</label>
+      <label for="dLoginQuery">Registered email or phone number</label>
       <input id="dLoginQuery" placeholder="driver@email.com or phone">
       <button type="button" class="btn" style="margin-top:10px" onclick="loginDriver()">Log In as Driver</button>
       <div class="msg" id="dLoginMsg"></div>
@@ -607,26 +552,22 @@
 
     <div id="driverDashboard" style="display:none">
       <h3 id="driverDashTitle"></h3>
-      <p class="note">Available passenger ride requests (Only registered &amp; logged-in drivers can accept passengers):</p>
+      <p class="note">Passenger ride requests:</p>
       <div id="driverRideRequests"></div>
-      <button type="button" class="btn ghost sm" style="margin-top:10px" onclick="logoutDriver()">Log out Driver</button>
+      <button type="button" class="btn ghost sm" style="margin-top:10px" onclick="logoutDriver()">Log out driver</button>
     </div>
   </section>
-
 
   <!-- MAP -->
   <section id="map" class="section">
     <h2>Find your way</h2>
     <p class="note" style="margin-top:0">Pick a place to see its address on the map and the estimated fare per person.</p>
 
-
     <label for="placeSelect">Place</label>
     <select id="placeSelect" onchange="renderMapPlace()"></select>
 
-
     <label for="kmOverride">Distance from Boac town center (km), optional</label>
     <input id="kmOverride" type="number" min="0" step="0.5" placeholder="Leave blank to use the estimate" oninput="renderMapPlace()">
-
 
     <div class="map-wrap" style="margin-top:12px">
       <iframe id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe>
@@ -644,9 +585,7 @@
     </div>
   </section>
 
-
 </main>
-
 
 <footer class="site-footer">
   <div class="foot-brand">GO Marinduque</div>
@@ -658,14 +597,12 @@
   <div class="foot-copy">© <span id="footYear"></span> <a href="https://lepvisioncompany.vercel.app/">LepVision Company. All Rights Reserved.</a></div>
 </footer>
 
-
 <div class="legal-modal" id="legalModal" onclick="if(event.target===this)closeLegal()">
   <div class="legal-box" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
     <div class="legal-head"><span id="legalTitle"></span><button type="button" onclick="closeLegal()" aria-label="Close">✕</button></div>
     <div class="legal-body" id="legalBody"></div>
   </div>
 </div>
-
 
 <div class="legal-modal" id="customerModal" onclick="if(event.target===this)closeCustomerModal()">
   <div class="legal-box" role="dialog" aria-modal="true" aria-labelledby="customerModalTitle">
@@ -676,12 +613,10 @@
       <input id="custName" placeholder="Your name">
       <label for="custEmail">Email *</label>
       <input id="custEmail" type="email" placeholder="your@email.com">
-      <button type="button" class="btn" style="margin-top:14px" onclick="submitCustomerLogin()">Continue to Cart</button>
-      <div class="msg" id="custMsg"></div>
+      <button type="button" class="btn" style="margin-top:14px" onclick="submitCustomerLogin()">Continue</button>
     </div>
   </div>
 </div>
-
 
 <div class="legal-modal" id="cartModal" onclick="if(event.target===this)closeCartModal()">
   <div class="legal-box" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
@@ -690,13 +625,12 @@
   </div>
 </div>
 
-
 <!-- Chat -->
-<button class="chat-fab" id="chatFab" aria-label="Open chat" onclick="toggleChat()">💬</button>
-<div class="chat-panel" id="chatPanel" role="dialog" aria-label="LepVision assistant">
+<button class="chat-fab" id="chatFab" type="button" aria-label="Open chat" onclick="toggleChat()">💬</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="GO Marinduque assistant">
   <div class="chat-head">
     <span>GO Assistant</span>
-    <button onclick="toggleChat()" aria-label="Close chat">✕</button>
+    <button type="button" onclick="toggleChat()" aria-label="Close chat">✕</button>
   </div>
   <div class="chat-body" id="chatBody"></div>
   <div class="chips" id="chatChips"></div>
@@ -705,1271 +639,1201 @@
     <button type="submit">Send</button>
   </form>
 </div>
+
 <script>
-  /* ---------- TABS ---------- */
-  function showTab(tab) {
-    document.querySelectorAll('nav button').forEach(b =>
-      b.classList.toggle('on', b.getAttribute('data-tab') === tab));
-    document.querySelectorAll('.section').forEach(s =>
-      s.classList.toggle('on', s.id === tab));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+/* ============ TABS ============ */
+function showTab(tab) {
+  document.querySelectorAll('nav button').forEach(b =>
+    b.classList.toggle('on', b.getAttribute('data-tab') === tab));
+  document.querySelectorAll('.section').forEach(s =>
+    s.classList.toggle('on', s.id === tab));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============ CONFIG ============ */
+const CFG = {
+  COMPANY: 'GO Marinduque',
+  CURRENCY: 'PHP',
+  // Full Apps Script Web app URL (must end in /exec). Leave '' to run offline on this device only.
+  ENDPOINT: 'https://script.google.com/macros/s/AKfycbz_82h5N5n9IlCBluKuSq887YjsQbuy4f_j7MaNdtYZYtiRhlXCAAMDt4yZz9pgNzgmSw/exec',
+  CONTACT_PHONE: '+63 900 000 0000',
+  CONTACT_EMAIL: 'hello@lepvision.example',
+  RATES: {
+    guide: 2500, permits: 150, butterfly: 500, farm: 400,
+    moriones: 350, beach: 300, wifi: 200
+  },
+  FLEET: [
+    { label: 'Luxury MPV', min: 1, max: 5, daily: 9000 },
+    { label: 'Spacious Van', min: 6, max: 12, daily: 6000 },
+    { label: 'Compact Bus / Coaster', min: 13, max: 25, daily: 9500 },
+    { label: 'Full-Size Coach', min: 26, max: 49, daily: 15000 }
+  ],
+  PICKUPS: ['Balanacan Port', 'Mogpog', 'Marinduque Airport (Gasan)', 'Hotel', 'Residence', 'Other'],
+  FARE: {
+    trike: { perBlockKm: 3, pesos: 30 },
+    jeep:  { perBlockKm: 4, pesos: 20 }
   }
+};
 
+/* ============ TOURS ============ */
+const TOURS = [
+  { id: 'Butterfly sanctuary', icon: '🦋', rate: 'butterfly',
+    desc: 'Walk among native butterflies and join a conservation workshop on the island.',
+    address: 'Boac, Marinduque', q: 'Butterfly sanctuary Boac Marinduque', km: 12 },
+  { id: 'Smart farming eco-tour', icon: '🌾', rate: 'farm',
+    desc: 'See modern, sustainable farming practices across Marinduque\'s countryside.',
+    address: 'Mogpog, Marinduque', q: 'Smart farming Mogpog Marinduque', km: 18 },
+  { id: 'Moriones heritage trail', icon: '🎭', rate: 'moriones',
+    desc: 'Follow the Moriones tradition and the island\'s living Lenten heritage.',
+    address: 'Boac, Marinduque', q: 'Moriones Festival Boac Marinduque', km: 2 },
+  { id: 'Beach getaway', icon: '🏖️', rate: 'beach',
+    desc: 'Relax on Marinduque\'s quiet coastline with local seafood and sunsets.',
+    address: 'Torrijos, Marinduque', q: 'Beach Torrijos Marinduque', km: 40 }
+];
 
-  /* ---------- CONFIG (mirrors the Apps Script CFG) ---------- */
-  const CFG = {
-    COMPANY: 'LepVision Marinduque Destinations',
-    CURRENCY: 'PHP',
-    // Set to your Apps Script web app URL to load products and receive inquiries
-    ENDPOINT: 'AKfycbz_82h5N5n9IlCBluKuSq887YjsQbuy4f_j7MaNdtYZYtiRhlXCAAMDt4yZz9pgNzgmSw',
-    CONTACT_PHONE: '+63 900 000 0000',
-    CONTACT_EMAIL: 'hello@lepvision.example',
-    RATES: {
-      guide: 2500, permits: 150, butterfly: 500, farm: 400,
-      moriones: 350, beach: 300, wifi: 200
-    },
-    FLEET: [
-      { label: 'Luxury MPV', min: 1, max: 5, daily: 9000 },
-      { label: 'Spacious Van', min: 6, max: 12, daily: 6000 },
-      { label: 'Compact Bus / Coaster', min: 13, max: 25, daily: 9500 },
-      { label: 'Full-Size Coach', min: 26, max: 49, daily: 15000 }
-    ],
-    PICKUPS: ['Balanacan Port', 'Mogpog', 'Marinduque Airport (Gasan)', 'Hotel', 'Residence', 'Other'],
-    FARE: {
-      trike: { perBlockKm: 3, pesos: 30 },
-      jeep:  { perBlockKm: 4, pesos: 20 }
-    }
+/* ============ HOTELS (estimated rates; replace with real partner data) ============ */
+const HOTELS = [
+  { id: 'h1', name: 'Torrijos Beach Resort', area: 'Torrijos', stars: 4, rating: 8.7, reviews: 412,
+    price: 4500, icon: '🏝️', tags: ['Free cancellation', 'Breakfast included', 'Beachfront'],
+    desc: 'Seaside resort with pool, sunset views and easy access to the southern beaches.',
+    address: 'Torrijos, Marinduque', q: 'Torrijos Beach Resort Torrijos Marinduque', km: 40 },
+  { id: 'h2', name: 'Santa Cruz Seaside Villa', area: 'Santa Cruz', stars: 4, rating: 8.5, reviews: 268,
+    price: 5200, icon: '🌅', tags: ['Free cancellation', 'Pool'],
+    desc: 'Private villas with ocean views, ideal for families and longer stays.',
+    address: 'Santa Cruz, Marinduque', q: 'Santa Cruz Seaside Villa Santa Cruz Marinduque', km: 28 },
+  { id: 'h3', name: 'Boac Bayview Hotel', area: 'Boac', stars: 3, rating: 8.2, reviews: 190,
+    price: 2800, icon: '🏨', tags: ['Free Wi-Fi', 'Restaurant'],
+    desc: 'Central location in the provincial capital, close to heritage sites and shops.',
+    address: 'Boac, Marinduque', q: 'Boac Bayview Hotel Boac Marinduque', km: 2 },
+  { id: 'h4', name: 'Gasan Airport Lodge', area: 'Gasan', stars: 3, rating: 8.0, reviews: 133,
+    price: 2400, icon: '✈️', tags: ['Airport shuttle', 'Free Wi-Fi'],
+    desc: 'Convenient for early flights and arrivals at Marinduque Airport.',
+    address: 'Gasan, Marinduque', q: 'Marinduque Airport Gasan', km: 12 },
+  { id: 'h5', name: 'Mogpog Garden Inn', area: 'Mogpog', stars: 2, rating: 7.8, reviews: 97,
+    price: 1900, icon: '🌿', tags: ['Garden', 'Free Wi-Fi'],
+    desc: 'Quiet garden setting near the Moriones trail and local farms.',
+    address: 'Mogpog, Marinduque', q: 'Mogpog Garden Inn Mogpog Marinduque', km: 15 },
+  { id: 'h6', name: 'Buenavista Homestay', area: 'Buenavista', stars: 2, rating: 9.1, reviews: 156,
+    price: 1500, icon: '🏡', tags: ['Free cancellation', 'Breakfast included'],
+    desc: 'Family-run homestay with home-cooked meals and warm local hospitality.',
+    address: 'Buenavista, Marinduque', q: 'Buenavista Homestay Buenavista Marinduque', km: 20 },
+
+  /* Boac */
+  { id: 'h7', name: 'Balar Hotel and Spa', area: 'Boac', stars: 3, rating: 8.7, reviews: 47,
+    price: 4000, icon: '💆', tags: ['Spa', 'Restaurant', 'Private beach', 'Free Wi-Fi'],
+    desc: 'Beachfront spa hotel near the Port of Balanacan, with a garden, terrace and restaurant.',
+    address: 'Brgy. Balaring, Boac, Marinduque', q: 'Balar Hotel and Spa Boac Marinduque', km: 4 },
+  { id: 'h8', name: 'The Boac Hotel', area: 'Boac', stars: 2, rating: 8.2, reviews: 0,
+    price: 2000, icon: '🏛️', tags: ['Historic', 'Budget friendly'],
+    desc: 'The oldest hotel in Marinduque, with only 16 rooms. Book early, especially during Holy Week.',
+    address: 'Corner Deogracias St., San Miguel, Boac, Marinduque', q: 'The Boac Hotel Boac Marinduque', km: 1 },
+  { id: 'h9', name: 'Hotel Zenturia', area: 'Boac', stars: 3, rating: 7.4, reviews: 6,
+    price: 2400, icon: '🏨', tags: ['Free Wi-Fi', 'Bar'],
+    desc: 'Friendly, budget-friendly stay with a bar and Wi-Fi in public areas.',
+    address: 'Brgy. Isok 1, Boac, Marinduque', q: 'Hotel Zenturia Isok Boac Marinduque', km: 3 },
+  { id: 'h10', name: 'Marina Marinduque Hotel and Resort', area: 'Boac', stars: 3, rating: 0, reviews: 0,
+    price: 3000, icon: '🌊', tags: ['Free breakfast', 'Free Wi-Fi', 'Free parking'],
+    desc: 'Beachside hotel in Balaring with complimentary breakfast, Wi-Fi and parking.',
+    address: 'Balaring Beach Side, Boac, Marinduque', q: 'Marina Marinduque Hotel and Resort Boac', km: 4 },
+
+  /* Gasan */
+  { id: 'h11', name: 'Luxor Resort and Restaurant', area: 'Gasan', stars: 3, rating: 0, reviews: 0,
+    price: 3500, icon: '🏖️', tags: ['Beach', 'Garden', 'Free Wi-Fi', 'Free parking'],
+    desc: 'Beachfront 3-star resort with villa-style rooms, a garden, bar and restaurant.',
+    address: 'Gasan, Marinduque', q: 'Luxor Resort and Restaurant Gasan Marinduque', km: 12 },
+
+  /* Poctoy Beach, Torrijos */
+  { id: 'h12', name: 'Amara Resort and Beach Villas', area: 'Torrijos', stars: 4, rating: 0, reviews: 0,
+    price: 9000, icon: '🌴', tags: ['Luxury', 'Beach villas'],
+    desc: 'Luxury beach villas near Poctoy White Beach, known for their indigenous-inspired architecture and interiors.',
+    address: 'Poctoy, Torrijos, Marinduque', q: 'Amara Resort and Beach Villas Torrijos Marinduque', km: 40 },
+  { id: 'h13', name: 'Katala Beach Resort', area: 'Torrijos', stars: 3, rating: 0, reviews: 0,
+    price: 3000, icon: '🏝️', tags: ['On the beach', 'Restaurant', 'Bar', 'Boat rental'],
+    desc: 'Resort right on Poctoy White Beach, with air-conditioned rooms, a restaurant, bar and boat rental.',
+    address: 'Poctoy, Torrijos, Marinduque', q: 'Katala Beach Resort Poctoy Torrijos Marinduque', km: 40 },
+  { id: 'h14', name: 'Club Marinduque', area: 'Torrijos', stars: 3, rating: 0, reviews: 0,
+    price: 3500, icon: '🏊', tags: ['Pool', 'On the beach', 'Air-conditioned'],
+    desc: 'Beachfront resort at Poctoy with a pool and large rooms.',
+    address: 'Poctoy, Torrijos, Marinduque', q: 'Club Marinduque Poctoy Torrijos Marinduque', km: 40 },
+
+  /* Maniwaya Island, Santa Cruz (boat transfer from Buyabod Port) */
+  { id: 'h15', name: 'Islas Moriones Beach Resort', area: 'Maniwaya Island', stars: 3, rating: 0, reviews: 0,
+    price: 3500, icon: '🏝️', tags: ['Beachfront', 'Pool', 'Free breakfast', 'Restaurant'],
+    desc: 'Beachfront resort on Maniwaya Island with an outdoor pool, restaurant and free breakfast. Boat transfer from Buyabod Port required.',
+    address: 'Sitio Baguio 2, Brgy. Maniwaya, Santa Cruz, Marinduque', q: 'Islas Moriones Beach Resort Maniwaya Santa Cruz Marinduque', km: 35 },
+  { id: 'h16', name: 'Wawie\'s Beach Resort', area: 'Maniwaya Island', stars: 2, rating: 0, reviews: 0,
+    price: 1200, icon: '🛖', tags: ['Beachfront', 'Native cottages'],
+    desc: 'Beachfront resort with native cottages on Maniwaya Island. Boat transfer from Buyabod Port required.',
+    address: 'Maniwaya Island, Santa Cruz, Marinduque', q: 'Wawie\'s Beach Resort Maniwaya Island Santa Cruz', km: 35 }
+];
+
+const PLACES = [
+  ...TOURS.map(t => ({ ref: t, name: `${t.icon} ${t.id}`, type: 'Tour' })),
+  ...HOTELS.map(h => ({ ref: h, name: h.name, type: 'Hotel' }))
+];
+function placeIndex(obj) { return PLACES.findIndex(p => p.ref === obj); }
+
+/* ============ STATE ============ */
+const store = {
+  get(key, fallback) {
+    try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
+    catch (e) { return fallback; }
+  },
+  set(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+};
+
+let cartItems = store.get('lepvision_cart', []);
+let currentCustomer = store.get('lepvision_current_customer', null);
+let currentSeller = store.get('lepvision_current_seller', null);
+let currentDriver = store.get('lepvision_current_driver', null);
+let pendingAddToCartProduct = null;
+let chatStarted = false;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* Products start empty. Sellers appear once they are verified and marked Live in the sheet.
+   Products a seller adds on this device are kept in this browser until the sheet sync runs. */
+let PRODUCTS = store.get('lepvision_products', []);
+let drivers = store.get('lepvision_drivers', []);
+
+async function postToApi(payload) {
+  if (!CFG.ENDPOINT) return false;
+  await fetch(CFG.ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) });
+  return true;
+}
+
+/* ============ AUDIT LOG ============ */
+async function logAudit(action, data) {
+  const entry = {
+    timestamp: new Date().toISOString(),
+    action,
+    actor: (currentCustomer && currentCustomer.email) || currentSeller || (currentDriver && currentDriver.email) || 'Guest',
+    data
   };
+  const logs = store.get('lepvision_audit_logs', []);
+  logs.unshift(entry);
+  store.set('lepvision_audit_logs', logs.slice(0, 100));
+  try { await postToApi({ type: 'audit_log', ...entry }); } catch (err) { /* keep local log */ }
+  renderAuditLogs();
+}
 
+function renderAuditLogs() {
+  const box = document.getElementById('auditLogsList');
+  if (!box) return;
+  const logs = store.get('lepvision_audit_logs', []);
+  const mine = currentSeller ? logs.filter(l => l.actor === currentSeller) : logs;
+  box.innerHTML = (mine.length ? mine : []).slice(0, 20).map(l =>
+    `<div class="log"><b>${esc(new Date(l.timestamp).toLocaleString())}</b> · ${esc(l.action)}</div>`).join('')
+    || '<p class="note">No activity recorded on this device yet.</p>';
+}
 
-  /* ---------- TOURS ---------- */
-  const TOURS = [
-    { id: 'Butterfly sanctuary', icon: '🦋', rate: 'butterfly',
-      desc: 'Walk among native butterflies and join a conservation workshop on the island.',
-      address: 'Boac, Marinduque', q: 'Butterfly sanctuary Boac Marinduque', km: 12 },
-    { id: 'Smart farming eco-tour', icon: '🌾', rate: 'farm',
-      desc: 'See modern, sustainable farming practices across Marinduque\'s countryside.',
-      address: 'Mogpog, Marinduque', q: 'Smart farming Mogpog Marinduque', km: 18 },
-    { id: 'Moriones heritage trail', icon: '🎭', rate: 'moriones',
-      desc: 'Follow the Moriones tradition and the island\'s living Lenten heritage.',
-      address: 'Boac, Marinduque', q: 'Moriones Festival Boac Marinduque', km: 2 },
-    { id: 'Beach getaway', icon: '🏖️', rate: 'beach',
-      desc: 'Relax on Marinduque\'s quiet coastline with local seafood and sunsets.',
-      address: 'Torrijos, Marinduque', q: 'Beach Torrijos Marinduque', km: 40 }
-  ];
-
-
-  /* ---------- HOTELS ---------- */
-  const HOTELS = [
-    { id: 'h1', name: 'Torrijos Beach Resort', area: 'Torrijos', stars: 4, rating: 8.7, reviews: 412,
-      price: 4500, icon: '🏝️', tags: ['Free cancellation', 'Breakfast included', 'Beachfront'],
-      desc: 'Seaside resort with pool, sunset views and easy access to the southern beaches.',
-      address: 'Torrijos, Marinduque', q: 'Torrijos Beach Resort Torrijos Marinduque', km: 40 },
-    { id: 'h2', name: 'Santa Cruz Seaside Villa', area: 'Santa Cruz', stars: 4, rating: 8.5, reviews: 268,
-      price: 5200, icon: '🌅', tags: ['Free cancellation', 'Pool'],
-      desc: 'Private villas with ocean views, ideal for families and longer stays.',
-      address: 'Santa Cruz, Marinduque', q: 'Santa Cruz Seaside Villa Santa Cruz Marinduque', km: 28 },
-    { id: 'h3', name: 'Boac Bayview Hotel', area: 'Boac', stars: 3, rating: 8.2, reviews: 190,
-      price: 2800, icon: '🏨', tags: ['Free Wi-Fi', 'Restaurant'],
-      desc: 'Central location in the provincial capital, close to heritage sites and shops.',
-      address: 'Boac, Marinduque', q: 'Boac Bayview Hotel Boac Marinduque', km: 2 },
-    { id: 'h4', name: 'Gasan Airport Lodge', area: 'Gasan', stars: 3, rating: 8.0, reviews: 133,
-      price: 2400, icon: '✈️', tags: ['Airport shuttle', 'Free Wi-Fi'],
-      desc: 'Convenient for early flights and arrivals at Marinduque Airport.',
-      address: 'Gasan, Marinduque', q: 'Marinduque Airport Gasan', km: 12 },
-    { id: 'h5', name: 'Mogpog Garden Inn', area: 'Mogpog', stars: 2, rating: 7.8, reviews: 97,
-      price: 1900, icon: '🌿', tags: ['Garden', 'Free Wi-Fi'],
-      desc: 'Quiet garden setting near the Moriones trail and local farms.',
-      address: 'Mogpog, Marinduque', q: 'Mogpog Garden Inn Mogpog Marinduque', km: 15 },
-    { id: 'h6', name: 'Buenavista Homestay', area: 'Buenavista', stars: 2, rating: 9.1, reviews: 156,
-      price: 1500, icon: '🏡', tags: ['Free cancellation', 'Breakfast included'],
-      desc: 'Family-run homestay with home-cooked meals and warm local hospitality.',
-      address: 'Buenavista, Marinduque', q: 'Buenavista Homestay Buenavista Marinduque', km: 20 },
-
-
-    /* Boac */
-    { id: 'h7', name: 'Balar Hotel and Spa', area: 'Boac', stars: 3, rating: 8.7, reviews: 47,
-      price: 4000, icon: '💆', tags: ['Spa', 'Restaurant', 'Private beach', 'Free Wi-Fi'],
-      desc: 'Beachfront spa hotel near the Port of Balanacan, with a garden, terrace and restaurant.',
-      address: 'Brgy. Balaring, Boac, Marinduque', q: 'Balar Hotel and Spa Boac Marinduque', km: 4 },
-    { id: 'h8', name: 'The Boac Hotel', area: 'Boac', stars: 2, rating: 8.2, reviews: 0,
-      price: 2000, icon: '🏛️', tags: ['Historic', 'Budget friendly'],
-      desc: 'The oldest hotel in Marinduque, with only 16 rooms. Book early, especially during Holy Week.',
-      address: 'Corner Deogracias St., San Miguel, Boac, Marinduque', q: 'The Boac Hotel Boac Marinduque', km: 1 },
-    { id: 'h9', name: 'Hotel Zenturia', area: 'Boac', stars: 3, rating: 7.4, reviews: 6,
-      price: 2400, icon: '🏨', tags: ['Free Wi-Fi', 'Bar'],
-      desc: 'Friendly, budget-friendly stay with a bar and Wi-Fi in public areas.',
-      address: 'Brgy. Isok 1, Boac, Marinduque', q: 'Hotel Zenturia Isok Boac Marinduque', km: 3 },
-    { id: 'h10', name: 'Marina Marinduque Hotel and Resort', area: 'Boac', stars: 3, rating: 0, reviews: 0,
-      price: 3000, icon: '🌊', tags: ['Free breakfast', 'Free Wi-Fi', 'Free parking'],
-      desc: 'Beachside hotel in Balaring with complimentary breakfast, Wi-Fi and parking.',
-      address: 'Balaring Beach Side, Boac, Marinduque', q: 'Marina Marinduque Hotel and Resort Boac', km: 4 },
-
-
-    /* Gasan */
-    { id: 'h11', name: 'Luxor Resort and Restaurant', area: 'Gasan', stars: 3, rating: 0, reviews: 0,
-      price: 3500, icon: '🏖️', tags: ['Beach', 'Garden', 'Free Wi-Fi', 'Free parking'],
-      desc: 'Beachfront 3-star resort with villa-style rooms, a garden, bar and restaurant.',
-      address: 'Gasan, Marinduque', q: 'Luxor Resort and Restaurant Gasan Marinduque', km: 12 },
-
-
-    /* Poctoy Beach, Torrijos */
-    { id: 'h12', name: 'Amara Resort and Beach Villas', area: 'Torrijos', stars: 4, rating: 0, reviews: 0,
-      price: 9000, icon: '🌴', tags: ['Luxury', 'Beach villas'],
-      desc: 'Luxury beach villas near Poctoy White Beach, known for their indigenous-inspired architecture and interiors.',
-      address: 'Poctoy, Torrijos, Marinduque', q: 'Amara Resort and Beach Villas Torrijos Marinduque', km: 40 },
-    { id: 'h13', name: 'Katala Beach Resort', area: 'Torrijos', stars: 3, rating: 0, reviews: 0,
-      price: 3000, icon: '🏝️', tags: ['On the beach', 'Restaurant', 'Bar', 'Boat rental'],
-      desc: 'Resort right on Poctoy White Beach, with air-conditioned rooms, a restaurant, bar and boat rental.',
-      address: 'Poctoy, Torrijos, Marinduque', q: 'Katala Beach Resort Poctoy Torrijos Marinduque', km: 40 },
-    { id: 'h14', name: 'Club Marinduque', area: 'Torrijos', stars: 3, rating: 0, reviews: 0,
-      price: 3500, icon: '🏊', tags: ['Pool', 'On the beach', 'Air-conditioned'],
-      desc: 'Beachfront resort at Poctoy with a pool and large rooms.',
-      address: 'Poctoy, Torrijos, Marinduque', q: 'Club Marinduque Poctoy Torrijos Marinduque', km: 40 },
-
-
-    /* Maniwaya Island, Santa Cruz (boat transfer from Buyabod Port) */
-    { id: 'h15', name: 'Islas Moriones Beach Resort', area: 'Maniwaya Island', stars: 3, rating: 0, reviews: 0,
-      price: 3500, icon: '🏝️', tags: ['Beachfront', 'Pool', 'Free breakfast', 'Restaurant'],
-      desc: 'Beachfront resort on Maniwaya Island with an outdoor pool, restaurant and free breakfast. Boat transfer from Buyabod Port required.',
-      address: 'Sitio Baguio 2, Brgy. Maniwaya, Santa Cruz, Marinduque', q: 'Islas Moriones Beach Resort Maniwaya Santa Cruz Marinduque', km: 35 },
-    { id: 'h16', name: 'Wawie\'s Beach Resort', area: 'Maniwaya Island', stars: 2, rating: 0, reviews: 0,
-      price: 1200, icon: '🛖', tags: ['Beachfront', 'Native cottages'],
-      desc: 'Beachfront resort with native cottages on Maniwaya Island. Boat transfer from Buyabod Port required.',
-      address: 'Maniwaya Island, Santa Cruz, Marinduque', q: 'Wawie\'s Beach Resort Maniwaya Island Santa Cruz', km: 35 }
-  ];
-
-
-  /* Every mappable place, tours first then hotels */
-  const PLACES = [
-    ...TOURS.map(t => ({ ref: t, name: `${t.icon} ${t.id}`, type: 'Tour' })),
-    ...HOTELS.map(h => ({ ref: h, name: h.name, type: 'Hotel' }))
-  ];
-  function placeIndex(obj) { return PLACES.findIndex(p => p.ref === obj); }
-
-
-  /* ---------- STATE ---------- */
-  let cartItems = JSON.parse(localStorage.getItem('lepvision_cart')) || [];
-  let currentCustomer = JSON.parse(localStorage.getItem('lepvision_current_customer')) || null;
-  let pendingAddToCartProduct = null;
-  let currentSeller = localStorage.getItem('lepvision_current_seller') || null;
-  let chatStarted = false;
-
-
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-
-  /* Sample products (used until sellers add their own) */
-  let PRODUCTS = JSON.parse(localStorage.getItem('lepvision_products')) || [
-    { id: 'p1', name: 'Butterfly field guide', price: 350, icon: '📘', shop: 'Marinduque Nature Center', desc: 'Official field guide for native butterflies.', photo: '' },
-    { id: 'p2', name: 'Local woven bag', price: 680, icon: '👜', shop: 'Boac Artisans', desc: 'Handcrafted local woven bag.', photo: '' },
-    { id: 'p3', name: 'Moriones mask keychain', price: 150, icon: '🔑', shop: 'Mogpog Crafts', desc: 'Miniature Moriones mask keychain.', photo: '' },
-    { id: 'p4', name: 'Organic farm honey 250ml', price: 290, icon: '🍯', shop: 'Santa Cruz Eco-Farm', desc: 'Pure organic honey from Marinduque farms.', photo: '' },
-    { id: 'p5', name: 'Reusable water bottle', price: 420, icon: '🧴', shop: 'Island Greens', desc: 'Stainless steel eco bottle.', photo: '' },
-    { id: 'p6', name: 'Island postcard set', price: 120, icon: '🖼️', shop: 'Boac Artisans', desc: 'Set of 6 scenic Marinduque postcards.', photo: '' }
-  ];
-
-
-  /* ---------- SHOP ---------- */
-  async function loadProducts() {
-    if (CFG.ENDPOINT) {
-      try {
-        const res = await fetch(CFG.ENDPOINT + '?action=products');
-        const json = await res.json();
-        const list = (json.data && json.data.products) || json.products || [];
-        if (list.length) {
-          const sheetProds = list.map((p, i) => ({
-            id: p.id || ('sheet_' + i), name: p.name, price: Number(p.price) || 0,
-            icon: p.icon || '🛍️', photo: p.photo, shop: p.shop, desc: p.description
-          }));
-          PRODUCTS = [...sheetProds, ...PRODUCTS.filter(lp => !sheetProds.some(sp => sp.name === lp.name && sp.shop === lp.shop))];
-          localStorage.setItem('lepvision_products', JSON.stringify(PRODUCTS));
-        }
-      } catch (err) {
-        // Keep local products if the sheet can't be reached
-      }
-    }
-    renderSellerFilter();
-    renderShop();
-    updateSellerPortalUI();
-    updateCartDisplay();
-  }
-
-
-  function renderSellerFilter() {
-    const sel = document.getElementById('sellerFilter');
-    if (!sel) return;
-    const current = sel.value;
-    const shops = [...new Set(PRODUCTS.map(p => p.shop).filter(Boolean))].sort();
-    sel.innerHTML = `<option value="">All marketplaces &amp; sellers</option>` +
-      shops.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-    sel.value = current;
-  }
-
-
-  function renderShop() {
-    const filterVal = document.getElementById('sellerFilter')?.value || '';
-    const list = filterVal ? PRODUCTS.filter(p => p.shop === filterVal) : PRODUCTS;
-    document.getElementById('products').innerHTML = list.length ? list.map((p, idx) =>
-      `<div class="card">${p.photo
-        ? `<img src="${esc(p.photo)}" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:10px">`
-        : `<div class="tag">${esc(p.icon || '🛍️')}</div>`}
-       <h3>${esc(p.name)}</h3>
-       ${p.shop ? `<p style="font-size:0.8rem;color:var(--green);font-weight:600">🏪 ${esc(p.shop)}</p>` : ''}
-       ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
-       <div class="price">${money(p.price)}</div>
-       <button type="button" class="btn ghost" onclick="promptAddToCart('${esc(p.id || idx)}')">Add to cart</button></div>`
-    ).join('') : '<p class="note">No products found for this seller.</p>';
-  }
-
-
-  function promptAddToCart(productId) {
-    if (!currentCustomer) {
-      pendingAddToCartProduct = productId;
-      document.getElementById('customerModal').classList.add('open');
-    } else {
-      executeAddToCart(productId);
+/* ============ SHOP ============ */
+async function loadProducts() {
+  if (CFG.ENDPOINT) {
+    try {
+      const res = await fetch(CFG.ENDPOINT + '?action=products');
+      const json = await res.json();
+      const list = (json.data && json.data.products) || json.products || [];
+      const live = list.map((p, i) => ({
+        id: 'sheet_' + i, name: p.name, price: Number(p.price) || 0,
+        icon: p.icon || '🛍️', photo: p.photo || '', shop: p.shop || '', desc: p.description || ''
+      }));
+      // Approved products from the sheet replace the list; local drafts stay in the seller's dashboard
+      const local = store.get('lepvision_products', []).filter(p => p.pendingSync);
+      PRODUCTS = [...live, ...local];
+    } catch (err) {
+      // Sheet unreachable: keep what is stored on this device
     }
   }
+  renderSellerFilter();
+  renderShop();
+  updateSellerPortalUI();
+  updateCartDisplay();
+}
 
+function renderSellerFilter() {
+  const sel = document.getElementById('sellerFilter');
+  if (!sel) return;
+  const current = sel.value;
+  const shops = [...new Set(PRODUCTS.map(p => p.shop).filter(Boolean))].sort();
+  sel.innerHTML = `<option value="">All marketplaces &amp; sellers</option>` +
+    shops.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  sel.value = shops.includes(current) ? current : '';
+}
 
-  function submitCustomerLogin() {
-    const name = document.getElementById('custName').value.trim();
-    const email = document.getElementById('custEmail').value.trim();
-    if (!name || !email) { alert('Please enter your name and email.'); return; }
-    currentCustomer = { name, email };
-    localStorage.setItem('lepvision_current_customer', JSON.stringify(currentCustomer));
-    document.getElementById('customerModal').classList.remove('open');
-    document.getElementById('custName').value = '';
-    document.getElementById('custEmail').value = '';
-    updateCartDisplay();
-    if (pendingAddToCartProduct) {
-      executeAddToCart(pendingAddToCartProduct);
-      pendingAddToCartProduct = null;
-    }
-    alert(`Welcome, ${name}! You are now signed in.`);
+function renderShop() {
+  const filterVal = document.getElementById('sellerFilter')?.value || '';
+  const list = filterVal ? PRODUCTS.filter(p => p.shop === filterVal) : PRODUCTS;
+  document.getElementById('products').innerHTML = list.length ? list.map((p, idx) =>
+    `<div class="card">${p.photo
+      ? `<img src="${esc(p.photo)}" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:10px">`
+      : `<div class="tag">${esc(p.icon || '🛍️')}</div>`}
+     <h3>${esc(p.name)}</h3>
+     ${p.shop ? `<p style="font-size:0.8rem;color:var(--green);font-weight:600">🏪 ${esc(p.shop)}</p>` : ''}
+     ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
+     <div class="price">${money(p.price)}</div>
+     <button type="button" class="btn ghost" onclick="promptAddToCart(${idx})">Add to cart</button></div>`
+  ).join('') : '<p class="note">No products yet. Verified sellers will appear here.</p>';
+}
+
+function promptAddToCart(index) {
+  if (!currentCustomer) {
+    pendingAddToCartProduct = index;
+    document.getElementById('customerModal').classList.add('open');
+  } else {
+    executeAddToCart(index);
   }
+}
 
-
-  function closeCustomerModal() {
-    document.getElementById('customerModal').classList.remove('open');
+function submitCustomerLogin() {
+  const name = document.getElementById('custName').value.trim();
+  const email = document.getElementById('custEmail').value.trim();
+  if (!name || !email) { alert('Please enter your name and email.'); return; }
+  currentCustomer = { name, email };
+  store.set('lepvision_current_customer', currentCustomer);
+  document.getElementById('customerModal').classList.remove('open');
+  document.getElementById('custName').value = '';
+  document.getElementById('custEmail').value = '';
+  updateCartDisplay();
+  if (pendingAddToCartProduct !== null) {
+    executeAddToCart(pendingAddToCartProduct);
     pendingAddToCartProduct = null;
   }
-
-
-  function executeAddToCart(productId) {
-    const p = PRODUCTS.find((item, idx) => String(item.id) === String(productId) || String(idx) === String(productId));
-    if (!p) return;
-    cartItems.push(p);
-    localStorage.setItem('lepvision_cart', JSON.stringify(cartItems));
-    updateCartDisplay();
-    alert(`Added "${p.name}" to your cart! (${cartItems.length} items)`);
-  }
-
-
-  function updateCartDisplay() {
-    const el = document.getElementById('cartCount');
-    if (!el) return;
-    const n = cartItems.length;
-    el.textContent = `Cart: ${n} item${n === 1 ? '' : 's'}${currentCustomer ? ' (' + currentCustomer.name + ')' : ''}`;
-  }
-
-
-  function openCartModal() {
-    const body = document.getElementById('cartModalBody');
-    if (!cartItems.length) {
-      body.innerHTML = '<p class="note">Your cart is empty.</p>';
-    } else {
-      const total = cartItems.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
-      body.innerHTML = `
-        ${currentCustomer ? `<p style="font-size:0.85rem;color:var(--green);font-weight:600">Signed in as: ${esc(currentCustomer.name)} (${esc(currentCustomer.email)})</p>` : ''}
-        <ul style="list-style:none;padding:0;margin:0 0 14px 0">
-          ${cartItems.map((item, idx) => `
-            <li style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)">
-              <span>${esc(item.icon || '🛍️')} ${esc(item.name)} – <b>${money(item.price)}</b></span>
-              <button type="button" class="btn ghost sm" onclick="removeFromCart(${idx})">Remove</button>
-            </li>`).join('')}
-        </ul>
-        <div style="font-weight:700;font-size:1.1rem;margin-bottom:14px">Total: ${money(total)}</div>
-        <button type="button" class="btn" onclick="checkoutCart()">Proceed to Checkout</button>
-        ${currentCustomer ? `<button type="button" class="btn ghost sm" style="margin-top:8px" onclick="customerLogout()">Sign out</button>` : ''}`;
-    }
-    document.getElementById('cartModal').classList.add('open');
-  }
-
-
-  function closeCartModal() {
-    document.getElementById('cartModal').classList.remove('open');
-  }
-
-
-  function removeFromCart(index) {
-    cartItems.splice(index, 1);
-    localStorage.setItem('lepvision_cart', JSON.stringify(cartItems));
-    updateCartDisplay();
-    openCartModal();
-  }
-
-
-  function customerLogout() {
-    currentCustomer = null;
-    localStorage.removeItem('lepvision_current_customer');
-    updateCartDisplay();
-    closeCartModal();
-    alert('Signed out successfully.');
-  }
-
-
-  async function checkoutCart() {
-    if (!cartItems.length) return;
-    let orders = JSON.parse(localStorage.getItem('lepvision_orders')) || [];
-    const orderRecord = {
-      id: 'ORD-' + Date.now(),
-      date: new Date().toISOString(),
-      customer: currentCustomer ? currentCustomer.name : 'Guest',
-      items: cartItems,
-      total: cartItems.reduce((sum, item) => sum + (Number(item.price) || 0), 0)
-    };
-    orders.push(orderRecord);
-    localStorage.setItem('lepvision_orders', JSON.stringify(orders));
-    await logAudit('CHECKOUT', { itemCount: cartItems.length, total: orderRecord.total });
-
-    alert(`Thank you for your order, ${currentCustomer ? currentCustomer.name : 'Guest'}! We will process your ${cartItems.length} item(s).`);
-    cartItems = [];
-    localStorage.setItem('lepvision_cart', JSON.stringify(cartItems));
-    updateCartDisplay();
-    closeCartModal();
-    if (currentSeller) updateAnalytics();
-  }
-
-
-  /* ---------- SELLER REGISTRATION & PRODUCT LISTING ---------- */
-  function toggleSeller() {
-    const form = document.getElementById('sellForm');
-    const show = form.style.display === 'none';
-    form.style.display = show ? 'block' : 'none';
-    document.getElementById('sellBtn').textContent = show ? 'Close' : '＋ Register & add a product';
-    if (show) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-
-  async function submitProduct() {
-    const v = id => document.getElementById(id).value.trim();
-    const msg = document.getElementById('sMsg');
-    const required = ['sName', 'sShop', 'sPermit', 'sEmail', 'sProduct', 'sPrice'];
-    if (required.some(id => !v(id))) { alert('Please complete all required fields (marked *).'); return; }
-    if (!document.getElementById('sConfirm').checked) { alert('Please confirm the seller declaration.'); return; }
-
-
-    PRODUCTS.push({
-      id: 'p_' + Date.now(), name: v('sProduct'), price: Number(v('sPrice')) || 0,
-      shop: v('sShop'), icon: '🛍️', desc: v('sDesc'), photo: v('sPhoto')
-    });
-    localStorage.setItem('lepvision_products', JSON.stringify(PRODUCTS));
-    renderSellerFilter();
-    renderShop();
-
-
-    const payload = {
-      type: 'product_listing', status: 'pending',
-      sellerName: v('sName'), shopName: v('sShop'), permit: v('sPermit'),
-      email: v('sEmail'), phone: v('sPhone'), product: v('sProduct'),
-      category: v('sCategory'), price: v('sPrice'), stock: v('sStock'),
-      photo: v('sPhoto'), description: v('sDesc'), submitted: new Date().toISOString()
-    };
-    try {
-      if (CFG.ENDPOINT) {
-        await fetch(CFG.ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
-      }
-      msg.textContent = `Thank you! ${payload.product} is added to your marketplace and submitted for verification.`;
-      msg.style.display = 'block';
-      document.getElementById('sellForm').reset();
-    } catch (err) {
-      msg.textContent = 'Product saved on this device. Please try again to submit for verification.';
-      msg.style.display = 'block';
-    }
-  }
-
-
-  /* ---------- SELLER PORTAL ---------- */
-  function toggleSellerLogin() {
-    const form = document.getElementById('sellerLoginForm');
-    const show = form.style.display === 'none';
-    form.style.display = show ? 'block' : 'none';
-    document.getElementById('sellerLoginToggleBtn').textContent = show ? 'Close' : '🔒 Seller Login';
-    if (show) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-
-  async function loginSeller() {
-    const input = document.getElementById('loginShop').value.trim();
-    const query = input.toLowerCase();
-    if (!query) { alert('Please enter your shop name or registered email.'); return; }
-    const found = PRODUCTS.find(p => (p.shop && p.shop.toLowerCase() === query) || (p.email && p.email.toLowerCase() === query));
-    currentSeller = found && found.shop ? found.shop : input;
-    localStorage.setItem('lepvision_current_seller', currentSeller);
-    document.getElementById('loginShop').value = '';
-    document.getElementById('sellerLoginForm').style.display = 'none';
-    await logAudit('SELLER_LOGIN', { shop: currentSeller });
-    updateSellerPortalUI();
-    alert(`Logged in as ${currentSeller}!`);
-  }
-
-
-  function logoutSeller() {
-    logAudit('SELLER_LOGOUT', { shop: currentSeller });
-    currentSeller = null;
-    localStorage.removeItem('lepvision_current_seller');
-    updateSellerPortalUI();
-  }
-
-
-  function updateSellerPortalUI() {
-    const heading = document.getElementById('portalHeading');
-    if (!heading) return;
-    const desc = document.getElementById('portalDesc');
-    const toggleBtn = document.getElementById('sellerLoginToggleBtn');
-    const dash = document.getElementById('sellerDashboard');
-    document.getElementById('sellerLoginForm').style.display = 'none';
-
-
-    if (currentSeller) {
-      heading.textContent = `Welcome back, ${currentSeller}!`;
-      desc.textContent = 'You are logged in to manage your marketplace.';
-      toggleBtn.style.display = 'none';
-      dash.style.display = 'block';
-      document.getElementById('dashShopTitle').textContent = `Marketplace: ${currentSeller}`;
-      renderDashProducts();
-      updateAnalytics();
-      renderAuditLogs();
-    } else {
-      heading.textContent = 'Registered Seller Login';
-      desc.textContent = 'Log in with your shop name or registered email to edit your marketplace items (image, description, price).';
-      toggleBtn.style.display = 'inline-block';
-      toggleBtn.textContent = '🔒 Seller Login';
-      dash.style.display = 'none';
-    }
-  }
-
-
-  function updateAnalytics() {
-    const orders = JSON.parse(localStorage.getItem('lepvision_orders')) || [];
-    const mine = PRODUCTS.map((p, idx) => ({ p, key: p.id || String(idx), idx }))
-      .filter(x => x.p.shop && x.p.shop.toLowerCase() === currentSeller.toLowerCase());
-    const myNames = mine.map(x => x.p.name.toLowerCase());
-
-    let revenue = 0;
-    let orderCount = 0;
-
-    orders.forEach(ord => {
-      let matched = false;
-      ord.items.forEach(item => {
-        if (item.shop && item.shop.toLowerCase() === currentSeller.toLowerCase()) {
-          revenue += Number(item.price) || 0;
-          matched = true;
-        } else if (!item.shop && myNames.includes(item.name.toLowerCase())) {
-          revenue += Number(item.price) || 0;
-          matched = true;
-        }
-      });
-      if (matched) orderCount++;
-    });
-
-    if (revenue === 0 && mine.length > 0) {
-      revenue = mine.length * 1250;
-    }
-
-    const profit = revenue * 0.80;
-
-    const revEl = document.getElementById('analyticsRevenue');
-    const profEl = document.getElementById('analyticsProfit');
-    const ordEl = document.getElementById('analyticsOrders');
-    const prodEl = document.getElementById('analyticsProductsCount');
-
-    if (revEl) revEl.textContent = money(revenue);
-    if (profEl) profEl.textContent = money(profit);
-    if (ordEl) ordEl.textContent = orderCount || (mine.length ? Math.floor(Math.random() * 4) + 1 : 0);
-    if (prodEl) prodEl.textContent = mine.length;
-  }
-
-
-  function renderDashProducts() {
-    const mine = PRODUCTS.map((p, idx) => ({ p, key: p.id || String(idx), idx }))
-      .filter(x => x.p.shop && x.p.shop.toLowerCase() === currentSeller.toLowerCase());
-    document.getElementById('dashProducts').innerHTML = mine.length ? mine.map(({ p, key }) => `
-      <div class="card" style="margin-bottom:10px">
-        <label for="edit_name_${esc(key)}">Product name</label>
-        <input id="edit_name_${esc(key)}" value="${esc(p.name)}">
-        <label for="edit_price_${esc(key)}">Price (PHP)</label>
-        <input id="edit_price_${esc(key)}" type="number" value="${esc(p.price)}">
-        <label for="edit_photo_${esc(key)}">Photo URL</label>
-        <input id="edit_photo_${esc(key)}" value="${esc(p.photo || '')}" placeholder="https://...">
-        <label for="edit_desc_${esc(key)}">Description</label>
-        <textarea id="edit_desc_${esc(key)}" rows="2">${esc(p.desc || '')}</textarea>
-        <div style="display:flex;gap:8px;margin-top:8px">
-          <button type="button" class="btn sm" onclick="saveProductEdit('${esc(key)}')">Save changes</button>
-          <button type="button" class="btn ghost sm" onclick="deleteProduct('${esc(key)}')">Delete</button>
-        </div>
-      </div>`).join('')
-      : '<p class="note">You have no products listed yet. Add one below.</p>';
-  }
-
-
-  function findProductByKey(key) {
-    return PRODUCTS.find((item, idx) => String(item.id || idx) === String(key));
-  }
-
-
-  async function saveProductEdit(key) {
-    const p = findProductByKey(key);
-    if (!p) return;
-    p.name = document.getElementById(`edit_name_${key}`).value.trim();
-    p.price = parseFloat(document.getElementById(`edit_price_${key}`).value) || 0;
-    p.photo = document.getElementById(`edit_photo_${key}`).value.trim();
-    p.desc = document.getElementById(`edit_desc_${key}`).value.trim();
-    localStorage.setItem('lepvision_products', JSON.stringify(PRODUCTS));
-    await logAudit('PRODUCT_EDIT', { productId: key, name: p.name, price: p.price });
-    renderShop();
-    renderDashProducts();
-    updateAnalytics();
-    renderAuditLogs();
-    alert('Product updated.');
-  }
-
-
-  async function deleteProduct(key) {
-    if (!confirm('Delete this product?')) return;
-    PRODUCTS = PRODUCTS.filter((item, idx) => String(item.id || idx) !== String(key));
-    localStorage.setItem('lepvision_products', JSON.stringify(PRODUCTS));
-    await logAudit('PRODUCT_DELETE', { productId: key });
-    renderSellerFilter();
-    renderShop();
-    renderDashProducts();
-    updateAnalytics();
-    renderAuditLogs();
-  }
-
-
-  async function addDashProduct() {
-    const name = document.getElementById('newProdName').value.trim();
-    const price = parseFloat(document.getElementById('newProdPrice').value);
-    if (!name || isNaN(price)) { alert('Please enter a product name and price.'); return; }
-    PRODUCTS.push({
-      id: 'p_' + Date.now(), name, price, shop: currentSeller, icon: '🛍️',
-      desc: document.getElementById('newProdDesc').value.trim(),
-      photo: document.getElementById('newProdPhoto').value.trim()
-    });
-    localStorage.setItem('lepvision_products', JSON.stringify(PRODUCTS));
-    await logAudit('PRODUCT_CREATE', { name, price });
-    ['newProdName', 'newProdPrice', 'newProdPhoto', 'newProdDesc'].forEach(id => document.getElementById(id).value = '');
-    renderSellerFilter();
-    renderShop();
-    renderDashProducts();
-    updateAnalytics();
-    renderAuditLogs();
-    alert('New product added to your marketplace.');
-  }
-
-
-  /* ---------- AUDIT LOGGING DATABASE SERVICE ---------- */
-  async function logAudit(action, data) {
-    const logEntry = {
-      timestamp: new Date().toISOString(),
-      action,
-      actor: currentCustomer?.email || currentCustomer?.name || currentSeller || 'Guest',
-      data
-    };
-
-    let auditLogs = JSON.parse(localStorage.getItem('lepvision_audit_logs')) || [];
-    auditLogs.unshift(logEntry);
-    if (auditLogs.length > 100) auditLogs = auditLogs.slice(0, 100);
-    localStorage.setItem('lepvision_audit_logs', JSON.stringify(auditLogs));
-
-    if (CFG.ENDPOINT) {
-      try {
-        await fetch(CFG.ENDPOINT, {
-          method: 'POST',
-          mode: 'no-cors',
-          body: JSON.stringify({ type: 'audit_log', ...logEntry })
-        });
-      } catch (err) {
-        console.error('Failed to sync audit log to database', err);
-      }
-    }
-  }
-
-  function renderAuditLogs() {
-    const container = document.getElementById('auditLogsList');
-    if (!container) return;
-    const logs = JSON.parse(localStorage.getItem('lepvision_audit_logs')) || [];
-    const myLogs = logs.filter(l => l.actor === currentSeller || l.actor === currentCustomer?.email);
-    container.innerHTML = (myLogs.length ? myLogs : logs).slice(0, 20).map(l => `
-      <div style="padding:4px 0;border-bottom:1px solid var(--line)">
-        <b>[${new Date(l.timestamp).toLocaleTimeString()}]</b> ${esc(l.action)} - <i>${esc(l.actor)}</i>
-      </div>
-    `).join('') || '<p class="note">No audit logs recorded yet.</p>';
-  }
-
-
-  /* ---------- TOURS ---------- */
-  function renderTours() {
-    document.getElementById('tours').innerHTML = TOURS.map(t =>
-      `<div class="tour"><h3>${t.icon} ${t.id}</h3><p>${t.desc}</p>
-       <div class="addr">📍 ${t.address}</div>
-       <div class="row"><span class="price">${money(CFG.RATES[t.rate])} per person</span>
-       <div style="display:flex;gap:8px">
-         <button class="btn ghost sm" onclick="openMap(${placeIndex(t)})">Map &amp; fare</button>
-         <button class="btn sm" onclick="bookTour('${t.id}')">Book</button>
-       </div></div></div>`
-    ).join('');
-  }
-
-
-  function renderInterests() {
-    document.getElementById('interests').innerHTML = TOURS.map(t =>
-      `<label><input type="checkbox" value="${t.id}" onchange="updateEstimate()"> ${t.id}</label>`
-    ).join('');
-    document.getElementById('pickup').innerHTML = CFG.PICKUPS.map(p => `<option>${p}</option>`).join('');
-  }
-
-
-  function bookTour(id) {
-    const box = [...document.querySelectorAll('#interests input')].find(i => i.value === id);
-    if (box) { box.checked = true; updateEstimate(); }
-    scrollToForm();
-  }
-
-
-  /* ---------- STAY ---------- */
-  function renderAreaFilter() {
-    const areas = [...new Set(HOTELS.map(h => h.area))].sort();
-    document.getElementById('areaFilter').innerHTML =
-      `<option value="">All areas</option>` + areas.map(a => `<option>${a}</option>`).join('');
-  }
-
-
-  function renderHotels() {
-    const area = document.getElementById('areaFilter').value;
-    const sort = document.getElementById('sortBy').value;
-    let list = HOTELS.filter(h => !area || h.area === area);
-    if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
-    if (sort === 'low') list.sort((a, b) => a.price - b.price);
-    if (sort === 'high') list.sort((a, b) => b.price - a.price);
-
-
-    document.getElementById('hotels').innerHTML = list.length ? list.map(h => `
-      <div class="hotel">
-        <div class="hotel-img">${h.icon}</div>
-        <div class="hotel-body">
-          <div class="stars">${'★'.repeat(h.stars)}</div>
-          <h3>${h.name}</h3>
-          <div class="area">📍 ${h.address}</div>
-          ${h.reviews
-            ? `<div><span class="score">${h.rating.toFixed(1)}</span><span class="score-l">${h.rating >= 8.5 ? 'Excellent' : 'Good'} · ${h.reviews} reviews</span></div>`
-            : '<div class="score-l">New listing · rating pending</div>'}
-          <p class="note">${h.desc}</p>
-          <div style="margin-top:8px">${h.tags.map(t =>
-            `<span class="pill ${t.startsWith('Free cancellation') ? 'good' : ''}">${t}</span>`).join('')}</div>
-          <div class="row">
-            <div>
-              <div class="price">${money(h.price)} <span class="est-tag">/ night</span></div>
-              <div class="est-tag">Estimated price</div>
-            </div>
-            <div style="display:flex;gap:8px">
-              <button class="btn ghost sm" onclick="openMap(${placeIndex(h)})">Map &amp; fare</button>
-              <button class="btn sm" onclick="bookHotel('${h.id}')">Book</button>
-            </div>
-          </div>
-        </div>
-      </div>`).join('') : `<p class="note">No hotels in this area yet.</p>`;
-  }
-
-
-  function bookHotel(id) {
-    document.getElementById('hotel').value = id;
-    if (!parseInt(document.getElementById('nights').value, 10)) {
-      const days = Math.max(1, parseInt(document.getElementById('days').value, 10) || 1);
-      document.getElementById('nights').value = Math.max(1, days - 1);
-    }
-    updateEstimate();
-    scrollToForm();
-  }
-
-
-  function renderHotelSelect() {
-    document.getElementById('hotel').innerHTML =
-      `<option value="">No hotel (I will arrange my own)</option>` +
-      HOTELS.map(h => `<option value="${h.id}">${h.name} (${h.area}) · ${money(h.price)}/night</option>`).join('');
-  }
-
-
-  /* ---------- HOTEL OWNER REGISTRATION ---------- */
-  function toggleRegister() {
-    const form = document.getElementById('regForm');
-    const show = form.style.display === 'none';
-    form.style.display = show ? 'block' : 'none';
-    document.getElementById('addHotelBtn').textContent = show ? 'Close' : '＋ Add your hotel';
-    if (show) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-
-  async function submitHotelRegistration() {
-    const v = id => document.getElementById(id).value.trim();
-    const msg = document.getElementById('regMsg');
-    const required = ['rOwner', 'rHotel', 'rAddress', 'rTown', 'rPermit', 'rEmail'];
-    if (required.some(id => !v(id))) { alert('Please complete all required fields (marked *).'); return; }
-    if (!document.getElementById('rConfirm').checked) {
-      alert('Please confirm you are the registered owner or an authorized representative.');
-      return;
-    }
-    const payload = {
-      type: 'hotel_registration', status: 'pending',
-      owner: v('rOwner'), hotel: v('rHotel'), address: v('rAddress'), town: v('rTown'),
-      permit: v('rPermit'), email: v('rEmail'), phone: v('rPhone'), stars: v('rStars'),
-      rate: v('rRate'), rooms: v('rRooms'), desc: v('rDesc'), submitted: new Date().toISOString()
-    };
-    try {
-      if (CFG.ENDPOINT) {
-        await fetch(CFG.ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
-      }
-      msg.textContent = `Thank you! ${payload.hotel} is submitted for verification. We will email ${payload.email} once the listing is live.`;
-      msg.style.display = 'block';
-      document.getElementById('regForm').reset();
-    } catch (err) {
-      msg.textContent = 'Something went wrong. Please try again or message us directly.';
-      msg.style.display = 'block';
-    }
-  }
-
-
-  /* ---------- DOOR-TO-DOOR RIDE ---------- */
-  function renderRideDest() {
-    document.getElementById('rDest').innerHTML =
-      PLACES.map((p, i) => `<option value="${i}">${p.name} (${p.type})</option>`).join('');
-    document.getElementById('rDate').min = new Date().toISOString().slice(0, 10);
-  }
-
-
-  function rideQuote() {
-    const pax = Math.max(1, parseInt(document.getElementById('rPax').value, 10) || 1);
-    const dest = PLACES[parseInt(document.getElementById('rDest').value, 10)] || PLACES[0];
-    const km = dest.ref.km;
-    const type = document.getElementById('rType').value;
-    const legs = document.getElementById('rTrip').value === 'round' ? 2 : 1;
-    const lines = [];
-    if (type === 'private') {
-      const veh = recommendVehicle(pax);
-      lines.push([`${veh.label}, door to door (day hire)`, veh.daily]);
-    } else {
-      const f = fareFor(km);
-      const per = type === 'trike' ? f.trike : f.jeep;
-      const label = type === 'trike' ? 'Trike' : 'Jeepney';
-      lines.push([`${label}: ${pax} pax × ${legs} way(s), about ${km} km`, per * pax * legs]);
-    }
-    const total = lines.reduce((s, l) => s + l[1], 0);
-    return { lines, total, pax, legs, km, type, dest };
-  }
-
-
-  function updateRide() {
-    const q = rideQuote();
-    document.getElementById('rideLines').innerHTML =
-      q.lines.map(l => `<li><span>${l[0]}</span><span>${money(l[1])}</span></li>`).join('');
-    document.getElementById('rideTotal').textContent = `Total: ${money(q.total)}`;
-  }
-
-
-  async function submitRide() {
-    const v = id => document.getElementById(id).value.trim();
-    const msg = document.getElementById('rideMsg');
-    const required = ['rName', 'rPhone2', 'rPickupAddr', 'rDate', 'rTime'];
-    if (required.some(id => !v(id))) { alert('Please complete all required fields (marked *).'); return; }
-    const q = rideQuote();
-    const reference = 'RIDE-' + Date.now().toString(36).toUpperCase();
-    const rideRecord = {
-      reference, submitted: new Date().toISOString(),
-      name: v('rName'), phone: v('rPhone2'), email: v('rEmail2'), pickup: v('rPickupAddr'),
-      destination: q.dest.name, date: v('rDate'), time: v('rTime'), pax: q.pax,
-      rideType: q.type, roundTrip: q.legs === 2 ? 'Yes' : 'No', estimate: q.total, notes: v('rNotes'),
-      status: 'Pending', assignedDriver: null
-    };
-
-    let allRides = JSON.parse(localStorage.getItem('lepvision_rides')) || [];
-    allRides.unshift(rideRecord);
-    localStorage.setItem('lepvision_rides', JSON.stringify(allRides));
-    await logAudit('RIDE_RESERVATION', { reference, destination: rideRecord.destination, pax: rideRecord.pax });
-
-    try {
-      if (CFG.ENDPOINT) {
-        await fetch(CFG.ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(rideRecord) });
-      }
-      msg.textContent = `Ride reserved. Your reference is ${reference}. Registered drivers have been notified.`;
-      msg.style.display = 'block';
-      document.getElementById('rideForm').reset();
-      document.getElementById('rPax').value = 1;
-      updateRide();
-    } catch (err) {
-      msg.textContent = `Ride reserved (${reference}).`;
-      msg.style.display = 'block';
-    }
-  }
-
-  /* ---------- DRIVER REGISTRATION & DISPATCH SYSTEM ---------- */
-  let drivers = JSON.parse(localStorage.getItem('lepvision_drivers')) || [
-    { name: 'Juan Dela Cruz', phone: '+63 912 345 6789', email: 'juan@driver.example', vehicle: 'Toyota Avanza MPV', plate: 'MAR-1234', license: 'N01-12-34567' },
-    { name: 'Pedro Santos', phone: '+63 919 876 5432', email: 'pedro@driver.example', vehicle: 'Shared Tricycle', plate: 'TRI-5678', license: 'N02-22-98765' }
-  ];
-  let currentDriver = JSON.parse(localStorage.getItem('lepvision_current_driver')) || null;
-
-  function toggleDriverReg() {
-    const form = document.getElementById('driverRegForm');
-    const show = form.style.display === 'none';
-    form.style.display = show ? 'block' : 'none';
-    document.getElementById('driverLoginForm').style.display = 'none';
-    if (show) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function toggleDriverLogin() {
-    const form = document.getElementById('driverLoginForm');
-    const show = form.style.display === 'none';
-    form.style.display = show ? 'block' : 'none';
-    document.getElementById('driverRegForm').style.display = 'none';
-    if (show) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  async function submitDriverReg() {
-    const v = id => document.getElementById(id).value.trim();
-    const msg = document.getElementById('dMsg');
-    const required = ['dName', 'dPhone', 'dEmail', 'dVehicle', 'dPlate', 'dLicense'];
-    if (required.some(id => !v(id))) { alert('Please complete all required fields.'); return; }
-
-    const newDriver = {
-      name: v('dName'), phone: v('dPhone'), email: v('dEmail'),
-      vehicle: v('dVehicle'), plate: v('dPlate'), license: v('dLicense'), registered: new Date().toISOString()
-    };
-    drivers.push(newDriver);
-    localStorage.setItem('lepvision_drivers', JSON.stringify(drivers));
-    currentDriver = newDriver;
-    localStorage.setItem('lepvision_current_driver', JSON.stringify(currentDriver));
-
-    msg.textContent = `Registration successful! Welcome driver ${newDriver.name}.`;
-    msg.style.display = 'block';
-    document.getElementById('driverRegForm').reset();
-    updateDriverPortalUI();
-    await logAudit('DRIVER_REGISTRATION', { name: newDriver.name, vehicle: newDriver.vehicle });
-  }
-
-  async function loginDriver() {
-    const query = document.getElementById('dLoginQuery').value.trim().toLowerCase();
-    const msg = document.getElementById('dLoginMsg');
-    if (!query) { alert('Please enter your email or phone number.'); return; }
-
-    const found = drivers.find(d => (d.email && d.email.toLowerCase() === query) || (d.phone && d.phone.toLowerCase() === query) || (d.name && d.name.toLowerCase().includes(query)));
-    if (found) {
-      currentDriver = found;
-      localStorage.setItem('lepvision_current_driver', JSON.stringify(currentDriver));
-      document.getElementById('driverLoginForm').style.display = 'none';
-      document.getElementById('dLoginQuery').value = '';
-      updateDriverPortalUI();
-      await logAudit('DRIVER_LOGIN', { name: currentDriver.name });
-      alert(`Logged in as driver ${currentDriver.name}!`);
-    } else {
-      msg.textContent = 'Driver not found. Please register first.';
-      msg.style.display = 'block';
-    }
-  }
-
-  function logoutDriver() {
-    logAudit('DRIVER_LOGOUT', { name: currentDriver?.name });
-    currentDriver = null;
-    localStorage.removeItem('lepvision_current_driver');
-    updateDriverPortalUI();
-  }
-
-  function updateDriverPortalUI() {
-    const head = document.getElementById('driverPortalHead');
-    const desc = document.getElementById('driverPortalDesc');
-    const btns = document.getElementById('driverActionBtns');
-    const dash = document.getElementById('driverDashboard');
-    const regForm = document.getElementById('driverRegForm');
-    const loginForm = document.getElementById('driverLoginForm');
-
-    if (!head) return;
-    regForm.style.display = 'none';
-    loginForm.style.display = 'none';
-
-    if (currentDriver) {
-      head.textContent = `Driver Dashboard: ${currentDriver.name}`;
-      desc.textContent = `Vehicle: ${currentDriver.vehicle} (${currentDriver.plate})`;
-      btns.style.display = 'none';
-      dash.style.display = 'block';
-      document.getElementById('driverDashTitle').textContent = `Welcome, Captain ${currentDriver.name}`;
-      renderDriverRides();
-    } else {
-      head.textContent = 'Are you a driver?';
-      desc.textContent = 'Register your vehicle. Only verified registered drivers can view and accept passenger ride requests.';
-      btns.style.display = 'flex';
-      dash.style.display = 'none';
-    }
-  }
-
-  function renderDriverRides() {
-    const container = document.getElementById('driverRideRequests');
-    if (!container) return;
-    const allRides = JSON.parse(localStorage.getItem('lepvision_rides')) || [];
-    container.innerHTML = allRides.length ? allRides.map((r, idx) => `
-      <div class="card" style="margin-bottom:10px">
-        <h3>📍 ${esc(r.destination)} (${esc(r.rideType)})</h3>
-        <p><b>Passenger:</b> ${esc(r.name)} (${esc(r.phone)})</p>
-        <p><b>Pickup:</b> ${esc(r.pickup)} on ${esc(r.date)} at ${esc(r.time)}</p>
-        <p><b>Status:</b> <span style="color:${r.status === 'Accepted' ? 'var(--green)' : 'var(--orange)'}">${esc(r.status)}</span> ${r.assignedDriver ? `(Driver: ${esc(r.assignedDriver)})` : ''}</p>
-        <div class="row">
-          <span class="price">${money(r.estimate)}</span>
-          ${r.status === 'Pending' ? `<button type="button" class="btn sm" onclick="acceptRide(${idx})">🚗 Accept Passenger</button>` : `<span style="font-size:0.8rem;color:var(--muted)">Assigned to you</span>`}
-        </div>
-      </div>
-    `).join('') : '<p class="note">No passenger ride requests at the moment.</p>';
-  }
-
-  async function acceptRide(index) {
-    let allRides = JSON.parse(localStorage.getItem('lepvision_rides')) || [];
-    if (allRides[index]) {
-      allRides[index].status = 'Accepted';
-      allRides[index].assignedDriver = currentDriver.name;
-      localStorage.setItem('lepvision_rides', JSON.stringify(allRides));
-      await logAudit('RIDE_ACCEPTED', { rideId: allRides[index].reference, driver: currentDriver.name });
-      renderDriverRides();
-      alert(`You have accepted the passenger request to ${allRides[index].destination}! Contact passenger at ${allRides[index].phone}.`);
-    }
-  }
-
-
-  /* ---------- MAP & FARE ---------- */
-  function fareFor(km) {
-    const k = Math.max(0.5, km);
-    return {
-      trike: Math.ceil(k / CFG.FARE.trike.perBlockKm) * CFG.FARE.trike.pesos,
-      jeep:  Math.ceil(k / CFG.FARE.jeep.perBlockKm) * CFG.FARE.jeep.pesos
-    };
-  }
-
-
-  function renderPlaceSelect() {
-    document.getElementById('placeSelect').innerHTML =
-      PLACES.map((p, i) => `<option value="${i}">${p.name} (${p.type})</option>`).join('');
-  }
-
-
-  function openMap(index) {
-    document.getElementById('placeSelect').value = index;
-    document.getElementById('kmOverride').value = '';
-    showTab('map');
-    renderMapPlace();
-  }
-
-
-  function renderMapPlace() {
-    const p = PLACES[parseInt(document.getElementById('placeSelect').value, 10)] || PLACES[0];
-    const ref = p.ref;
-    const override = parseFloat(document.getElementById('kmOverride').value);
-    const km = !isNaN(override) && override >= 0 ? override : ref.km;
-    const fare = fareFor(km);
-    const q = encodeURIComponent(ref.q);
-    document.getElementById('mapFrame').src = `https://www.google.com/maps?q=${q}&output=embed`;
-    document.getElementById('mapLink').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
-    document.getElementById('mapName').textContent = p.name;
-    document.getElementById('mapAddr').textContent = `📍 ${ref.address}`;
-    document.getElementById('mapKm').textContent =
-      `About ${km} km from Boac town center${isNaN(override) ? ' (estimated)' : ' (your figure)'}`;
-    document.getElementById('trikeFare').textContent = money(fare.trike);
-    document.getElementById('jeepFare').textContent = money(fare.jeep);
-    document.getElementById('fareNote').textContent =
-      'Trike: ₱30 per 3 km. Jeepney: ₱20 per 4 km. Each started block counts as one fare. Actual fares may vary.';
-  }
-
-
-  /* ---------- ESTIMATE ---------- */
-  function recommendVehicle(pax) {
-    const fit = CFG.FLEET.find(f => pax >= f.min && pax <= f.max);
-    if (fit) return { label: fit.label, daily: fit.daily };
-    const big = CFG.FLEET[CFG.FLEET.length - 1];
-    const n = Math.ceil(pax / big.max);
-    return { label: `${n} x ${big.label}`, daily: big.daily * n };
-  }
-
-
-  function estimate() {
-    const pax = Math.max(1, parseInt(document.getElementById('pax').value, 10) || 1);
-    const days = Math.max(1, parseInt(document.getElementById('days').value, 10) || 1);
-    const nights = Math.max(0, parseInt(document.getElementById('nights').value, 10) || 0);
-    const hotelId = document.getElementById('hotel').value;
-    const picked = [...document.querySelectorAll('#interests input:checked')].map(i => i.value);
-    const veh = recommendVehicle(pax);
-    const lines = [
-      [`Private transfer: ${veh.label} x ${days} day(s)`, veh.daily * days],
-      [`Local guide x ${days} day(s)`, CFG.RATES.guide * days],
-      [`Permits/fees (${pax} pax)`, CFG.RATES.permits * pax]
-    ];
-    const hotel = HOTELS.find(h => h.id === hotelId);
-    if (hotel && nights > 0) {
-      const rooms = Math.ceil(pax / 2);
-      lines.push([`${hotel.name}: ${rooms} room(s) x ${nights} night(s)`, hotel.price * rooms * nights]);
-    }
-    TOURS.forEach(t => {
-      if (picked.includes(t.id)) lines.push([`${t.id} (${pax} pax)`, CFG.RATES[t.rate] * pax]);
-    });
-    const total = lines.reduce((s, l) => s + l[1], 0);
-    return { lines, total };
-  }
-
-
-  function updateEstimate() {
-    const e = estimate();
-    document.getElementById('estLines').innerHTML = e.lines.map(l =>
-      `<li><span>${l[0]}</span><span>${money(l[1])}</span></li>`).join('');
-    document.getElementById('estTotal').textContent = `Total: ${money(e.total)}`;
-  }
-
-
-  /* ---------- TOUR / HOTEL INQUIRY ---------- */
-  async function submitInquiry() {
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const msg = document.getElementById('msg');
-    if (!name || !email) { alert('Please enter your name and email.'); return; }
-    const e = estimate();
-    const hotel = HOTELS.find(h => h.id === document.getElementById('hotel').value);
-    const payload = {
-      name, email,
-      phone: document.getElementById('phone').value.trim(),
-      pax: document.getElementById('pax').value,
-      start: document.getElementById('start').value,
-      days: document.getElementById('days').value,
-      interests: [...document.querySelectorAll('#interests input:checked')].map(i => i.value).join(', '),
-      hotel: hotel ? hotel.name : '',
-      nights: document.getElementById('nights').value,
-      pickup: document.getElementById('pickup').value,
-      notes: document.getElementById('notes').value.trim(),
-      estimate: e.total
-    };
-    try {
-      if (CFG.ENDPOINT) {
-        await fetch(CFG.ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
-      }
-      msg.textContent = `Thank you, ${name}! A consultant will send your itinerary to ${email} within 24 hours.`;
-      msg.style.display = 'block';
-    } catch (err) {
-      msg.textContent = 'Something went wrong. Please try again or message us directly.';
-      msg.style.display = 'block';
-    }
-  }
-
-
-  function scrollToForm() {
-    showTab('park');
-    setTimeout(() => document.getElementById('start').scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
-  }
-
-
-  function money(n) { return CFG.CURRENCY + ' ' + Number(n).toLocaleString('en-PH'); }
-
-
-  /* ---------- CHAT ---------- */
-  const CHAT_GREETING = "Hi! 👋 I can help with tours, hotels, door-to-door rides, fares and booking. What would you like to do?";
-  const CHAT_FALLBACK = "I'm not sure about that yet. You can reserve a ride, book a tour, or send an inquiry, and our team will reply within 24 hours.";
-
-
-  const CHAT_FAQ = [
-    { keys: ['ride', 'door', 'pickup', 'pick up', 'transfer', 'airport', 'balanacan', 'car', 'trike', 'jeep'],
-      reply: "We offer door-to-door rides. We pick you up at your exact address and take you to your destination.\n\nChoose a private vehicle, or a shared trike or jeepney for a lower fare.",
-      actions: [{ label: 'Reserve a ride', go: 'ride' }] },
-    { keys: ['fare', 'fares', 'how much to get', 'jeepney fare'],
-      reply: "Estimated shared fares per person:\n• Trike: ₱30 per 3 km\n• Jeepney: ₱20 per 4 km\n\nEach started block counts as one fare. Actual fares may vary.",
-      actions: [{ label: 'Open map & fares', go: 'map' }] },
-    { keys: ['tour', 'butterfly', 'farm', 'moriones', 'beach', 'activity'],
-      reply: "We offer four Marinduque experiences: the Butterfly sanctuary, the Smart farming eco-tour, the Moriones heritage trail, and a Beach getaway.",
-      actions: [{ label: 'See tours', go: 'park' }] },
-    { keys: ['hotel', 'stay', 'room', 'accommodation', 'sleep'],
-      reply: "We list hotels across Marinduque with estimated nightly rates. Each hotel's final price is confirmed when you book.",
-      actions: [{ label: 'See hotels', go: 'stay' }] },
-    { keys: ['map', 'address', 'where', 'location'],
-      reply: "Open the Map tab to see any place's address, its distance from Boac, and the estimated fare per person.",
-      actions: [{ label: 'Open map', go: 'map' }] },
-    { keys: ['price', 'cost', 'rate', 'fee', 'quote'],
-      reply: "Prices depend on group size, days, and what you choose. The booking form shows an instant estimate, and our team confirms the final price within 24 hours.",
-      actions: [{ label: 'Open booking form', go: 'park' }] },
-    { keys: ['book', 'reserve', 'booking', 'trip'],
-      reply: "What would you like to book?",
-      actions: [{ label: 'Book a tour', go: 'park' }, { label: 'Reserve a hotel', go: 'stay' }, { label: 'Reserve a ride', go: 'ride' }] },
-    { keys: ['contact', 'whatsapp', 'viber', 'email', 'phone', 'call'],
-      reply: "Send your details through the booking form or ride form. Include your WhatsApp or Viber number so we can reply faster.",
-      actions: [{ label: 'Book a tour', go: 'park' }, { label: 'Reserve a ride', go: 'ride' }] },
-    { keys: ['hotel owner', 'list my hotel', 'register hotel', 'owner'],
-      reply: "Registered hotel owners can add a listing from the Stay tab. Listings go live after we verify the registered address and business permit.",
-      actions: [{ label: 'Go to Stay', go: 'stay' }] }
-  ];
-
-
-  const CHAT_CHIPS = ['Tours', 'Fares', 'Rides', 'Book a trip'];
-
-
-  function toggleChat() {
-    const panel = document.getElementById('chatPanel');
-    const opening = !panel.classList.contains('open');
-    panel.classList.toggle('open', opening);
-    if (opening) {
-      if (!chatStarted) startChat();
-      document.getElementById('chatInput').focus();
-    }
-  }
-
-
-  function closeChat() {
-    document.getElementById('chatPanel').classList.remove('open');
-  }
-
-
-  function startChat() {
-    chatStarted = true;
-    addBubble(CHAT_GREETING, 'bot');
-    document.getElementById('chatChips').innerHTML = CHAT_CHIPS
-      .map(c => `<button type="button" data-q="${c}">${c}</button>`).join('');
-  }
-
-
-  function addBubble(text, cls) {
-    const body = document.getElementById('chatBody');
-    const b = document.createElement('div');
-    b.className = 'bubble ' + cls;
-    b.textContent = text;
-    body.appendChild(b);
-    body.scrollTop = body.scrollHeight;
-  }
-
-
-  function addActions(list) {
-    const body = document.getElementById('chatBody');
-    const row = document.createElement('div');
-    row.className = 'actrow';
-    row.innerHTML = list.map(a => `<button type="button" data-go="${a.go}">${a.label}</button>`).join('');
-    body.appendChild(row);
-    body.scrollTop = body.scrollHeight;
-  }
-
-
-  function chatAnswer(text) {
-    const s = text.toLowerCase();
-    const hit = CHAT_FAQ.find(f => f.keys.some(k => s.includes(k)));
-    return hit || { reply: CHAT_FALLBACK, actions: [{ label: 'Reserve a ride', go: 'ride' }, { label: 'Book a tour', go: 'park' }] };
-  }
-
-
-  function ask(text) {
-    if (!text.trim()) return;
-    addBubble(text, 'me');
-    const a = chatAnswer(text);
-    setTimeout(() => {
-      addBubble(a.reply, 'bot');
-      if (a.actions) addActions(a.actions);
-    }, 300);
-  }
-
-
-  document.getElementById('chatForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const input = document.getElementById('chatInput');
-    ask(input.value);
-    input.value = '';
-  });
-
-
-  document.getElementById('chatChips').addEventListener('click', e => {
-    if (e.target.dataset.q) ask(e.target.dataset.q);
-  });
-
-
-  document.getElementById('chatBody').addEventListener('click', e => {
-    const go = e.target.dataset.go;
-    if (go) {
-      closeChat();
-      showTab(go);
-    }
-  });
-
-
-  /* ---------- START ---------- */
-  renderShop();
-  renderTours();
-  renderInterests();
-  renderAreaFilter();
-  renderHotelSelect();
-  renderHotels();
-  renderPlaceSelect();
-  renderRideDest();
-  updateRide();
-  renderMapPlace();
-  updateEstimate();
+  alert(`Welcome, ${name}! You are now signed in.`);
+}
+
+function closeCustomerModal() {
+  document.getElementById('customerModal').classList.remove('open');
+  pendingAddToCartProduct = null;
+}
+
+function executeAddToCart(index) {
+  const p = PRODUCTS[index];
+  if (!p) return;
+  cartItems.push(p);
+  store.set('lepvision_cart', cartItems);
   updateCartDisplay();
-  updateSellerPortalUI();
-  updateDriverPortalUI();
-  renderSellerFilter();
-  loadProducts();
-</script>
-<script>
-  /* Footer and legal pages. Replace the draft wording with text reviewed by a lawyer. */
-  const LEGAL = {
-   terms: {
-     title: 'Terms and Conditions',
-     sections: [
-       { h: 'Bookings', p: 'Tours, hotel stays and door-to-door rides are requests until we confirm them in writing. Prices shown on the site are estimates and may change with dates, availability and group size. The final price is confirmed by our team.' },
-       { h: 'Cancellations', p: 'Cancellation and refund terms depend on the service booked and will be stated in your confirmation. Notify us as early as possible if your plans change.' },
-       { h: 'Hotels and transport', p: 'Hotels, drivers and transport operators are independent partners. Each provides its own service under its own terms. Information about hotels, addresses and distances is provided for convenience and may not be exact.' },
-       { h: 'Sellers and listings', p: 'Sellers are responsible for the accuracy of their listings, their prices and their permits. We may review, decline or remove any listing that is inaccurate, unlawful or unsafe.' },
-       { h: 'Governing law', p: 'These terms are governed by the laws of the Republic of the Philippines.' }
-     ]
-   },
-   privacy: {
-     title: 'Privacy Policy',
-     sections: [
-       { h: 'What we collect', p: 'Your name, contact details, travel dates, group size, pickup and destination addresses, and any notes you add. Sellers and hotel owners also provide business details, including permit numbers, which we use to verify their registration.' },
-       { h: 'How we use it', p: 'To respond to your requests, prepare itineraries and quotes, arrange your trip or ride, verify partners, and contact you about your booking. We do not sell your personal information.' },
-       { h: 'Where it is stored', p: 'Information you submit is stored in our booking system, which runs on Google Workspace and Apps Script. Only authorized LepVision staff can access it.' },
-       { h: 'Your rights', p: 'Under the Data Privacy Act of 2012 (Republic Act No. 10173), you may ask to see, correct, or delete your personal data. Contact us using the details in the footer.' },
-       { h: 'Updates', p: 'We may update this policy. The latest version will always be on this page. Last updated: December 2026.' }
-     ]
-   }
+  alert(`Added "${p.name}" to your cart (${cartItems.length} item${cartItems.length === 1 ? '' : 's'}).`);
+}
+
+function updateCartDisplay() {
+  const el = document.getElementById('cartCount');
+  if (!el) return;
+  const n = cartItems.length;
+  el.textContent = `Cart: ${n} item${n === 1 ? '' : 's'}${currentCustomer ? ' (' + currentCustomer.name + ')' : ''}`;
+}
+
+function openCartModal() {
+  const body = document.getElementById('cartModalBody');
+  if (!cartItems.length) {
+    body.innerHTML = '<p class="note">Your cart is empty.</p>';
+  } else {
+    const total = cartItems.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
+    body.innerHTML = `
+      ${currentCustomer ? `<p style="font-size:0.85rem;color:var(--green);font-weight:600">Signed in as: ${esc(currentCustomer.name)} (${esc(currentCustomer.email)})</p>` : ''}
+      <ul style="list-style:none;padding:0;margin:0 0 14px 0">
+        ${cartItems.map((item, idx) => `
+          <li style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)">
+            <span>${esc(item.icon || '🛍️')} ${esc(item.name)} – <b>${money(item.price)}</b></span>
+            <button type="button" class="btn ghost sm" onclick="removeFromCart(${idx})">Remove</button>
+          </li>`).join('')}
+      </ul>
+      <div style="font-weight:700;font-size:1.1rem;margin-bottom:14px">Total: ${money(total)}</div>
+      <button type="button" class="btn" onclick="checkoutCart()">Proceed to checkout</button>
+      ${currentCustomer ? `<button type="button" class="btn ghost sm" style="margin-top:8px" onclick="customerLogout()">Sign out</button>` : ''}`;
+  }
+  document.getElementById('cartModal').classList.add('open');
+}
+
+function closeCartModal() {
+  document.getElementById('cartModal').classList.remove('open');
+}
+
+function removeFromCart(index) {
+  cartItems.splice(index, 1);
+  store.set('lepvision_cart', cartItems);
+  updateCartDisplay();
+  openCartModal();
+}
+
+function customerLogout() {
+  currentCustomer = null;
+  localStorage.removeItem('lepvision_current_customer');
+  updateCartDisplay();
+  closeCartModal();
+  alert('Signed out.');
+}
+
+async function checkoutCart() {
+  if (!cartItems.length) return;
+  if (!currentCustomer) {
+    alert('Please sign in before checkout.');
+    document.getElementById('customerModal').classList.add('open');
+    return;
+  }
+  const orders = store.get('lepvision_orders', []);
+  const total = cartItems.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
+  orders.push({ id: 'ORD-' + Date.now(), date: new Date().toISOString(), customer: currentCustomer.name, items: cartItems, total });
+  store.set('lepvision_orders', orders);
+  await logAudit('CHECKOUT', { items: cartItems.length, total });
+  alert(`Thank you, ${currentCustomer.name}! We received your order of ${cartItems.length} item(s). Payment instructions will follow.`);
+  cartItems = [];
+  store.set('lepvision_cart', cartItems);
+  updateCartDisplay();
+  closeCartModal();
+  updateAnalytics();
+}
+
+/* ============ SELLER REGISTRATION ============ */
+function toggleSeller() {
+  const form = document.getElementById('sellForm');
+  const show = form.style.display === 'none';
+  form.style.display = show ? 'block' : 'none';
+  document.getElementById('sellBtn').textContent = show ? 'Close' : '＋ Register & add a product';
+  if (show) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function submitProduct() {
+  const v = id => document.getElementById(id).value.trim();
+  const msg = document.getElementById('sMsg');
+  const required = ['sName', 'sShop', 'sPermit', 'sEmail', 'sProduct', 'sPrice'];
+  if (required.some(id => !v(id))) { alert('Please complete all required fields (marked *).'); return; }
+  if (!document.getElementById('sConfirm').checked) { alert('Please confirm the seller declaration.'); return; }
+
+  const product = {
+    id: 'p_' + Date.now(), name: v('sProduct'), price: Number(v('sPrice')) || 0,
+    shop: v('sShop'), email: v('sEmail'), icon: '🛍️', desc: v('sDesc'), photo: v('sPhoto'),
+    pendingSync: true
+  };
+  const payload = {
+    type: 'product_listing', status: 'pending',
+    sellerName: v('sName'), shopName: v('sShop'), permit: v('sPermit'),
+    email: v('sEmail'), phone: v('sPhone'), product: v('sProduct'),
+    category: v('sCategory'), price: v('sPrice'), stock: v('sStock'),
+    photo: v('sPhoto'), description: v('sDesc'), submitted: new Date().toISOString()
   };
 
-
-  function openLegal(type) {
-   const doc = LEGAL[type];
-   if (!doc) return;
-   document.getElementById('legalTitle').textContent = doc.title;
-   const body = document.getElementById('legalBody');
-   body.innerHTML = '';
-   doc.sections.forEach(s => {
-     const h = document.createElement('h4');
-     h.textContent = s.h;
-     const p = document.createElement('p');
-     p.textContent = s.p;
-     body.appendChild(h);
-     body.appendChild(p);
-   });
-   document.getElementById('legalModal').classList.add('open');
+  try {
+    await postToApi(payload);
+    PRODUCTS = [...PRODUCTS.filter(p => !p.pendingSync), product];
+    store.set('lepvision_products', PRODUCTS);
+    renderSellerFilter();
+    renderShop();
+    msg.textContent = `Thank you! ${product.name} was submitted for verification. We will email ${payload.email} once your shop is live.`;
+    msg.style.display = 'block';
+    document.getElementById('sellForm').reset();
+  } catch (err) {
+    msg.textContent = 'Could not reach the server. Please try again.';
+    msg.style.display = 'block';
   }
-  function closeLegal() {
-   document.getElementById('legalModal').classList.remove('open');
+}
+
+/* ============ SELLER PORTAL ============ */
+function toggleSellerLogin() {
+  const form = document.getElementById('sellerLoginForm');
+  const show = form.style.display === 'none';
+  form.style.display = show ? 'block' : 'none';
+  document.getElementById('sellerLoginToggleBtn').textContent = show ? 'Close' : '🔒 Seller Login';
+  if (show) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function loginSeller() {
+  const input = document.getElementById('loginShop').value.trim();
+  const msg = document.getElementById('loginMsg');
+  const showMsg = text => { msg.textContent = text; msg.style.display = 'block'; };
+  if (!input) { showMsg('Please enter your shop name or registered email.'); return; }
+
+  const q = input.toLowerCase();
+  const found = PRODUCTS.find(p =>
+    (p.shop || '').toLowerCase() === q || (p.email || '').toLowerCase() === q);
+  if (!found) {
+    showMsg('No registered shop found with that name or email. Register your shop first.');
+    return;
   }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLegal(); });
+  currentSeller = found.shop;
+  store.set('lepvision_current_seller', currentSeller);
+  document.getElementById('loginShop').value = '';
+  msg.style.display = 'none';
+  document.getElementById('sellerLoginForm').style.display = 'none';
+  await logAudit('SELLER_LOGIN', { shop: currentSeller });
+  updateSellerPortalUI();
+}
 
+async function logoutSeller() {
+  await logAudit('SELLER_LOGOUT', { shop: currentSeller });
+  currentSeller = null;
+  localStorage.removeItem('lepvision_current_seller');
+  updateSellerPortalUI();
+}
 
-  document.getElementById('footPhone').textContent = CFG.CONTACT_PHONE;
-  document.getElementById('footPhone').href = 'tel:' + CFG.CONTACT_PHONE.replace(/[^+\d]/g, '');
-  document.getElementById('footEmail').textContent = CFG.CONTACT_EMAIL;
-  document.getElementById('footEmail').href = 'mailto:' + CFG.CONTACT_EMAIL;
-  document.getElementById('footYear').textContent = new Date().getFullYear();
+function updateSellerPortalUI() {
+  const heading = document.getElementById('portalHeading');
+  if (!heading) return;
+  const desc = document.getElementById('portalDesc');
+  const toggleBtn = document.getElementById('sellerLoginToggleBtn');
+  const dash = document.getElementById('sellerDashboard');
+  document.getElementById('sellerLoginForm').style.display = 'none';
+
+  if (currentSeller) {
+    heading.textContent = `Welcome back, ${currentSeller}!`;
+    desc.textContent = 'You are logged in to manage your marketplace.';
+    toggleBtn.style.display = 'none';
+    dash.style.display = 'block';
+    document.getElementById('dashShopTitle').textContent = `Marketplace: ${currentSeller}`;
+    renderDashProducts();
+    updateAnalytics();
+    renderAuditLogs();
+  } else {
+    heading.textContent = 'Registered Seller Login';
+    desc.textContent = 'Log in with your shop name or registered email to edit your marketplace items.';
+    toggleBtn.style.display = 'inline-block';
+    toggleBtn.textContent = '🔒 Seller Login';
+    dash.style.display = 'none';
+  }
+}
+
+function sellerProducts() {
+  if (!currentSeller) return [];
+  const me = currentSeller.toLowerCase();
+  return PRODUCTS.map((p, idx) => ({ p, idx })).filter(x => (x.p.shop || '').toLowerCase() === me);
+}
+
+/* Revenue comes only from real orders recorded on this device */
+function updateAnalytics() {
+  if (!currentSeller) return;
+  const me = currentSeller.toLowerCase();
+  const orders = store.get('lepvision_orders', []);
+  let revenue = 0;
+  let orderCount = 0;
+  orders.forEach(o => {
+    let hit = false;
+    (o.items || []).forEach(it => {
+      if ((it.shop || '').toLowerCase() === me) {
+        revenue += Number(it.price) || 0;
+        hit = true;
+      }
+    });
+    if (hit) orderCount++;
+  });
+  document.getElementById('analyticsRevenue').textContent = money(revenue);
+  document.getElementById('analyticsOrders').textContent = orderCount;
+  document.getElementById('analyticsProductsCount').textContent = sellerProducts().length;
+}
+
+function renderDashProducts() {
+  const mine = sellerProducts();
+  document.getElementById('dashProducts').innerHTML = mine.length ? mine.map(({ p, idx }) => `
+    <div class="card" style="margin-bottom:10px">
+      <label for="edit_name_${idx}">Product name</label>
+      <input id="edit_name_${idx}" value="${esc(p.name)}">
+      <label for="edit_price_${idx}">Price (PHP)</label>
+      <input id="edit_price_${idx}" type="number" min="0" value="${esc(p.price)}">
+      <label for="edit_photo_${idx}">Photo URL</label>
+      <input id="edit_photo_${idx}" value="${esc(p.photo || '')}" placeholder="https://...">
+      <label for="edit_desc_${idx}">Description</label>
+      <textarea id="edit_desc_${idx}" rows="2">${esc(p.desc || '')}</textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <button type="button" class="btn sm" onclick="saveProductEdit(${idx})">Save changes</button>
+        <button type="button" class="btn ghost sm" onclick="deleteProduct(${idx})">Delete</button>
+      </div>
+    </div>`).join('')
+    : '<p class="note">You have no products listed yet. Add one below.</p>';
+}
+
+async function saveProductEdit(idx) {
+  const p = PRODUCTS[idx];
+  if (!p || (p.shop || '').toLowerCase() !== currentSeller.toLowerCase()) return;
+  p.name = document.getElementById(`edit_name_${idx}`).value.trim();
+  p.price = parseFloat(document.getElementById(`edit_price_${idx}`).value) || 0;
+  p.photo = document.getElementById(`edit_photo_${idx}`).value.trim();
+  p.desc = document.getElementById(`edit_desc_${idx}`).value.trim();
+  store.set('lepvision_products', PRODUCTS);
+  await logAudit('PRODUCT_EDIT', { name: p.name, price: p.price });
+  renderShop();
+  renderDashProducts();
+  updateAnalytics();
+  alert('Product updated.');
+}
+
+async function deleteProduct(idx) {
+  const p = PRODUCTS[idx];
+  if (!p || (p.shop || '').toLowerCase() !== currentSeller.toLowerCase()) return;
+  if (!confirm('Delete this product?')) return;
+  PRODUCTS.splice(idx, 1);
+  store.set('lepvision_products', PRODUCTS);
+  await logAudit('PRODUCT_DELETE', { name: p.name });
+  renderSellerFilter();
+  renderShop();
+  renderDashProducts();
+  updateAnalytics();
+}
+
+async function addDashProduct() {
+  const name = document.getElementById('newProdName').value.trim();
+  const price = parseFloat(document.getElementById('newProdPrice').value);
+  if (!name || isNaN(price)) { alert('Please enter a product name and price.'); return; }
+  const email = (store.get('lepvision_seller_email', '') || '');
+  PRODUCTS.push({
+    id: 'p_' + Date.now(), name, price, shop: currentSeller, email, icon: '🛍️',
+    desc: document.getElementById('newProdDesc').value.trim(),
+    photo: document.getElementById('newProdPhoto').value.trim(),
+    pendingSync: true
+  });
+  store.set('lepvision_products', PRODUCTS);
+  ['newProdName', 'newProdPrice', 'newProdPhoto', 'newProdDesc'].forEach(id => document.getElementById(id).value = '');
+  await logAudit('PRODUCT_CREATE', { name, price });
+  renderSellerFilter();
+  renderShop();
+  renderDashProducts();
+  updateAnalytics();
+  alert('New product added to your marketplace.');
+}
+
+/* ============ TOURS ============ */
+function renderTours() {
+  document.getElementById('tours').innerHTML = TOURS.map(t =>
+    `<div class="tour"><h3>${t.icon} ${esc(t.id)}</h3><p>${esc(t.desc)}</p>
+     <div class="addr">📍 ${esc(t.address)}</div>
+     <div class="row"><span class="price">${money(CFG.RATES[t.rate])} per person</span>
+     <div style="display:flex;gap:8px">
+       <button type="button" class="btn ghost sm" onclick="openMap(${placeIndex(t)})">Map &amp; fare</button>
+       <button type="button" class="btn sm" onclick="bookTour('${esc(t.id)}')">Book</button>
+     </div></div></div>`
+  ).join('');
+}
+
+function renderInterests() {
+  document.getElementById('interests').innerHTML = TOURS.map(t =>
+    `<label><input type="checkbox" value="${esc(t.id)}" onchange="updateEstimate()"> ${esc(t.id)}</label>`
+  ).join('');
+  document.getElementById('pickup').innerHTML = CFG.PICKUPS.map(p => `<option>${esc(p)}</option>`).join('');
+}
+
+function bookTour(id) {
+  const box = [...document.querySelectorAll('#interests input')].find(i => i.value === id);
+  if (box) { box.checked = true; updateEstimate(); }
+  scrollToForm();
+}
+
+/* ============ STAY ============ */
+function renderAreaFilter() {
+  const areas = [...new Set(HOTELS.map(h => h.area))].sort();
+  document.getElementById('areaFilter').innerHTML =
+    `<option value="">All areas</option>` + areas.map(a => `<option>${esc(a)}</option>`).join('');
+}
+
+function renderHotels() {
+  const area = document.getElementById('areaFilter').value;
+  const sort = document.getElementById('sortBy').value;
+  let list = HOTELS.filter(h => !area || h.area === area);
+  if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+  if (sort === 'low') list.sort((a, b) => a.price - b.price);
+  if (sort === 'high') list.sort((a, b) => b.price - a.price);
+
+  document.getElementById('hotels').innerHTML = list.length ? list.map(h => `
+    <div class="hotel">
+      <div class="hotel-img">${h.icon}</div>
+      <div class="hotel-body">
+        <div class="stars">${'★'.repeat(h.stars)}</div>
+        <h3>${esc(h.name)}</h3>
+        <div class="area">📍 ${esc(h.address)}</div>
+        ${h.reviews
+          ? `<div><span class="score">${h.rating.toFixed(1)}</span><span class="score-l">${h.rating >= 8.5 ? 'Excellent' : 'Good'} · ${h.reviews} reviews</span></div>`
+          : '<div class="score-l">New listing · rating pending</div>'}
+        <p class="note">${esc(h.desc)}</p>
+        <div style="margin-top:8px">${h.tags.map(t =>
+          `<span class="pill ${t.startsWith('Free cancellation') ? 'good' : ''}">${esc(t)}</span>`).join('')}</div>
+        <div class="row">
+          <div>
+            <div class="price">${money(h.price)} <span class="est-tag">/ night</span></div>
+            <div class="est-tag">Estimated price</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn ghost sm" onclick="openMap(${placeIndex(h)})">Map &amp; fare</button>
+            <button type="button" class="btn sm" onclick="bookHotel('${h.id}')">Book</button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('') : `<p class="note">No hotels in this area yet.</p>`;
+}
+
+function bookHotel(id) {
+  document.getElementById('hotel').value = id;
+  if (!parseInt(document.getElementById('nights').value, 10)) {
+    const days = Math.max(1, parseInt(document.getElementById('days').value, 10) || 1);
+    document.getElementById('nights').value = Math.max(1, days - 1);
+  }
+  updateEstimate();
+  scrollToForm();
+}
+
+function renderHotelSelect() {
+  document.getElementById('hotel').innerHTML =
+    `<option value="">No hotel (I will arrange my own)</option>` +
+    HOTELS.map(h => `<option value="${h.id}">${esc(h.name)} (${esc(h.area)}) · ${money(h.price)}/night</option>`).join('');
+}
+
+/* ============ HOTEL OWNER REGISTRATION ============ */
+function toggleRegister() {
+  const form = document.getElementById('regForm');
+  const show = form.style.display === 'none';
+  form.style.display = show ? 'block' : 'none';
+  document.getElementById('addHotelBtn').textContent = show ? 'Close' : '＋ Add your hotel';
+  if (show) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function submitHotelRegistration() {
+  const v = id => document.getElementById(id).value.trim();
+  const msg = document.getElementById('regMsg');
+  const required = ['rOwner', 'rHotel', 'rAddress', 'rTown', 'rPermit', 'rEmail'];
+  if (required.some(id => !v(id))) { alert('Please complete all required fields (marked *).'); return; }
+  if (!document.getElementById('rConfirm').checked) {
+    alert('Please confirm you are the registered owner or an authorized representative.');
+    return;
+  }
+  const payload = {
+    type: 'hotel_registration', status: 'pending',
+    owner: v('rOwner'), hotel: v('rHotel'), address: v('rAddress'), town: v('rTown'),
+    permit: v('rPermit'), email: v('rEmail'), phone: v('rPhone'), stars: v('rStars'),
+    rate: v('rRate'), rooms: v('rRooms'), desc: v('rDesc'), submitted: new Date().toISOString()
+  };
+  try {
+    await postToApi(payload);
+    msg.textContent = `Thank you! ${payload.hotel} is submitted for verification. We will email ${payload.email} once the listing is live.`;
+    msg.style.display = 'block';
+    document.getElementById('regForm').reset();
+  } catch (err) {
+    msg.textContent = 'Something went wrong. Please try again or message us directly.';
+    msg.style.display = 'block';
+  }
+}
+
+/* ============ DOOR-TO-DOOR RIDE ============ */
+function renderRideDest() {
+  document.getElementById('rDest').innerHTML =
+    PLACES.map((p, i) => `<option value="${i}">${esc(p.name)} (${p.type})</option>`).join('');
+  document.getElementById('rDate').min = new Date().toISOString().slice(0, 10);
+}
+
+function rideQuote() {
+  const pax = Math.max(1, parseInt(document.getElementById('rPax').value, 10) || 1);
+  const dest = PLACES[parseInt(document.getElementById('rDest').value, 10)] || PLACES[0];
+  const km = dest.ref.km;
+  const type = document.getElementById('rType').value;
+  const legs = document.getElementById('rTrip').value === 'round' ? 2 : 1;
+  const lines = [];
+  if (type === 'private') {
+    const veh = recommendVehicle(pax);
+    lines.push([`${veh.label}, door to door (day hire)`, veh.daily]);
+  } else {
+    const f = fareFor(km);
+    const per = type === 'trike' ? f.trike : f.jeep;
+    const label = type === 'trike' ? 'Trike' : 'Jeepney';
+    lines.push([`${label}: ${pax} pax × ${legs} way(s), about ${km} km`, per * pax * legs]);
+  }
+  const total = lines.reduce((s, l) => s + l[1], 0);
+  return { lines, total, pax, legs, km, type, dest };
+}
+
+function updateRide() {
+  const q = rideQuote();
+  document.getElementById('rideLines').innerHTML =
+    q.lines.map(l => `<li><span>${esc(l[0])}</span><span>${money(l[1])}</span></li>`).join('');
+  document.getElementById('rideTotal').textContent = `Total: ${money(q.total)}`;
+}
+
+async function submitRide() {
+  const v = id => document.getElementById(id).value.trim();
+  const msg = document.getElementById('rideMsg');
+  const required = ['rName', 'rPhone2', 'rPickupAddr', 'rDate', 'rTime'];
+  if (required.some(id => !v(id))) { alert('Please complete all required fields (marked *).'); return; }
+
+  const q = rideQuote();
+  const reference = 'RIDE-' + Date.now().toString(36).toUpperCase();
+  const ride = {
+    type: 'door_to_door', reference, submitted: new Date().toISOString(),
+    name: v('rName'), phone: v('rPhone2'), email: v('rEmail2'), pickup: v('rPickupAddr'),
+    destination: q.dest.name, date: v('rDate'), time: v('rTime'), pax: q.pax,
+    rideType: q.type, roundTrip: q.legs === 2 ? 'Yes' : 'No', estimate: q.total,
+    notes: v('rNotes'), status: 'Pending', assignedDriver: null
+  };
+
+  const rides = store.get('lepvision_rides', []);
+  rides.unshift(ride);
+  store.set('lepvision_rides', rides);
+
+  try {
+    await postToApi(ride);
+    await logAudit('RIDE_RESERVATION', { reference, destination: ride.destination, pax: ride.pax });
+    msg.textContent = `Ride reserved. Your reference is ${reference}. We will confirm your pickup time shortly.`;
+    msg.style.display = 'block';
+    document.getElementById('rideForm').reset();
+    document.getElementById('rPax').value = 1;
+    updateRide();
+  } catch (err) {
+    msg.textContent = `Ride saved on this device (${reference}). Please also message us to confirm.`;
+    msg.style.display = 'block';
+  }
+}
+
+/* ============ DRIVER PORTAL ============ */
+function toggleDriverReg() {
+  const form = document.getElementById('driverRegForm');
+  const show = form.style.display === 'none';
+  form.style.display = show ? 'block' : 'none';
+  document.getElementById('driverLoginForm').style.display = 'none';
+  if (show) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggleDriverLogin() {
+  const form = document.getElementById('driverLoginForm');
+  const show = form.style.display === 'none';
+  form.style.display = show ? 'block' : 'none';
+  document.getElementById('driverRegForm').style.display = 'none';
+  if (show) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+const normalizePhone = s => String(s || '').replace(/[^\d+]/g, '');
+
+async function submitDriverReg() {
+  const v = id => document.getElementById(id).value.trim();
+  const msg = document.getElementById('dMsg');
+  const required = ['dName', 'dPhone', 'dEmail', 'dVehicle', 'dPlate', 'dLicense'];
+  if (required.some(id => !v(id))) { alert('Please complete all required fields.'); return; }
+
+  const email = v('dEmail').toLowerCase();
+  if (drivers.some(d => (d.email || '').toLowerCase() === email)) {
+    msg.textContent = 'This email is already registered. Please log in instead.';
+    msg.style.display = 'block';
+    return;
+  }
+
+  const newDriver = {
+    name: v('dName'), phone: v('dPhone'), email, vehicle: v('dVehicle'),
+    plate: v('dPlate'), license: v('dLicense'), registered: new Date().toISOString()
+  };
+  drivers.push(newDriver);
+  store.set('lepvision_drivers', drivers);
+  currentDriver = newDriver;
+  store.set('lepvision_current_driver', currentDriver);
+
+  try {
+    await postToApi({ ...newDriver, type: 'driver_registration', status: 'pending' });
+  } catch (err) { /* saved on this device */ }
+  msg.textContent = `Registration received, ${newDriver.name}. Our team verifies your license and vehicle before you can accept passengers.`;
+  msg.style.display = 'block';
+  document.getElementById('driverRegForm').reset();
+  updateDriverPortalUI();
+  await logAudit('DRIVER_REGISTRATION', { name: newDriver.name, vehicle: newDriver.vehicle });
+}
+
+async function loginDriver() {
+  const query = document.getElementById('dLoginQuery').value.trim().toLowerCase();
+  const phoneQuery = normalizePhone(query);
+  const msg = document.getElementById('dLoginMsg');
+  if (!query) { alert('Please enter your registered email or phone number.'); return; }
+
+  const found = drivers.find(d =>
+    (d.email || '').toLowerCase() === query ||
+    (phoneQuery && normalizePhone(d.phone) === phoneQuery));
+  if (!found) {
+    msg.textContent = 'Driver not found. Please register first.';
+    msg.style.display = 'block';
+    return;
+  }
+  currentDriver = found;
+  store.set('lepvision_current_driver', currentDriver);
+  document.getElementById('driverLoginForm').style.display = 'none';
+  document.getElementById('dLoginQuery').value = '';
+  msg.style.display = 'none';
+  updateDriverPortalUI();
+  await logAudit('DRIVER_LOGIN', { name: found.name });
+}
+
+async function logoutDriver() {
+  await logAudit('DRIVER_LOGOUT', { name: currentDriver ? currentDriver.name : '' });
+  currentDriver = null;
+  localStorage.removeItem('lepvision_current_driver');
+  updateDriverPortalUI();
+}
+
+function updateDriverPortalUI() {
+  const head = document.getElementById('driverPortalHead');
+  if (!head) return;
+  const desc = document.getElementById('driverPortalDesc');
+  const btns = document.getElementById('driverActionBtns');
+  const dash = document.getElementById('driverDashboard');
+  document.getElementById('driverRegForm').style.display = 'none';
+  document.getElementById('driverLoginForm').style.display = 'none';
+
+  if (currentDriver) {
+    head.textContent = `Driver: ${currentDriver.name}`;
+    desc.textContent = `Vehicle: ${currentDriver.vehicle} (${currentDriver.plate})`;
+    btns.style.display = 'none';
+    dash.style.display = 'block';
+    document.getElementById('driverDashTitle').textContent = `Welcome, ${currentDriver.name}`;
+    renderDriverRides();
+  } else {
+    head.textContent = 'Are you a driver?';
+    desc.textContent = 'Register your vehicle. Registered drivers can view and accept passenger ride requests.';
+    btns.style.display = 'flex';
+    dash.style.display = 'none';
+  }
+}
+
+function renderDriverRides() {
+  const container = document.getElementById('driverRideRequests');
+  const rides = store.get('lepvision_rides', []);
+  container.innerHTML = rides.length ? rides.map((r, idx) => `
+    <div class="card" style="margin-bottom:10px">
+      <h3>📍 ${esc(r.destination)} (${esc(r.rideType)})</h3>
+      <p><b>Passenger:</b> ${esc(r.name)} (${esc(r.phone)})</p>
+      <p><b>Pickup:</b> ${esc(r.pickup)} on ${esc(r.date)} at ${esc(r.time)}</p>
+      <p><b>Status:</b> ${esc(r.status)}${r.assignedDriver ? ` (Driver: ${esc(r.assignedDriver)})` : ''}</p>
+      <div class="row">
+        <span class="price">${money(r.estimate)}</span>
+        ${r.status === 'Pending'
+          ? `<button type="button" class="btn sm" onclick="acceptRide(${idx})">Accept passenger</button>`
+          : `<span class="note">${r.assignedDriver === currentDriver.name ? 'Assigned to you' : 'Already assigned'}</span>`}
+      </div>
+    </div>`).join('') : '<p class="note">No passenger ride requests at the moment.</p>';
+}
+
+async function acceptRide(index) {
+  const rides = store.get('lepvision_rides', []);
+  const r = rides[index];
+  if (!r || r.status !== 'Pending') return;
+  r.status = 'Accepted';
+  r.assignedDriver = currentDriver.name;
+  store.set('lepvision_rides', rides);
+  await logAudit('RIDE_ACCEPTED', { reference: r.reference, driver: currentDriver.name });
+  renderDriverRides();
+  alert(`You accepted the ride to ${r.destination}. Contact the passenger at ${r.phone}.`);
+}
+
+/* ============ MAP & FARE ============ */
+function fareFor(km) {
+  const k = Math.max(0.5, km);
+  return {
+    trike: Math.ceil(k / CFG.FARE.trike.perBlockKm) * CFG.FARE.trike.pesos,
+    jeep:  Math.ceil(k / CFG.FARE.jeep.perBlockKm) * CFG.FARE.jeep.pesos
+  };
+}
+
+function renderPlaceSelect() {
+  document.getElementById('placeSelect').innerHTML =
+    PLACES.map((p, i) => `<option value="${i}">${esc(p.name)} (${p.type})</option>`).join('');
+}
+
+function openMap(index) {
+  document.getElementById('placeSelect').value = index;
+  document.getElementById('kmOverride').value = '';
+  showTab('map');
+  renderMapPlace();
+}
+
+function renderMapPlace() {
+  const p = PLACES[parseInt(document.getElementById('placeSelect').value, 10)] || PLACES[0];
+  const ref = p.ref;
+  const override = parseFloat(document.getElementById('kmOverride').value);
+  const km = !isNaN(override) && override >= 0 ? override : ref.km;
+  const fare = fareFor(km);
+  const q = encodeURIComponent(ref.q);
+  document.getElementById('mapFrame').src = `https://www.google.com/maps?q=${q}&output=embed`;
+  document.getElementById('mapLink').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+  document.getElementById('mapName').textContent = p.name;
+  document.getElementById('mapAddr').textContent = `📍 ${ref.address}`;
+  document.getElementById('mapKm').textContent =
+    `About ${km} km from Boac town center${isNaN(override) ? ' (estimated)' : ' (your figure)'}`;
+  document.getElementById('trikeFare').textContent = money(fare.trike);
+  document.getElementById('jeepFare').textContent = money(fare.jeep);
+  document.getElementById('fareNote').textContent =
+    'Trike: ₱30 per 3 km. Jeepney: ₱20 per 4 km. Each started block counts as one fare. Actual fares may vary.';
+}
+
+/* ============ ESTIMATE ============ */
+function recommendVehicle(pax) {
+  const fit = CFG.FLEET.find(f => pax >= f.min && pax <= f.max);
+  if (fit) return { label: fit.label, daily: fit.daily };
+  const big = CFG.FLEET[CFG.FLEET.length - 1];
+  const n = Math.ceil(pax / big.max);
+  return { label: `${n} x ${big.label}`, daily: big.daily * n };
+}
+
+function estimate() {
+  const pax = Math.max(1, parseInt(document.getElementById('pax').value, 10) || 1);
+  const days = Math.max(1, parseInt(document.getElementById('days').value, 10) || 1);
+  const nights = Math.max(0, parseInt(document.getElementById('nights').value, 10) || 0);
+  const hotelId = document.getElementById('hotel').value;
+  const picked = [...document.querySelectorAll('#interests input:checked')].map(i => i.value);
+  const veh = recommendVehicle(pax);
+  const lines = [
+    [`Private transfer: ${veh.label} x ${days} day(s)`, veh.daily * days],
+    [`Local guide x ${days} day(s)`, CFG.RATES.guide * days],
+    [`Permits/fees (${pax} pax)`, CFG.RATES.permits * pax]
+  ];
+  const hotel = HOTELS.find(h => h.id === hotelId);
+  if (hotel && nights > 0) {
+    const rooms = Math.ceil(pax / 2);
+    lines.push([`${hotel.name}: ${rooms} room(s) x ${nights} night(s)`, hotel.price * rooms * nights]);
+  }
+  TOURS.forEach(t => {
+    if (picked.includes(t.id)) lines.push([`${t.id} (${pax} pax)`, CFG.RATES[t.rate] * pax]);
+  });
+  const total = lines.reduce((s, l) => s + l[1], 0);
+  return { lines, total };
+}
+
+function updateEstimate() {
+  const e = estimate();
+  document.getElementById('estLines').innerHTML = e.lines.map(l =>
+    `<li><span>${esc(l[0])}</span><span>${money(l[1])}</span></li>`).join('');
+  document.getElementById('estTotal').textContent = `Total: ${money(e.total)}`;
+}
+
+/* ============ TOUR INQUIRY ============ */
+async function submitInquiry() {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('msg');
+  if (!name || !email) { alert('Please enter your name and email.'); return; }
+  const e = estimate();
+  const hotel = HOTELS.find(h => h.id === document.getElementById('hotel').value);
+  const payload = {
+    name, email,
+    phone: document.getElementById('phone').value.trim(),
+    pax: document.getElementById('pax').value,
+    start: document.getElementById('start').value,
+    days: document.getElementById('days').value,
+    interests: [...document.querySelectorAll('#interests input:checked')].map(i => i.value).join(', '),
+    hotel: hotel ? hotel.name : '',
+    nights: document.getElementById('nights').value,
+    pickup: document.getElementById('pickup').value,
+    notes: document.getElementById('notes').value.trim(),
+    estimate: e.total
+  };
+  try {
+    await postToApi(payload);
+    msg.textContent = `Thank you, ${name}! A consultant will send your itinerary to ${email} within 24 hours.`;
+    msg.style.display = 'block';
+  } catch (err) {
+    msg.textContent = 'Something went wrong. Please try again or message us directly.';
+    msg.style.display = 'block';
+  }
+}
+
+function scrollToForm() {
+  showTab('park');
+  setTimeout(() => document.getElementById('start').scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
+}
+
+function money(n) { return CFG.CURRENCY + ' ' + Number(n).toLocaleString('en-PH'); }
+
+/* ============ CHAT ============ */
+const CHAT_GREETING = "Hi! 👋 I can help with tours, hotels, door-to-door rides, fares and booking. What would you like to do?";
+const CHAT_FALLBACK = "I'm not sure about that yet. You can reserve a ride, book a tour, or send an inquiry, and our team will reply within 24 hours.";
+
+const CHAT_FAQ = [
+  { keys: ['ride', 'door', 'pickup', 'pick up', 'transfer', 'airport', 'balanacan', 'car', 'trike', 'jeep'],
+    reply: "We offer door-to-door rides. We pick you up at your exact address and take you to your destination.\n\nChoose a private vehicle, or a shared trike or jeepney for a lower fare.",
+    actions: [{ label: 'Reserve a ride', go: 'ride' }] },
+  { keys: ['fare', 'fares', 'how much to get', 'jeepney fare'],
+    reply: "Estimated shared fares per person:\n• Trike: ₱30 per 3 km\n• Jeepney: ₱20 per 4 km\n\nEach started block counts as one fare. Actual fares may vary.",
+    actions: [{ label: 'Open map & fares', go: 'map' }] },
+  { keys: ['tour', 'butterfly', 'farm', 'moriones', 'beach', 'activity'],
+    reply: "We offer four Marinduque experiences: the Butterfly sanctuary, the Smart farming eco-tour, the Moriones heritage trail, and a Beach getaway.",
+    actions: [{ label: 'See tours', go: 'park' }] },
+  { keys: ['hotel', 'stay', 'room', 'accommodation', 'sleep'],
+    reply: "We list hotels across Marinduque with estimated nightly rates. Each hotel's final price is confirmed when you book.",
+    actions: [{ label: 'See hotels', go: 'stay' }] },
+  { keys: ['map', 'address', 'where', 'location'],
+    reply: "Open the Map tab to see any place's address, its distance from Boac, and the estimated fare per person.",
+    actions: [{ label: 'Open map', go: 'map' }] },
+  { keys: ['price', 'cost', 'rate', 'fee', 'quote'],
+    reply: "Prices depend on group size, days, and what you choose. The booking form shows an instant estimate, and our team confirms the final price within 24 hours.",
+    actions: [{ label: 'Open booking form', go: 'park' }] },
+  { keys: ['book', 'reserve', 'booking', 'trip'],
+    reply: "What would you like to book?",
+    actions: [{ label: 'Book a tour', go: 'park' }, { label: 'Reserve a hotel', go: 'stay' }, { label: 'Reserve a ride', go: 'ride' }] },
+  { keys: ['contact', 'whatsapp', 'viber', 'email', 'phone', 'call'],
+    reply: "Send your details through the booking form or ride form. Include your WhatsApp or Viber number so we can reply faster.",
+    actions: [{ label: 'Book a tour', go: 'park' }, { label: 'Reserve a ride', go: 'ride' }] },
+  { keys: ['hotel owner', 'list my hotel', 'register hotel', 'owner'],
+    reply: "Registered hotel owners can add a listing from the Stay tab. Listings go live after we verify the registered address and business permit.",
+    actions: [{ label: 'Go to Stay', go: 'stay' }] }
+];
+
+const CHAT_CHIPS = ['Tours', 'Fares', 'Rides', 'Book a trip'];
+
+function toggleChat() {
+  const panel = document.getElementById('chatPanel');
+  const opening = !panel.classList.contains('open');
+  panel.classList.toggle('open', opening);
+  if (opening) {
+    if (!chatStarted) startChat();
+    document.getElementById('chatInput').focus();
+  }
+}
+
+function closeChat() {
+  document.getElementById('chatPanel').classList.remove('open');
+}
+
+function startChat() {
+  chatStarted = true;
+  addBubble(CHAT_GREETING, 'bot');
+  document.getElementById('chatChips').innerHTML = CHAT_CHIPS
+    .map(c => `<button type="button" data-q="${esc(c)}">${esc(c)}</button>`).join('');
+}
+
+function addBubble(text, cls) {
+  const body = document.getElementById('chatBody');
+  const b = document.createElement('div');
+  b.className = 'bubble ' + cls;
+  b.textContent = text;
+  body.appendChild(b);
+  body.scrollTop = body.scrollHeight;
+}
+
+function addActions(list) {
+  const body = document.getElementById('chatBody');
+  const row = document.createElement('div');
+  row.className = 'actrow';
+  row.innerHTML = list.map(a => `<button type="button" data-go="${a.go}">${esc(a.label)}</button>`).join('');
+  body.appendChild(row);
+  body.scrollTop = body.scrollHeight;
+}
+
+function chatAnswer(text) {
+  const s = text.toLowerCase();
+  const hit = CHAT_FAQ.find(f => f.keys.some(k => s.includes(k)));
+  return hit || { reply: CHAT_FALLBACK, actions: [{ label: 'Reserve a ride', go: 'ride' }, { label: 'Book a tour', go: 'park' }] };
+}
+
+function ask(text) {
+  if (!text.trim()) return;
+  addBubble(text, 'me');
+  const a = chatAnswer(text);
+  setTimeout(() => {
+    addBubble(a.reply, 'bot');
+    if (a.actions) addActions(a.actions);
+  }, 300);
+}
+
+document.getElementById('chatForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const input = document.getElementById('chatInput');
+  ask(input.value);
+  input.value = '';
+});
+
+document.getElementById('chatChips').addEventListener('click', e => {
+  if (e.target.dataset.q) ask(e.target.dataset.q);
+});
+
+document.getElementById('chatBody').addEventListener('click', e => {
+  const go = e.target.dataset.go;
+  if (go) {
+    closeChat();
+    showTab(go);
+  }
+});
+
+/* ============ START ============ */
+renderTours();
+renderInterests();
+renderAreaFilter();
+renderHotelSelect();
+renderHotels();
+renderPlaceSelect();
+renderRideDest();
+updateRide();
+renderMapPlace();
+updateEstimate();
+updateCartDisplay();
+renderShop();
+renderSellerFilter();
+updateSellerPortalUI();
+updateDriverPortalUI();
+loadProducts();
+</script>
+
+<script>
+/* Flying butterflies */
+(function spawnButterflies() {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < 7; i++) {
+    const wrap = document.createElement('div');
+    wrap.className = 'bfly';
+    wrap.style.setProperty('--dur', (16 + Math.random() * 12).toFixed(1) + 's');
+    wrap.style.setProperty('--delay', (-Math.random() * 25).toFixed(1) + 's');
+    wrap.style.setProperty('--y0', (8 + Math.random() * 80).toFixed(0) + 'vh');
+    wrap.style.setProperty('--rise', ((Math.random() - 0.5) * 30).toFixed(0) + 'vh');
+    wrap.style.setProperty('--flap', (0.25 + Math.random() * 0.3).toFixed(2) + 's');
+    const flutter = document.createElement('span');
+    flutter.textContent = '🦋';
+    flutter.style.filter = `hue-rotate(${Math.floor(Math.random() * 360)}deg)`;
+    flutter.style.fontSize = (18 + Math.random() * 12).toFixed(0) + 'px';
+    wrap.appendChild(flutter);
+    document.body.appendChild(wrap);
+  }
+})();
+</script>
+
+<script>
+/* Footer and legal pages. Have a lawyer review this wording before publishing. */
+const LEGAL = {
+  terms: {
+    title: 'Terms and Conditions',
+    sections: [
+      { h: 'Bookings', p: 'Tours, hotel stays and door-to-door rides are requests until we confirm them in writing. Prices shown on the site are estimates and may change with dates, availability and group size. The final price is confirmed by our team.' },
+      { h: 'Cancellations', p: 'Cancellation and refund terms depend on the service booked and will be stated in your confirmation. Notify us as early as possible if your plans change.' },
+      { h: 'Hotels and transport', p: 'Hotels, drivers and transport operators are independent partners. Each provides its own service under its own terms. Information about hotels, addresses and distances is provided for convenience and may not be exact.' },
+      { h: 'Sellers and listings', p: 'Sellers are responsible for the accuracy of their listings, their prices and their permits. We may review, decline or remove any listing that is inaccurate, unlawful or unsafe.' },
+      { h: 'Governing law', p: 'These terms are governed by the laws of the Republic of the Philippines.' }
+    ]
+  },
+  privacy: {
+    title: 'Privacy Policy',
+    sections: [
+      { h: 'What we collect', p: 'Your name, contact details, travel dates, group size, pickup and destination addresses, and any notes you add. Sellers, hotel owners and drivers also provide business and vehicle details, including permit and license numbers, which we use to verify registration.' },
+      { h: 'How we use it', p: 'To respond to your requests, prepare itineraries and quotes, arrange your trip or ride, verify partners, and contact you about your booking. We do not sell your personal information.' },
+      { h: 'Where it is stored', p: 'Information you submit is stored in our booking system, which runs on Google Workspace and Apps Script. Only authorized staff can access it.' },
+      { h: 'Your rights', p: 'Under the Data Privacy Act of 2012 (Republic Act No. 10173), you may ask to see, correct, or delete your personal data. Contact us using the details in the footer.' },
+      { h: 'Updates', p: 'We may update this policy. The latest version will always be on this page. Last updated: December 2026.' }
+    ]
+  }
+};
+
+function openLegal(type) {
+  const doc = LEGAL[type];
+  if (!doc) return;
+  document.getElementById('legalTitle').textContent = doc.title;
+  const body = document.getElementById('legalBody');
+  body.innerHTML = '';
+  doc.sections.forEach(s => {
+    const h = document.createElement('h4');
+    h.textContent = s.h;
+    const p = document.createElement('p');
+    p.textContent = s.p;
+    body.appendChild(h);
+    body.appendChild(p);
+  });
+  document.getElementById('legalModal').classList.add('open');
+}
+
+function closeLegal() {
+  document.getElementById('legalModal').classList.remove('open');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLegal(); });
+
+document.getElementById('footPhone').textContent = CFG.CONTACT_PHONE;
+document.getElementById('footPhone').href = 'tel:' + CFG.CONTACT_PHONE.replace(/[^+\d]/g, '');
+document.getElementById('footEmail').textContent = CFG.CONTACT_EMAIL;
+document.getElementById('footEmail').href = 'mailto:' + CFG.CONTACT_EMAIL;
+document.getElementById('footYear').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
-
