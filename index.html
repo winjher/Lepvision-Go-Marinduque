@@ -854,6 +854,17 @@
   /* Products start empty. Sellers appear once they are verified and marked Live in the sheet.
      Products a seller adds on this device are kept in this browser until the sheet sync runs. */
   let PRODUCTS = store.get('lepvision_products', []);
+  if (!PRODUCTS.length) {
+    PRODUCTS = [
+      { id: 'p1', name: 'Butterfly field guide', price: 350, icon: '📘', shop: 'Marinduque Nature Center', desc: 'Official field guide for native butterflies.', photo: '' },
+      { id: 'p2', name: 'Local woven bag', price: 680, icon: '👜', shop: 'Boac Artisans', desc: 'Handcrafted local woven bag.', photo: '' },
+      { id: 'p3', name: 'Moriones mask keychain', price: 150, icon: '🔑', shop: 'Mogpog Crafts', desc: 'Miniature Moriones mask keychain.', photo: '' },
+      { id: 'p4', name: 'Organic farm honey 250ml', price: 290, icon: '🍯', shop: 'Santa Cruz Eco-Farm', desc: 'Pure organic honey from Marinduque farms.', photo: '' },
+      { id: 'p5', name: 'Reusable water bottle', price: 420, icon: '🧴', shop: 'Island Greens', desc: 'Stainless steel eco bottle.', photo: '' },
+      { id: 'p6', name: 'Island postcard set', price: 120, icon: '🖼️', shop: 'Boac Artisans', desc: 'Set of 6 scenic Marinduque postcards.', photo: '' }
+    ];
+    store.set('lepvision_products', PRODUCTS);
+  }
   let drivers = store.get('lepvision_drivers', []);
 
   async function postToApi(payload) {
@@ -894,16 +905,28 @@
         const res = await fetch(CFG.ENDPOINT + '?action=products');
         const json = await res.json();
         const list = (json.data && json.data.products) || json.products || [];
-        const live = list.map((p, i) => ({
-          id: 'sheet_' + i, name: p.name, price: Number(p.price) || 0,
-          icon: p.icon || '🛍️', photo: p.photo || '', shop: p.shop || '', desc: p.description || ''
-        }));
-        // Approved products from the sheet replace the list; local drafts stay in the seller's dashboard
-        const local = store.get('lepvision_products', []).filter(p => p.pendingSync);
-        PRODUCTS = [...live, ...local];
+        if (list.length) {
+          const live = list.map((p, i) => ({
+            id: 'sheet_' + i, name: p.name, price: Number(p.price) || 0,
+            icon: p.icon || '🛍️', photo: p.photo || '', shop: p.shop || '', desc: p.description || ''
+          }));
+          const local = store.get('lepvision_products', []).filter(p => p.pendingSync);
+          PRODUCTS = [...live, ...local];
+        }
       } catch (err) {
         // Sheet unreachable: keep what is stored on this device
       }
+    }
+    if (!PRODUCTS.length) {
+      PRODUCTS = [
+        { id: 'p1', name: 'Butterfly field guide', price: 350, icon: '📘', shop: 'Marinduque Nature Center', desc: 'Official field guide for native butterflies.', photo: '' },
+        { id: 'p2', name: 'Local woven bag', price: 680, icon: '👜', shop: 'Boac Artisans', desc: 'Handcrafted local woven bag.', photo: '' },
+        { id: 'p3', name: 'Moriones mask keychain', price: 150, icon: '🔑', shop: 'Mogpog Crafts', desc: 'Miniature Moriones mask keychain.', photo: '' },
+        { id: 'p4', name: 'Organic farm honey 250ml', price: 290, icon: '🍯', shop: 'Santa Cruz Eco-Farm', desc: 'Pure organic honey from Marinduque farms.', photo: '' },
+        { id: 'p5', name: 'Reusable water bottle', price: 420, icon: '🧴', shop: 'Island Greens', desc: 'Stainless steel eco bottle.', photo: '' },
+        { id: 'p6', name: 'Island postcard set', price: 120, icon: '🖼️', shop: 'Boac Artisans', desc: 'Set of 6 scenic Marinduque postcards.', photo: '' }
+      ];
+      store.set('lepvision_products', PRODUCTS);
     }
     renderSellerFilter();
     renderShop();
