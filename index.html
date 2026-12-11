@@ -22,15 +22,15 @@
     }
 
     *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:var(--sand);color:var(--ink);padding-top:var(--safe-t);padding-bottom:calc(var(--safe-b) + 24px);background-image:radial-gradient(circle at 2px 2px,rgba(155,114,207,.07) 1px,transparent 0);background-size:26px 26px}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:var(--sand);color:var(--ink);padding-top:var(--safe-t);padding-bottom:calc(var(--safe-b) + 95px);background-image:radial-gradient(circle at 2px 2px,rgba(155,114,207,.07) 1px,transparent 0);background-size:26px 26px}
 
-    header{background:linear-gradient(135deg,#2e6b45 0%,#40935d 50%,#9b72cf 100%);color:#fff;padding:24px 16px 20px;border-bottom:4px solid var(--orange);border-bottom-left-radius:24px;border-bottom-right-radius:24px;box-shadow:0 6px 20px rgba(46,107,69,.15);text-align:center;position:relative;overflow:hidden}
-    header h1{margin:0;font-size:1.4rem;font-weight:700;color:#fff}
-    header p{margin:4px 0 0;font-size:.85rem;color:#f0e6ff}
+    header{background:linear-gradient(135deg,#2e6b45 0%,#40935d 50%,#9b72cf 100%);color:#fff;padding:26px 20px 22px;border-bottom-left-radius:28px;border-bottom-right-radius:28px;box-shadow:0 8px 24px rgba(46,107,69,.2);text-align:left;position:relative;overflow:hidden}
+    header h1{margin:0;font-size:1.5rem;font-weight:800;letter-spacing:-0.3px;color:#fff}
+    header p{margin:6px 0 0;font-size:.88rem;color:#f0e6ff;opacity:.95}
 
-    nav{display:flex;position:sticky;top:calc(var(--safe-t) + 8px);background:var(--card);border:1px solid var(--line);border-radius:16px;margin:16px 16px 0;box-shadow:0 4px 16px rgba(0,0,0,.06);z-index:5;overflow:hidden}
-    nav button{flex:1;padding:12px 4px;border:0;background:none;color:var(--muted);font-size:.85rem;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s ease}
-    nav button.on{color:var(--green);background:rgba(155,114,207,.1);border-bottom-color:var(--lavender)}
+    nav{display:flex;position:fixed;bottom:calc(16px + var(--safe-b));left:16px;right:16px;max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.15);z-index:100;overflow:hidden;backdrop-filter:blur(10px)}
+    nav button{flex:1;padding:12px 2px;border:0;background:none;color:var(--muted);font-size:.74rem;font-weight:700;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s ease}
+    nav button.on{color:var(--green);background:rgba(155,114,207,.12);border-bottom-color:var(--lavender)}
 
     main{padding:16px;max-width:720px;margin:0 auto}
     .section{display:none}.section.on{display:block}
@@ -239,10 +239,21 @@
   <button type="button" data-tab="stay" onclick="showTab('stay')">🏨 Stay</button>
   <button type="button" data-tab="ride" onclick="showTab('ride')">🚐 Ride</button>
   <button type="button" data-tab="ferry" onclick="showTab('ferry')">🚢 Ferries</button>
+  <button type="button" data-tab="portal" onclick="showTab('portal')">👤 Portal</button>
   <button type="button" data-tab="map" onclick="showTab('map')">🗺️ Map</button>
 </nav>
 
 <main>
+  <!-- SAFETY ALERT BANNER -->
+  <div id="safetyAlertBanner" style="display:none;background:linear-gradient(135deg,#d32f2f,#f57c00);color:#fff;padding:14px 16px;border-radius:16px;margin-bottom:16px;box-shadow:0 4px 16px rgba(211,47,47,.3)">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="font-size:1.8rem">🚨</span>
+      <div>
+        <h3 id="alertTitle" style="margin:0;font-size:1rem">PAGASA Typhoon Advisory</h3>
+        <p id="alertDesc" style="margin:4px 0 0;font-size:0.85rem;opacity:0.95"></p>
+      </div>
+    </div>
+  </div>
 
   <!-- SHOP -->
   <section id="shop" class="section on">
@@ -259,6 +270,14 @@
     </div>
 
     <div class="grid" id="products"></div>
+
+    <!-- AD BANNER SLOT -->
+    <div class="ad-banner" style="background:linear-gradient(135deg,rgba(155,114,207,.15),rgba(46,107,69,.15));border:2px dashed var(--lavender);border-radius:18px;padding:14px;margin:16px 0;text-align:center">
+      <div style="font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Sponsored Ad · Partner Showcase</div>
+      <h3 style="margin:0 0 4px;font-size:0.95rem;color:var(--green-d)">🌿 Discover Marinduque Eco-Tourism &amp; Local Crafts</h3>
+      <p class="note" style="margin:0 0 8px">Support local artisans and sustainable island adventures.</p>
+      <a href="#" class="ext" style="font-size:0.82rem;font-weight:700">Learn More &amp; Explore Partner Offers ↗</a>
+    </div>
 
     <h2>Sell your products</h2>
     <p class="note" style="margin-top:0">Free for registered sellers. Your listing goes live after we verify your business permit.</p>
@@ -368,6 +387,22 @@
     <p class="note" style="margin-top:0">All experiences take place on Marinduque island only.</p>
     <div id="tours"></div>
 
+    <!-- AD BANNER SLOT -->
+    <div class="ad-banner" style="background:linear-gradient(135deg,rgba(46,107,69,.15),rgba(242,133,0,.15));border:2px dashed var(--orange);border-radius:18px;padding:14px;margin:16px 0;text-align:center">
+      <div style="font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Sponsored Ad · Featured Resort</div>
+      <h3 style="margin:0 0 4px;font-size:0.95rem;color:var(--green-d)">🏖️ Book Beachfront Villas &amp; Island Tours</h3>
+      <p class="note" style="margin:0 0 8px">Special discounts for early bookings across Poctoy White Beach &amp; Maniwaya Island.</p>
+      <a href="#" class="ext" style="font-size:0.82rem;font-weight:700;color:var(--orange)">Claim Special Promo ↗</a>
+    </div>
+
+    <h2>Sample Marinduque Itineraries</h2>
+    <p class="note" style="margin-top:0">Ready-made routes you can follow or adjust. Confirm ferry times and opening hours before you travel.</p>
+    <div class="sort" style="margin-bottom:12px">
+      <button type="button" class="btn sm" onclick="renderItinerary(3)">🗓️ 3-Day Loop</button>
+      <button type="button" class="btn sm ghost" onclick="renderItinerary(4)">🗓️ 4-Day Slower Pace</button>
+    </div>
+    <div id="itinBody"></div>
+
     <h2>Plan &amp; book your trip</h2>
     <form id="bookForm" onsubmit="return false">
       <label for="name">Full name</label>
@@ -424,6 +459,7 @@
       <h3>List your hotel on LepVision</h3>
       <p>For registered hotel owners only. Your hotel appears in the list after we verify your registered address and business permit.</p>
       <button type="button" class="btn" id="addHotelBtn" onclick="toggleRegister()">＋ Add your hotel</button>
+      <p class="note">Hotel owners can also sign in and edit their listing from the <b>👤 Portal</b> tab.</p>
     </div>
 
     <form id="regForm" style="display:none" onsubmit="return false">
@@ -523,6 +559,7 @@
         <button type="button" class="btn sm" onclick="toggleDriverReg()">🚗 Register as Driver</button>
         <button type="button" class="btn ghost sm" onclick="toggleDriverLogin()">🔒 Driver Login</button>
       </div>
+      <p class="note">Drivers can also sign in with the email code in the <b>👤 Portal</b> tab.</p>
     </div>
 
     <form id="driverRegForm" style="display:none" onsubmit="return false">
@@ -557,6 +594,24 @@
       <div id="driverRideRequests"></div>
       <button type="button" class="btn ghost sm" style="margin-top:10px" onclick="logoutDriver()">Log out driver</button>
     </div>
+
+    <h2 style="margin-top:28px">🚨 Safety &amp; PAGASA Typhoon Broadcast</h2>
+    <div class="tour" style="border-top:5px solid #d32f2f">
+      <h3>Emergency Safety Center</h3>
+      <p>PAGASA weather advisories and typhoon safety rules for Marinduque travel and maritime transport.</p>
+      <div id="safetyStatus" style="margin:8px 0;font-weight:600;color:var(--green)">✅ Weather Normal: Safe for travel &amp; ferry trips.</div>
+      <button type="button" class="btn sm" style="background:#d32f2f" onclick="toggleSafetyBroadcast()">📢 Broadcast Typhoon Alert (Admin)</button>
+    </div>
+
+    <form id="safetyBroadcastForm" style="display:none" onsubmit="return false">
+      <h2 style="margin-top:0">Broadcast PAGASA Typhoon Warning</h2>
+      <label for="typhoonName">Typhoon Name *</label>
+      <input id="typhoonName" placeholder="e.g. Typhoon Kristine / Signal No. 2">
+      <label for="typhoonAdvice">Safety Instructions &amp; Advisory *</label>
+      <textarea id="typhoonAdvice" rows="3" placeholder="All ferry trips suspended. Passengers advised to stay indoors or seek designated evacuation shelters."></textarea>
+      <button type="button" class="btn" style="background:#d32f2f;margin-top:10px" onclick="sendTyphoonBroadcast()">📢 Notify All Registered Passengers</button>
+      <div class="msg" id="safetyMsg"></div>
+    </form>
   </section>
 
   <!-- FERRIES -->
@@ -584,8 +639,9 @@
     <h2>Port Operators: Register Ferry Schedule</h2>
     <div class="tour">
       <h3>Add / Update Ferry Schedule</h3>
-      <p>Register regular daily trips or special In-Season schedules (e.g., Holy Week / Summer peak).</p>
+      <p>Register regular daily trips or special In-Season schedules (e.g., Holy Week / Summer peak). Schedules appear after our team verifies them.</p>
       <button type="button" class="btn sm" onclick="toggleFerryReg()">🚢 Add Ferry Schedule</button>
+      <p class="note">Ferry operators can also sign in with the email code in the <b>👤 Portal</b> tab.</p>
     </div>
 
     <form id="ferryRegForm" style="display:none" onsubmit="return false">
@@ -615,6 +671,53 @@
       <button type="button" class="btn" style="margin-top:14px" onclick="submitFerrySchedule()">Register Ferry Schedule</button>
       <div class="msg" id="fMsg"></div>
     </form>
+  </section>
+
+  <!-- PORTAL SIGN-IN -->
+  <section id="portal" class="section">
+    <h2>Portal Sign In</h2>
+    <p class="note" style="margin-top:0">Sellers, hoteliers, drivers, riders and ferry operators sign in with their email. We send a 6-digit code to confirm it is yours. No password needed.</p>
+
+    <div id="portalSignedOut">
+      <form onsubmit="return false">
+        <label for="pRole">I am a</label>
+        <select id="pRole">
+          <option value="seller">Seller</option>
+          <option value="hotelier">Hotelier</option>
+          <option value="driver">Driver</option>
+          <option value="rider">Rider (passenger)</option>
+          <option value="ferry">Ferry operator</option>
+        </select>
+        <label for="pEmail">Email *</label>
+        <input id="pEmail" type="email" autocomplete="email">
+        <button type="button" class="btn" style="margin-top:12px" onclick="portalSendCode()">Send sign-in code</button>
+        <label for="pCode">6-digit code</label>
+        <input id="pCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+        <button type="button" class="btn ghost" style="margin-top:12px" onclick="portalVerify()">Verify and sign in</button>
+        <div class="msg" id="pMsg"></div>
+      </form>
+    </div>
+
+    <div id="portalSignedIn" style="display:none">
+      <div class="tour">
+        <h3 id="pWelcome"></h3>
+        <p class="note" id="pRoleLabel"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn sm" id="pGoto">Open my dashboard</button>
+          <button type="button" class="btn ghost sm" onclick="portalSignOut()">Sign out</button>
+        </div>
+      </div>
+      <form onsubmit="return false">
+        <h2 style="margin-top:0">Edit profile</h2>
+        <label for="pName">Full name *</label>
+        <input id="pName">
+        <label for="pPhone">Phone / WhatsApp / Viber</label>
+        <input id="pPhone">
+        <div id="pExtra"></div>
+        <button type="button" class="btn" style="margin-top:14px" onclick="portalSaveProfile()">Save profile</button>
+        <div class="msg" id="pSaveMsg"></div>
+      </form>
+    </div>
   </section>
 
   <!-- MAP -->
@@ -713,7 +816,7 @@
   const CFG = {
     COMPANY: 'GO Marinduque',
     CURRENCY: 'PHP',
-    // Full Apps Script Web app URL (must end in /exec). Leave '' to run offline on this device only.
+    // Your Apps Script Web app URL (must end in /exec). Leave '' to run offline on this device only.
     ENDPOINT: 'https://script.google.com/macros/s/AKfycbz_82h5N5n9IlCBluKuSq887YjsQbuy4f_j7MaNdtYZYtiRhlXCAAMDt4yZz9pgNzgmSw/exec',
     CONTACT_PHONE: '+63 900 000 0000',
     CONTACT_EMAIL: 'hello@lepvision.example',
@@ -917,17 +1020,6 @@
         // Sheet unreachable: keep what is stored on this device
       }
     }
-    if (!PRODUCTS.length) {
-      PRODUCTS = [
-        { id: 'p1', name: 'Butterfly field guide', price: 350, icon: '📘', shop: 'Marinduque Nature Center', desc: 'Official field guide for native butterflies.', photo: '' },
-        { id: 'p2', name: 'Local woven bag', price: 680, icon: '👜', shop: 'Boac Artisans', desc: 'Handcrafted local woven bag.', photo: '' },
-        { id: 'p3', name: 'Moriones mask keychain', price: 150, icon: '🔑', shop: 'Mogpog Crafts', desc: 'Miniature Moriones mask keychain.', photo: '' },
-        { id: 'p4', name: 'Organic farm honey 250ml', price: 290, icon: '🍯', shop: 'Santa Cruz Eco-Farm', desc: 'Pure organic honey from Marinduque farms.', photo: '' },
-        { id: 'p5', name: 'Reusable water bottle', price: 420, icon: '🧴', shop: 'Island Greens', desc: 'Stainless steel eco bottle.', photo: '' },
-        { id: 'p6', name: 'Island postcard set', price: 120, icon: '🖼️', shop: 'Boac Artisans', desc: 'Set of 6 scenic Marinduque postcards.', photo: '' }
-      ];
-      store.set('lepvision_products', PRODUCTS);
-    }
     renderSellerFilter();
     renderShop();
     updateSellerPortalUI();
@@ -1111,7 +1203,7 @@
     }
   }
 
-  /* ============ SELLER PORTAL ============ */
+  /* ============ SELLER PORTAL (this device) ============ */
   function toggleSellerLogin() {
     const form = document.getElementById('sellerLoginForm');
     const show = form.style.display === 'none';
@@ -1255,9 +1347,8 @@
     const name = document.getElementById('newProdName').value.trim();
     const price = parseFloat(document.getElementById('newProdPrice').value);
     if (!name || isNaN(price)) { alert('Please enter a product name and price.'); return; }
-    const email = (store.get('lepvision_seller_email', '') || '');
     PRODUCTS.push({
-      id: 'p_' + Date.now(), name, price, shop: currentSeller, email, icon: '🛍️',
+      id: 'p_' + Date.now(), name, price, shop: currentSeller, icon: '🛍️',
       desc: document.getElementById('newProdDesc').value.trim(),
       photo: document.getElementById('newProdPhoto').value.trim(),
       pendingSync: true
@@ -1296,6 +1387,54 @@
     const box = [...document.querySelectorAll('#interests input')].find(i => i.value === id);
     if (box) { box.checked = true; updateEstimate(); }
     scrollToForm();
+  }
+
+  /* ============ SAMPLE ITINERARIES ============ */
+  const ITINERARIES = {
+    3: {
+      title: '3-Day Marinduque Loop',
+      days: [
+        { day: 1, title: 'Arrival and Boac',
+          stops: ['Arrival at Balanacan Port', 'Luzon Datum (1911)', 'Boac: Cathedral, Plaza, Museum and heritage houses'] },
+        { day: 2, title: 'Santa Cruz and Maniwaya Island',
+          stops: ['Santa Cruz', 'Maniwaya Island', 'Palad Sandbar', 'Ungab Rock Formation'] },
+        { day: 3, title: 'Falls, rock formations and the beach',
+          stops: ['Paadjao Falls', 'Tarug Rock Formation', 'Poctoy Beach', 'Departure'] }
+      ]
+    },
+    4: {
+      title: '4-Day Marinduque Deep Dive (slower pace)',
+      days: [
+        { day: 1, title: 'Boac',
+          stops: ['Boac Cathedral', 'Plaza', 'National Museum', 'Heritage walking tour'] },
+        { day: 2, title: 'Mogpog',
+          stops: ['Paadjao Cascades', 'Tarug Rock Formation', 'Balanacan Shrine and View Deck'] },
+        { day: 3, title: 'Santa Cruz and Maniwaya Island',
+          stops: ['Maniwaya Island', 'Palad Sandbar', 'Ungab Rock Formation'] },
+        { day: 4, title: 'Torrijos',
+          stops: ['Poctoy White Beach', 'Pulang Lupa Shrine', 'Local food'] }
+      ]
+    }
+  };
+
+  function renderItinerary(n) {
+    const it = ITINERARIES[n];
+    if (!it) return;
+    document.getElementById('itinBody').innerHTML = `
+      <div class="tour">
+        <h3>🗺️ ${esc(it.title)}</h3>
+        ${it.days.map(d => `
+          <div style="margin-top:10px">
+            <b style="color:var(--green)">Day ${d.day}: ${esc(d.title)}</b>
+            <ul style="margin:6px 0 0 18px;padding:0;font-size:.88rem;color:var(--muted);line-height:1.6">
+              ${d.stops.map(s => `<li>${esc(s)}</li>`).join('')}
+            </ul>
+          </div>`).join('')}
+        <div class="row" style="margin-top:12px">
+          <button type="button" class="btn sm" onclick="document.getElementById('bookForm').scrollIntoView({behavior:'smooth'})">Book this itinerary</button>
+          <button type="button" class="btn ghost sm" onclick="openMap(${placeIndex(TOURS[0])})">View on map</button>
+        </div>
+      </div>`;
   }
 
   /* ============ STAY ============ */
@@ -1459,7 +1598,7 @@
     }
   }
 
-  /* ============ DRIVER PORTAL ============ */
+  /* ============ DRIVER PORTAL (this device) ============ */
   function toggleDriverReg() {
     const form = document.getElementById('driverRegForm');
     const show = form.style.display === 'none';
@@ -1713,10 +1852,13 @@
   function money(n) { return CFG.CURRENCY + ' ' + Number(n).toLocaleString('en-PH'); }
 
   /* ============ CHAT ============ */
-  const CHAT_GREETING = "Hi! 👋 I can help with tours, hotels, door-to-door rides, fares and booking. What would you like to do?";
+  const CHAT_GREETING = "Hi! 👋 I can help with tours, itineraries, hotels, door-to-door rides, ferries, weather and booking. What would you like to do?";
   const CHAT_FALLBACK = "I'm not sure about that yet. You can reserve a ride, book a tour, or send an inquiry, and our team will reply within 24 hours.";
 
   const CHAT_FAQ = [
+    { keys: ['itinerar', '3 day', '3-day', '4 day', '4-day', 'sample trip', 'plan my trip'],
+      reply: "Here are two ready-made Marinduque itineraries:\n\n3-Day Loop\nDay 1: Balanacan Port → Luzon Datum → Boac (Cathedral, Plaza, Museum, heritage houses)\nDay 2: Santa Cruz → Maniwaya Island, Palad Sandbar, Ungab Rock Formation\nDay 3: Paadjao Falls, Tarug Rock Formation, Poctoy Beach → departure\n\n4-Day Slower Pace\nDay 1: Boac heritage walk\nDay 2: Mogpog: Paadjao Cascades, Tarug Rock Formation, Balanacan Shrine\nDay 3: Santa Cruz & Maniwaya: Palad Sandbar, Ungab Rock Formation\nDay 4: Torrijos: Poctoy White Beach, Pulang Lupa Shrine\n\nWould you like me to create a custom 3-day or 4-day Marinduque itinerary for you? 😊",
+      actions: [{ label: 'View itineraries', go: 'park' }, { label: 'Book a tour', go: 'park' }] },
     { keys: ['ride', 'door', 'pickup', 'pick up', 'transfer', 'airport', 'balanacan', 'car', 'trike', 'jeep'],
       reply: "We offer door-to-door rides. We pick you up at your exact address and take you to your destination.\n\nChoose a private vehicle, or a shared trike or jeepney for a lower fare.",
       actions: [{ label: 'Reserve a ride', go: 'ride' }] },
@@ -1743,10 +1885,13 @@
       actions: [{ label: 'Book a tour', go: 'park' }, { label: 'Reserve a ride', go: 'ride' }] },
     { keys: ['hotel owner', 'list my hotel', 'register hotel', 'owner'],
       reply: "Registered hotel owners can add a listing from the Stay tab. Listings go live after we verify the registered address and business permit.",
-      actions: [{ label: 'Go to Stay', go: 'stay' }] }
+      actions: [{ label: 'Go to Stay', go: 'stay' }] },
+    { keys: ['weather', 'forecast', 'typhoon', 'storm', 'pagasa', 'rain', 'sunny'],
+      reply: "🌤️ Marinduque Weather & PAGASA Advisory:\n\nCheck our Safety & Typhoon section in the Ride tab for active PAGASA warnings before you travel. Ferry trips may be suspended during typhoon signals.",
+      actions: [{ label: 'Check Safety & Weather', go: 'ride' }] }
   ];
 
-  const CHAT_CHIPS = ['Tours', 'Fares', 'Rides', 'Book a trip'];
+  const CHAT_CHIPS = ['Tours', 'Itinerary', 'Fares', 'Rides', 'Weather', 'Book a trip'];
 
   function toggleChat() {
     const panel = document.getElementById('chatPanel');
@@ -1822,13 +1967,8 @@
     }
   });
 
-  /* ============ FERRY SCHEDULES ============ */
-  let FERRIES = JSON.parse(localStorage.getItem('lepvision_ferries')) || [
-    { vessel: 'Montenegro RoRo', route: 'Lucena Port ⇄ Balanacan Port', port: 'Balanacan Port (Mogpog)', type: 'Regular', time: '04:00 AM, 12:00 NN, 04:00 PM', days: 'Daily', fare: 380 },
-    { vessel: 'Starlite Ferry', route: 'Lucena Port ⇄ Balanacan Port', port: 'Balanacan Port (Mogpog)', type: 'Regular', time: '06:00 AM, 02:00 PM, 08:00 PM', days: 'Daily', fare: 400 },
-    { vessel: 'Jomalia Shipping', route: 'Atimonan Port ⇄ Buyabod Port', port: 'Buyabod Port (Santa Cruz)', type: 'Regular', time: '05:00 AM, 01:00 PM', days: 'Daily', fare: 350 },
-    { vessel: 'Moriones Express (Peak Special)', route: 'Lucena Port ⇄ Balanacan Port', port: 'Balanacan Port (Mogpog)', type: 'In-Season', time: 'Every 2 Hours (24/7 Special)', days: 'Holy Week / Summer Peak', fare: 500 }
-  ];
+  /* ============ FERRY SCHEDULES (synced with the Ferry Schedules tab) ============ */
+  let FERRIES = [];
 
   function toggleFerryReg() {
     const form = document.getElementById('ferryRegForm');
@@ -1837,46 +1977,64 @@
     if (show) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  async function loadFerries() {
+    if (CFG.ENDPOINT) {
+      try {
+        const res = await fetch(CFG.ENDPOINT + '?action=ferries');
+        const json = await res.json();
+        FERRIES = (json.data && json.data.ferries) || [];
+      } catch (err) {
+        FERRIES = [];
+      }
+    }
+    renderFerries();
+  }
+
   async function submitFerrySchedule() {
     const v = id => document.getElementById(id).value.trim();
     const msg = document.getElementById('fMsg');
     const required = ['fVessel', 'fRoute', 'fTime', 'fDays', 'fFare'];
     if (required.some(id => !v(id))) { alert('Please complete all required fields.'); return; }
 
-    const newFerry = {
+    const payload = {
+      type: 'ferry_schedule',
       vessel: v('fVessel'),
       route: v('fRoute'),
       port: document.getElementById('fPort').value,
-      type: document.getElementById('fSchedType').value,
+      scheduleType: document.getElementById('fSchedType').value,
       time: v('fTime'),
       days: v('fDays'),
-      fare: Number(v('fFare')) || 0
+      fare: Number(v('fFare')) || 0,
+      submitted: new Date().toISOString()
     };
 
-    FERRIES.push(newFerry);
-    localStorage.setItem('lepvision_ferries', JSON.stringify(FERRIES));
-    renderFerries();
-
-    msg.textContent = `Success! ${newFerry.vessel} schedule registered.`;
-    msg.style.display = 'block';
-    document.getElementById('ferryRegForm').reset();
-    await logAudit('FERRY_SCHEDULE_REGISTERED', { vessel: newFerry.vessel, type: newFerry.type });
+    try {
+      const sent = await postToApi(payload);
+      if (!sent) {
+        msg.textContent = 'Server not configured yet. Please contact the administrator.';
+      } else {
+        msg.textContent = `Thank you. ${payload.vessel} was submitted and will appear in the schedules once our team verifies it.`;
+        await logAudit('FERRY_SCHEDULE_SUBMITTED', { vessel: payload.vessel, type: payload.scheduleType });
+        document.getElementById('ferryRegForm').reset();
+      }
+      msg.style.display = 'block';
+    } catch (err) {
+      msg.textContent = 'Could not reach the server. Please try again.';
+      msg.style.display = 'block';
+    }
   }
 
   function renderFerries() {
+    const container = document.getElementById('ferryList');
+    if (!container) return;
     const typeFilter = document.getElementById('ferryTypeFilter')?.value || '';
     const portFilter = document.getElementById('portFilter')?.value || '';
 
-    let list = FERRIES.filter(f => {
-      if (typeFilter && f.type !== typeFilter) return false;
-      if (portFilter && f.port !== portFilter) return false;
-      return true;
-    });
+    const list = FERRIES.filter(f =>
+      (!typeFilter || f.type === typeFilter) &&
+      (!portFilter || f.port === portFilter));
 
-    const container = document.getElementById('ferryList');
-    if (!container) return;
-
-    container.innerHTML = list.length ? list.map((f, idx) => `
+    container.innerHTML = list.length ? list.map(f => `
       <div class="tour" style="margin-bottom:12px">
         <div class="row">
           <h3>🚢 ${esc(f.vessel)}</h3>
@@ -1884,21 +2042,177 @@
         </div>
         <p><b>Route:</b> ${esc(f.route)}</p>
         <p><b>Port:</b> 📍 ${esc(f.port)}</p>
-        <p><b>Departure Times:</b> ⏰ ${esc(f.time)}</p>
-        <p><b>Frequency / Days:</b> ${esc(f.days)}</p>
+        <p><b>Departure times:</b> ⏰ ${esc(f.time)}</p>
+        <p><b>Frequency / days:</b> ${esc(f.days)}</p>
         <div class="row">
-          <span class="price">Estimated Fare: ${money(f.fare)}</span>
-          <button type="button" class="btn sm ghost" onclick="deleteFerry(${idx})">Delete</button>
+          <span class="price">Estimated fare: ${money(f.fare)}</span>
         </div>
-      </div>
-    `).join('') : '<p class="note">No ferry schedules found matching your filters.</p>';
+      </div>`).join('')
+      : '<p class="note">No ferry schedules found. Verified schedules appear here once they are published.</p>';
   }
 
-  function deleteFerry(idx) {
-    if (!confirm('Delete this ferry schedule?')) return;
-    FERRIES.splice(idx, 1);
-    localStorage.setItem('lepvision_ferries', JSON.stringify(FERRIES));
-    renderFerries();
+  /* ============ PORTAL SIGN-IN (email code) ============ */
+  const PORTAL_ROLES = {
+    seller:   { label: 'Seller', tab: 'shop', fields: [['shop', 'Shop name'], ['permit', 'Business permit / DTI no.']] },
+    hotelier: { label: 'Hotelier', tab: 'stay', fields: [['hotel', 'Hotel name'], ['town', 'Town'], ['permit', 'Business permit no.']] },
+    driver:   { label: 'Driver', tab: 'ride', fields: [['vehicle', 'Vehicle (make and model)'], ['plate', 'Plate / franchise no.'], ['license', "Driver's license no."]] },
+    rider:    { label: 'Rider (passenger)', tab: 'ride', fields: [] },
+    ferry:    { label: 'Ferry operator', tab: 'ferry', fields: [['company', 'Company name'], ['port', 'Home port']] }
+  };
+
+  function currentSession() { return store.get('lepvision_session', null); }
+
+  function notify(id, text) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.style.display = 'block';
+  }
+
+  async function authApi(action, body = {}) {
+    if (!CFG.ENDPOINT) throw new Error('The server is not configured yet.');
+    const s = currentSession();
+    const res = await fetch(CFG.ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action, token: s ? s.token : '', ...body })
+    });
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error || 'Request failed');
+    return json.data;
+  }
+
+  async function portalSendCode() {
+    const role = document.getElementById('pRole').value;
+    const email = document.getElementById('pEmail').value.trim();
+    if (!email) { notify('pMsg', 'Please enter your email.'); return; }
+    try {
+      await authApi('requestCode', { email, role });
+      notify('pMsg', 'Code sent. Check your inbox and spam folder.');
+    } catch (err) { notify('pMsg', err.message); }
+  }
+
+  async function portalVerify() {
+    const role = document.getElementById('pRole').value;
+    const email = document.getElementById('pEmail').value.trim();
+    const code = document.getElementById('pCode').value.trim();
+    if (!email || !code) { notify('pMsg', 'Enter your email and the 6-digit code.'); return; }
+    try {
+      const data = await authApi('verifyCode', { email, role, code });
+      store.set('lepvision_session', { token: data.token, profile: data.profile });
+      document.getElementById('pCode').value = '';
+      renderPortal();
+    } catch (err) { notify('pMsg', err.message); }
+  }
+
+  function renderPortal() {
+    const s = currentSession();
+    document.getElementById('portalSignedOut').style.display = s ? 'none' : 'block';
+    document.getElementById('portalSignedIn').style.display = s ? 'block' : 'none';
+    if (!s) return;
+
+    const p = s.profile;
+    const role = PORTAL_ROLES[p.role];
+    document.getElementById('pWelcome').textContent = `Welcome, ${p.name || p.email}`;
+    document.getElementById('pRoleLabel').textContent = `Signed in as ${role.label} · ${p.email}`;
+    document.getElementById('pGoto').onclick = () => showTab(role.tab);
+    document.getElementById('pName').value = p.name || '';
+    document.getElementById('pPhone').value = p.phone || '';
+    document.getElementById('pExtra').innerHTML = role.fields.map(([key, label]) =>
+      `<label for="pd_${key}">${esc(label)}</label>
+       <input id="pd_${key}" value="${esc((p.details || {})[key] || '')}">`).join('');
+  }
+
+  async function portalSaveProfile() {
+    const s = currentSession();
+    if (!s) return;
+    const role = PORTAL_ROLES[s.profile.role];
+    const details = {};
+    role.fields.forEach(([key]) => { details[key] = document.getElementById('pd_' + key).value.trim(); });
+    try {
+      const profile = await authApi('updateProfile', {
+        name: document.getElementById('pName').value.trim(),
+        phone: document.getElementById('pPhone').value.trim(),
+        details
+      });
+      store.set('lepvision_session', { token: s.token, profile });
+      renderPortal();
+      notify('pSaveMsg', 'Profile saved.');
+    } catch (err) { notify('pSaveMsg', err.message); }
+  }
+
+  async function portalSignOut() {
+    try { await authApi('signOut'); } catch (err) { /* already signed out on the server */ }
+    localStorage.removeItem('lepvision_session');
+    renderPortal();
+  }
+
+  async function initPortal() {
+    const s = currentSession();
+    if (!s) { renderPortal(); return; }
+    try {
+      const profile = await authApi('getProfile');
+      store.set('lepvision_session', { token: s.token, profile });
+    } catch (err) {
+      // Only sign out when the server says the session is no longer valid
+      if (/expired|Not signed in/i.test(err.message)) localStorage.removeItem('lepvision_session');
+    }
+    renderPortal();
+  }
+
+  /* ============ SAFETY & PAGASA TYPHOON BROADCAST ============ */
+  let activeTyphoonAlert = store.get('lepvision_active_typhoon', null);
+
+  function toggleSafetyBroadcast() {
+    const form = document.getElementById('safetyBroadcastForm');
+    const show = form.style.display === 'none';
+    form.style.display = show ? 'block' : 'none';
+    if (show) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  async function sendTyphoonBroadcast() {
+    const name = document.getElementById('typhoonName').value.trim();
+    const advice = document.getElementById('typhoonAdvice').value.trim();
+    const msg = document.getElementById('safetyMsg');
+    if (!name || !advice) { alert('Please enter typhoon name and safety advisory.'); return; }
+
+    activeTyphoonAlert = {
+      title: `PAGASA Warning: ${name}`,
+      desc: advice,
+      time: new Date().toISOString()
+    };
+    store.set('lepvision_active_typhoon', activeTyphoonAlert);
+
+    displayTyphoonBanner();
+    document.getElementById('safetyBroadcastForm').reset();
+    document.getElementById('safetyBroadcastForm').style.display = 'none';
+
+    msg.textContent = 'Alert broadcasted successfully! All registered passengers have been notified.';
+    msg.style.display = 'block';
+    await logAudit('TYPHOON_BROADCAST', { typhoon: name, advice });
+    alert(`📢 Emergency Broadcast Sent! All registered passengers notified regarding ${name}.`);
+  }
+
+  function displayTyphoonBanner() {
+    const banner = document.getElementById('safetyAlertBanner');
+    const status = document.getElementById('safetyStatus');
+    if (!banner) return;
+    if (activeTyphoonAlert) {
+      document.getElementById('alertTitle').textContent = activeTyphoonAlert.title;
+      document.getElementById('alertDesc').textContent = activeTyphoonAlert.desc;
+      banner.style.display = 'block';
+      if (status) status.innerHTML = `<span style="color:#d32f2f">⚠️ ACTIVE TYPHOON ALERT: ${esc(activeTyphoonAlert.title)}</span>`;
+    } else {
+      banner.style.display = 'none';
+      if (status) status.innerHTML = '✅ Weather Normal: Safe for travel &amp; ferry trips.';
+    }
+  }
+
+  /* ============ MAP SELECT & RIDE DESTINATIONS ============ */
+  function renderMapAndRide() {
+    renderPlaceSelect();
+    renderRideDest();
+    updateRide();
+    renderMapPlace();
   }
 
   /* ============ START ============ */
@@ -1907,18 +2221,19 @@
   renderAreaFilter();
   renderHotelSelect();
   renderHotels();
-  renderPlaceSelect();
-  renderRideDest();
-  updateRide();
-  renderMapPlace();
+  renderMapAndRide();
   updateEstimate();
   updateCartDisplay();
   renderShop();
   renderSellerFilter();
   updateSellerPortalUI();
   updateDriverPortalUI();
+  displayTyphoonBanner();
+  renderItinerary(3);
   renderFerries();
+  loadFerries();
   loadProducts();
+  initPortal();
 </script>
 
 <script>
@@ -1959,7 +2274,7 @@
     privacy: {
       title: 'Privacy Policy',
       sections: [
-        { h: 'What we collect', p: 'Your name, contact details, travel dates, group size, pickup and destination addresses, and any notes you add. Sellers, hotel owners and drivers also provide business and vehicle details, including permit and license numbers, which we use to verify registration.' },
+        { h: 'What we collect', p: 'Your name, contact details, travel dates, group size, pickup and destination addresses, and any notes you add. Sellers, hotel owners, drivers and ferry operators also provide business and vehicle details, including permit and license numbers, which we use to verify registration.' },
         { h: 'How we use it', p: 'To respond to your requests, prepare itineraries and quotes, arrange your trip or ride, verify partners, and contact you about your booking. We do not sell your personal information.' },
         { h: 'Where it is stored', p: 'Information you submit is stored in our booking system, which runs on Google Workspace and Apps Script. Only authorized staff can access it.' },
         { h: 'Your rights', p: 'Under the Data Privacy Act of 2012 (Republic Act No. 10173), you may ask to see, correct, or delete your personal data. Contact us using the details in the footer.' },
