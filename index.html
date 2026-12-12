@@ -217,6 +217,16 @@
     .legal-body h4{margin:14px 0 4px;color:var(--green-d)}
     .legal-body p{margin:0}
   </style>
+  <style id="top-actions">
+    .top-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+    .top-actions button,.top-actions a{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font-size:.85rem;font-weight:700;text-decoration:none;cursor:pointer;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45)}
+    .top-actions .fb{background:#1877f2;border-color:#1877f2}
+    #searchBox{margin:12px 16px 0;display:none}
+    #siteSearch{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem}
+    #searchResults{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+    .search-hit{width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+    .search-hit small{display:block;color:var(--muted);font-size:.75rem;margin-top:2px}
+  </style>
 </head>
 <body>
 
@@ -231,16 +241,25 @@
   <span class="deco r" aria-hidden="true">🎭</span>
   <h1>GO Marinduque</h1>
   <p>Butterflies, farms, heritage, hotels and beaches of Marinduque</p>
+  <div class="top-actions">
+    <button type="button" onclick="toggleSearch()">🔍 Search</button>
+    <a class="fb" href="https://www.facebook.com/share/p/1Nt7CkFgyW/" target="_blank" rel="noopener">👍 Like us on Facebook</a>
+  </div>
 </header>
 
+<div id="searchBox">
+  <input id="siteSearch" type="search" placeholder="Search tours, hotels, shops, ferries…" oninput="runSiteSearch()" aria-label="Search">
+  <div id="searchResults"></div>
+</div>
+
 <nav>
-  <button type="button" class="on" data-tab="shop" onclick="showTab('shop')">🛍️ Shop</button>
-  <button type="button" data-tab="park" onclick="showTab('park')">🌿 Tours</button>
+  <button type="button" class="on" data-tab="park" onclick="showTab('park')">🌿 Tours</button>
   <button type="button" data-tab="stay" onclick="showTab('stay')">🏨 Stay</button>
+  <button type="button" data-tab="shop" onclick="showTab('shop')">🛍️ Shop</button>
   <button type="button" data-tab="ride" onclick="showTab('ride')">🚐 Ride</button>
   <button type="button" data-tab="ferry" onclick="showTab('ferry')">🚢 Ferries</button>
-  <button type="button" data-tab="portal" onclick="showTab('portal')">👤 Portal</button>
   <button type="button" data-tab="map" onclick="showTab('map')">🗺️ Map</button>
+  <button type="button" data-tab="portal" onclick="showTab('portal')">👤 Portal</button>
 </nav>
 
 <main>
@@ -256,7 +275,7 @@
   </div>
 
   <!-- SHOP -->
-  <section id="shop" class="section on">
+  <section id="shop" class="section">
     <h2>Shop</h2>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap">
       <div class="cart" id="cartCount">Cart: 0 items</div>
@@ -382,7 +401,7 @@
   </section>
 
   <!-- TOURS -->
-  <section id="park" class="section">
+  <section id="park" class="section on">
     <h2>Marinduque Tours</h2>
     <p class="note" style="margin-top:0">All experiences take place on Marinduque island only.</p>
     <div id="tours"></div>
@@ -751,6 +770,7 @@
 
 <footer class="site-footer">
   <div class="foot-brand">GO Marinduque</div>
+  <div class="foot-line"><a href="https://www.facebook.com/share/p/1Nt7CkFgyW/" target="_blank" rel="noopener">👍 Like us on Facebook</a></div>
   <div class="foot-line">📞 <a id="footPhone" href="#">Contact number</a> &nbsp;·&nbsp; ✉️ <a id="footEmail" href="#">Email</a></div>
   <div class="foot-links">
     <a href="#" onclick="openLegal('terms');return false;">Terms and Conditions</a> &nbsp;·&nbsp;
@@ -2207,12 +2227,50 @@
     }
   }
 
-  /* ============ MAP SELECT & RIDE DESTINATIONS ============ */
-  function renderMapAndRide() {
-    renderPlaceSelect();
-    renderRideDest();
-    updateRide();
-    renderMapPlace();
+  /* ============ SITE SEARCH ============ */
+  let SEARCH_HITS = [];
+
+  function toggleSearch() {
+    const box = document.getElementById('searchBox');
+    const show = box.style.display === 'none' || box.style.display === '';
+    box.style.display = show ? 'block' : 'none';
+    if (show) document.getElementById('siteSearch').focus();
+  }
+
+  function closeSearch() {
+    document.getElementById('searchBox').style.display = 'none';
+    document.getElementById('siteSearch').value = '';
+    document.getElementById('searchResults').innerHTML = '';
+  }
+
+  function runSiteSearch() {
+    const q = document.getElementById('siteSearch').value.trim().toLowerCase();
+    const out = document.getElementById('searchResults');
+    if (!q) { out.innerHTML = ''; SEARCH_HITS = []; return; }
+
+    const hits = [];
+    TOURS.forEach(t => {
+      if ((t.id + ' ' + t.desc + ' ' + t.address).toLowerCase().includes(q))
+        hits.push({ label: `${t.icon} ${t.id}`, sub: 'Tour · ' + t.address, go: () => openMap(placeIndex(t)) });
+    });
+    HOTELS.forEach(h => {
+      if ((h.name + ' ' + h.area + ' ' + h.desc).toLowerCase().includes(q))
+        hits.push({ label: `${h.icon} ${h.name}`, sub: 'Hotel · ' + h.area, go: () => openMap(placeIndex(h)) });
+    });
+    PRODUCTS.forEach(p => {
+      if ((p.name + ' ' + (p.shop || '') + ' ' + (p.desc || '')).toLowerCase().includes(q))
+        hits.push({ label: `${p.icon || '🛍️'} ${p.name}`, sub: 'Shop · ' + (p.shop || ''), go: () => showTab('shop') });
+    });
+    FERRIES.forEach(f => {
+      if ((f.vessel + ' ' + f.route + ' ' + f.port).toLowerCase().includes(q))
+        hits.push({ label: '🚢 ' + f.vessel, sub: 'Ferry · ' + f.port, go: () => showTab('ferry') });
+    });
+
+    SEARCH_HITS = hits.slice(0, 15);
+    out.innerHTML = SEARCH_HITS.length
+      ? SEARCH_HITS.map((h, i) =>
+          `<button type="button" class="search-hit" onclick="SEARCH_HITS[${i}].go(); closeSearch();">${esc(h.label)}<small>${esc(h.sub)}</small></button>`).join('')
+      : '<p class="note">No matches. Try a town, hotel, tour or ferry name.</p>';
   }
 
   /* ============ START ============ */
@@ -2221,7 +2279,10 @@
   renderAreaFilter();
   renderHotelSelect();
   renderHotels();
-  renderMapAndRide();
+  renderPlaceSelect();
+  renderRideDest();
+  updateRide();
+  renderMapPlace();
   updateEstimate();
   updateCartDisplay();
   renderShop();
